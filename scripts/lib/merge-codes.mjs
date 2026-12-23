@@ -397,6 +397,7 @@ export function mergeGameCodes({
  */
 export function hasSubstantialChanges(prevData, nextData) {
   if (!prevData || !prevData.games) return true;
+  if (!prevData.sourceDetails && nextData?.sourceDetails) return true;
   const normalize = (dataset) => {
     const obj = {};
     for (const gameId of GAME_IDS) {

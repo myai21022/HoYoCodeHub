@@ -2,20 +2,24 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Inbox, RotateCcw, WifiOff } from 'lucide-react';
 import { GAME_ORDER } from './config/games';
-import { SPRING_GENTLE, STATUS_PANEL_VARIANTS } from './config/motion';
+import { EASE_APPLE, SPRING_GENTLE, STATUS_PANEL_VARIANTS } from './config/motion';
 import { t } from './data/i18n';
 import { isPremiumReward, localizeReward } from './data/rewards';
 import { useCodes } from './hooks/useCodes';
 import { usePreferences } from './hooks/usePreferences';
 import { useRedeemed } from './hooks/useRedeemed';
+import { buildRouteHash, parseRouteHash } from './utils/routing';
 import { BackupModal } from './components/BackupModal';
 import { CodeCard } from './components/CodeCard';
 import { DynamicIslandBar } from './components/DynamicIslandBar';
 import { FilterBar } from './components/FilterBar';
+import { Footer } from './components/Footer';
 import { GameTabs } from './components/GameTabs';
 import { GuideModal } from './components/GuideModal';
 import { Header } from './components/Header';
+import { HomePage, HomeSnapNav } from './components/HomePage';
 import type {
+  AppPage,
   CodeStatus,
   DynamicIslandToast,
   FlattenedCodeEntry,
@@ -24,7 +28,18 @@ import type {
   PendingRedeemPrompt,
 } from './types';
 
+const DESKTOP_BREAKPOINT = 860;
+const HOME_SLIDE_IDS = ['home-hero', 'home-about', 'home-api', 'home-disclaimer'] as const;
+
+function getInitialRoute() {
+  const isDesktop =
+    typeof window !== 'undefined' ? window.innerWidth >= DESKTOP_BREAKPOINT : true;
+  const hash = typeof window !== 'undefined' ? window.location.hash : '';
+  return parseRouteHash(hash, isDesktop);
+}
+
 export default function App() {
+  const initialRoute = useMemo(() => getInitialRoute(), []);
   const { locale, theme, toggleLocale, toggleTheme } = usePreferences();
   const { dataset, allCodes, loading, error, reload } = useCodes();
   const {
@@ -38,13 +53,18 @@ export default function App() {
     importBackup,
   } = useRedeemed();
 
-  const [selectedGame, setSelectedGame] = useState<GameFilter>('all');
+  const [page, setPage] = useState<AppPage>(initialRoute.page);
+  const [selectedGame, setSelectedGame] = useState<GameFilter>(initialRoute.game);
   const [statusTab, setStatusTab] = useState<CodeStatus>('active');
   const [statusDirection, setStatusDirection] = useState<number>(1);
   const [searchQuery, setSearchQuery] = useState('');
   const [hideRedeemed, setHideRedeemed] = useState(false);
   const [premiumOnly, setPremiumOnly] = useState(false);
   const [copiedAll, setCopiedAll] = useState(false);
+
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [pendingSectionId, setPendingSectionId] = useState<string | null>(null);
+  const homeScrollerRef = useRef<HTMLDivElement | null>(null);
 
   const [guideOpen, setGuideOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
@@ -57,15 +77,102 @@ export default function App() {
 
   const anyModalOpen = guideOpen || backupOpen;
 
-  // Apply dynamic per-game palette smoothly on <html>
+  // Apply dynamic per-game palette and page state smoothly on <html>
   useEffect(() => {
-    document.documentElement.dataset.game = selectedGame;
+    document.documentElement.dataset.game = page === 'home' ? 'all' : selectedGame;
+    document.documentElement.dataset.page = page;
+  }, [page, selectedGame]);
+
+  // Listen to browser hash back/forward navigation
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = parseRouteHash(window.location.hash, window.innerWidth >= DESKTOP_BREAKPOINT);
+      setPage(next.page);
+      setSelectedGame(next.game);
+    };
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
+
+  const navigatePage = useCallback((nextPage: AppPage, nextGame: GameFilter = selectedGame) => {
+    const resolvedGame = nextPage === 'home' ? 'all' : nextGame;
+    setPage(nextPage);
+    setSelectedGame(resolvedGame);
+    if (nextPage === 'home') {
+      setActiveSlide(0);
+    }
+    const nextHash = buildRouteHash(nextPage, resolvedGame);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    if (nextPage === 'codes') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }, [selectedGame]);
 
-  // Keyboard shortcut "/" to focus search input
+  const handleNavigateHome = useCallback(
+    (sectionId?: string) => {
+      if (page === 'home') {
+        if (sectionId) {
+          setPendingSectionId(sectionId);
+        } else {
+          homeScrollerRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
+          setActiveSlide(0);
+        }
+        return;
+      }
+      setPage('home');
+      setActiveSlide(0);
+      setPendingSectionId(sectionId ?? null);
+      const nextHash = buildRouteHash('home', 'all');
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
+      if (!sectionId) {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    },
+    [page]
+  );
+
+  const handleSelectGameCodes = useCallback((game: GameFilter) => {
+    setSelectedGame(game);
+    setStatusTab('active');
+    setPage('codes');
+    const nextHash = buildRouteHash('codes', game);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleSelectTabInCodes = useCallback((game: GameFilter) => {
+    setSelectedGame(game);
+    const nextHash = buildRouteHash('codes', game);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+  }, []);
+
+  const handleJumpToSlide = useCallback((slideIndex: number) => {
+    const id = HOME_SLIDE_IDS[slideIndex];
+    if (!id) return;
+    const el = homeScrollerRef.current?.querySelector<HTMLElement>(`#${id}`);
+    el?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  const handleScrollerReady = useCallback((el: HTMLDivElement | null) => {
+    homeScrollerRef.current = el;
+  }, []);
+
+  const handleClearPendingSection = useCallback(() => {
+    setPendingSectionId(null);
+  }, []);
+
+  // Keyboard shortcut "/" to focus search input on Codes page
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
-      if (anyModalOpen) return;
+      if (anyModalOpen || page !== 'codes') return;
       const target = e.target as HTMLElement | null;
       const isEditable =
         target &&
@@ -77,7 +184,7 @@ export default function App() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [anyModalOpen]);
+  }, [anyModalOpen, page]);
 
   const notify = useCallback((kind: 'success' | 'warning' | 'info', message: string) => {
     toastSeqRef.current += 1;
@@ -96,8 +203,8 @@ export default function App() {
     setStatusTab(next);
   };
 
-  // Counts per game for tabs & context banner
-  const { activeTotals, unclaimedCounts } = useMemo(() => {
+  // Counts per game for tabs, Home hero cards, API coverage, & context banner
+  const { activeTotals, unclaimedCounts, expiredTotals } = useMemo(() => {
     const totals: Record<GameFilter, number> = {
       all: 0,
       genshin: 0,
@@ -112,8 +219,17 @@ export default function App() {
       zzz: 0,
       'petit-planet': 0,
     };
+    const expired: Record<GameId, number> = {
+      genshin: 0,
+      hsr: 0,
+      zzz: 0,
+      'petit-planet': 0,
+    };
     for (const entry of allCodes) {
-      if (entry.status !== 'active') continue;
+      if (entry.status === 'expired') {
+        expired[entry.gameId] += 1;
+        continue;
+      }
       totals.all += 1;
       totals[entry.gameId] += 1;
       if (!redeemed[entry.key]) {
@@ -121,7 +237,7 @@ export default function App() {
         unclaimed[entry.gameId] += 1;
       }
     }
-    return { activeTotals: totals, unclaimedCounts: unclaimed };
+    return { activeTotals: totals, unclaimedCounts: unclaimed, expiredTotals: expired };
   }, [allCodes, redeemed]);
 
   // Game-scoped lists before search/toggle filters
@@ -259,126 +375,179 @@ export default function App() {
           transition={SPRING_GENTLE}
         >
           <Header
+            page={page}
             locale={locale}
             theme={theme}
             updatedAt={dataset?.updatedAt ?? null}
+            onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage('codes'))}
             onToggleLocale={toggleLocale}
             onToggleTheme={toggleTheme}
             onOpenGuide={() => setGuideOpen(true)}
             onOpenBackup={() => setBackupOpen(true)}
           />
 
-          <main className="main-content container">
-            <GameTabs
-              selected={selectedGame}
-              locale={locale}
-              unclaimedCounts={unclaimedCounts}
-              activeTotals={activeTotals}
-              onSelect={setSelectedGame}
-            />
-
-            <FilterBar
-              locale={locale}
-              statusTab={statusTab}
-              activeCount={scopedActiveCount}
-              expiredCount={scopedExpiredCount}
-              searchQuery={searchQuery}
-              hideRedeemed={hideRedeemed}
-              premiumOnly={premiumOnly}
-              unclaimedVisibleCount={unclaimedVisibleCodes.length}
-              copiedAll={copiedAll}
-              searchInputRef={searchInputRef}
-              onChangeStatusTab={handleChangeStatusTab}
-              onChangeSearch={setSearchQuery}
-              onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
-              onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
-              onCopyAllUnclaimed={() => void handleCopyAllUnclaimed()}
-            />
-
-            {loading ? (
-              <div className="skeleton-grid" aria-label={t(locale, 'loadingText')}>
-                <div className="skeleton-card" />
-                <div className="skeleton-card" />
-                <div className="skeleton-card" />
-                <div className="skeleton-card" />
-              </div>
-            ) : error ? (
-              <div className="state-card">
-                <div className="state-card__icon">
-                  <WifiOff size={24} />
-                </div>
-                <h3 className="state-card__title">{t(locale, 'errorTitle')}</h3>
-                <p className="state-card__desc">{t(locale, 'errorDesc')}</p>
-                <button
-                  type="button"
-                  className="sheet-btn sheet-btn--primary"
-                  onClick={() => void reload()}
-                >
-                  <RotateCcw size={14} />
-                  <span>{t(locale, 'retryBtn')}</span>
-                </button>
-              </div>
+          <AnimatePresence mode="wait" initial={false}>
+            {page === 'home' ? (
+              <motion.div
+                key="page-home"
+                initial={{ opacity: 0, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, filter: 'blur(3px)' }}
+                transition={{ duration: 0.24, ease: EASE_APPLE }}
+                className="page-view page-view--home"
+              >
+                <HomePage
+                  locale={locale}
+                  dataset={dataset}
+                  activeTotals={activeTotals}
+                  unclaimedCounts={unclaimedCounts}
+                  expiredTotals={expiredTotals}
+                  pendingSectionId={pendingSectionId}
+                  onClearPendingSection={handleClearPendingSection}
+                  onActiveSlideChange={setActiveSlide}
+                  onScrollerReady={handleScrollerReady}
+                  onSelectGameCodes={handleSelectGameCodes}
+                  onNavigateHome={handleNavigateHome}
+                  onOpenGuide={() => setGuideOpen(true)}
+                  onOpenBackup={() => setBackupOpen(true)}
+                />
+              </motion.div>
             ) : (
-              <AnimatePresence mode="wait" custom={statusDirection} initial={false}>
-                <motion.div
-                  key={`${selectedGame}-${statusTab}`}
-                  custom={statusDirection}
-                  variants={STATUS_PANEL_VARIANTS}
-                  initial="enter"
-                  animate="center"
-                  exit="exit"
-                >
-                  {visibleCodes.length === 0 ? (
+              <motion.div
+                key="page-codes"
+                initial={{ opacity: 0, y: 10, filter: 'blur(4px)' }}
+                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                exit={{ opacity: 0, y: -8, filter: 'blur(3px)' }}
+                transition={{ duration: 0.24, ease: EASE_APPLE }}
+                className="page-view page-view--codes"
+              >
+                <main className="main-content container">
+                  <GameTabs
+                    selected={selectedGame}
+                    locale={locale}
+                    unclaimedCounts={unclaimedCounts}
+                    activeTotals={activeTotals}
+                    onSelect={handleSelectTabInCodes}
+                  />
+
+                  <FilterBar
+                    locale={locale}
+                    statusTab={statusTab}
+                    activeCount={scopedActiveCount}
+                    expiredCount={scopedExpiredCount}
+                    searchQuery={searchQuery}
+                    hideRedeemed={hideRedeemed}
+                    premiumOnly={premiumOnly}
+                    unclaimedVisibleCount={unclaimedVisibleCodes.length}
+                    copiedAll={copiedAll}
+                    searchInputRef={searchInputRef}
+                    onChangeStatusTab={handleChangeStatusTab}
+                    onChangeSearch={setSearchQuery}
+                    onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
+                    onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
+                    onCopyAllUnclaimed={() => void handleCopyAllUnclaimed()}
+                  />
+
+                  {loading ? (
+                    <div className="skeleton-grid" aria-label={t(locale, 'loadingText')}>
+                      <div className="skeleton-card" />
+                      <div className="skeleton-card" />
+                      <div className="skeleton-card" />
+                      <div className="skeleton-card" />
+                    </div>
+                  ) : error ? (
                     <div className="state-card">
                       <div className="state-card__icon">
-                        <Inbox size={24} />
+                        <WifiOff size={24} />
                       </div>
-                      <h3 className="state-card__title">{t(locale, 'emptyTitle')}</h3>
-                      <p className="state-card__desc">
-                        {t(locale, allClaimedInView ? 'emptyDescAllClaimed' : 'emptyDescActive')}
-                      </p>
-                      {(searchQuery || hideRedeemed || premiumOnly) && (
-                        <button
-                          type="button"
-                          className="sheet-btn"
-                          onClick={handleResetFilters}
-                        >
-                          <RotateCcw size={14} />
-                          <span>{t(locale, 'emptyResetBtn')}</span>
-                        </button>
-                      )}
+                      <h3 className="state-card__title">{t(locale, 'errorTitle')}</h3>
+                      <p className="state-card__desc">{t(locale, 'errorDesc')}</p>
+                      <button
+                        type="button"
+                        className="sheet-btn sheet-btn--primary"
+                        onClick={() => void reload()}
+                      >
+                        <RotateCcw size={14} />
+                        <span>{t(locale, 'retryBtn')}</span>
+                      </button>
                     </div>
                   ) : (
-                    <div className="codes-grid">
-                      <AnimatePresence initial={false} mode="popLayout">
-                        {visibleCodes.map((entry, idx) => (
-                          <CodeCard
-                            key={entry.key}
-                            entry={entry}
-                            index={idx}
-                            locale={locale}
-                            showGameChip={selectedGame === 'all'}
-                            redeemed={Boolean(redeemed[entry.key])}
-                            onToggleRedeemed={handleToggleRedeemed}
-                            onCopy={handleCopyCode}
-                            onOpenRedeem={handleOpenRedeem}
-                          />
-                        ))}
-                      </AnimatePresence>
-                    </div>
+                    <AnimatePresence mode="wait" custom={statusDirection} initial={false}>
+                      <motion.div
+                        key={`${selectedGame}-${statusTab}`}
+                        custom={statusDirection}
+                        variants={STATUS_PANEL_VARIANTS}
+                        initial="enter"
+                        animate="center"
+                        exit="exit"
+                      >
+                        {visibleCodes.length === 0 ? (
+                          <div className="state-card">
+                            <div className="state-card__icon">
+                              <Inbox size={24} />
+                            </div>
+                            <h3 className="state-card__title">{t(locale, 'emptyTitle')}</h3>
+                            <p className="state-card__desc">
+                              {t(locale, allClaimedInView ? 'emptyDescAllClaimed' : 'emptyDescActive')}
+                            </p>
+                            {(searchQuery || hideRedeemed || premiumOnly) && (
+                              <button
+                                type="button"
+                                className="sheet-btn"
+                                onClick={handleResetFilters}
+                              >
+                                <RotateCcw size={14} />
+                                <span>{t(locale, 'emptyResetBtn')}</span>
+                              </button>
+                            )}
+                          </div>
+                        ) : (
+                          <div className="codes-grid">
+                            <AnimatePresence initial={false} mode="popLayout">
+                              {visibleCodes.map((entry, idx) => (
+                                <CodeCard
+                                  key={entry.key}
+                                  entry={entry}
+                                  index={idx}
+                                  locale={locale}
+                                  showGameChip={selectedGame === 'all'}
+                                  redeemed={Boolean(redeemed[entry.key])}
+                                  onToggleRedeemed={handleToggleRedeemed}
+                                  onCopy={handleCopyCode}
+                                  onOpenRedeem={handleOpenRedeem}
+                                />
+                              ))}
+                            </AnimatePresence>
+                          </div>
+                        )}
+                      </motion.div>
+                    </AnimatePresence>
                   )}
-                </motion.div>
-              </AnimatePresence>
-            )}
-          </main>
+                </main>
 
-          <footer className="site-footer">
-            <div className="container footer-inner">
-              <span>{t(locale, 'footerDisclaimer')}</span>
-              <span>{t(locale, 'footerSyncHint')}</span>
-            </div>
-          </footer>
+                <Footer
+                  locale={locale}
+                  dataset={dataset}
+                  onNavigateHome={handleNavigateHome}
+                  onSelectGameCodes={handleSelectGameCodes}
+                  onOpenGuide={() => setGuideOpen(true)}
+                  onOpenBackup={() => setBackupOpen(true)}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
         </motion.div>
+
+        {/* Right-Side Scroll-Snap Navigation Rail (kept outside .app-shell so position:fixed never breaks) */}
+        <AnimatePresence>
+          {page === 'home' && !anyModalOpen && (
+            <HomeSnapNav
+              locale={locale}
+              activeSlide={activeSlide}
+              onJumpToSlide={handleJumpToSlide}
+            />
+          )}
+        </AnimatePresence>
 
         <DynamicIslandBar
           locale={locale}

@@ -28,6 +28,7 @@
 html[data-theme='light'] {
   color-scheme: light;
   --bg-canvas: #f6f5f0;
+  --bg-section-alt: #efede6;
   --bg-surface: #ffffff;
   --bg-surface-muted: #eeece5;
   --bg-surface-elevated: rgba(255, 255, 255, 0.88);
@@ -72,6 +73,7 @@ html[data-theme='light'] {
 html[data-theme='dark'] {
   color-scheme: dark;
   --bg-canvas: #12151a;
+  --bg-section-alt: #161b22;
   --bg-surface: #1a1f27;
   --bg-surface-muted: #222832;
   --bg-surface-elevated: rgba(26, 31, 39, 0.88);

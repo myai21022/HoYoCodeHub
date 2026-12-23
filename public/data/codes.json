@@ -1,9 +1,30 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-23T16:42:53.859Z",
+  "updatedAt": "2026-12-23T17:13:32.179Z",
   "sourceStatus": {
     "hoyo-codes": "ok",
     "hoyoverse-api": "ok"
+  },
+  "sourceDetails": {
+    "hoyo-codes": {
+      "status": "ok",
+      "endpoint": "https://hoyo-codes.seria.moe",
+      "okGames": 4,
+      "totalGames": 4,
+      "avgLatencyMs": 224
+    },
+    "hoyoverse-api": {
+      "status": "ok",
+      "endpoint": "https://api.ennead.cc/mihoyo",
+      "fallbackUsed": false,
+      "okGames": 4,
+      "totalGames": 4,
+      "avgLatencyMs": 72
+    },
+    "manual": {
+      "overrideCount": 2,
+      "forceExpireCount": 0
+    }
   },
   "games": {
     "genshin": [
@@ -376,57 +397,42 @@
         }
       },
       {
-        "code": "{{ZH",
+        "code": "CRYOARCHONAFS",
         "status": "expired",
         "rewards": [
-          "CN"
+          "Primogem ×100",
+          "Hero's Wit ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "0FQBAJNXCUFU",
+        "code": "EPIC2026",
         "status": "expired",
         "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
+          "Primogem ×40",
+          "Mora ×20000",
+          "Hero's Wit ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "11KU0MNDK2RG",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "1203KUUNRUKOUS",
+        "code": "EVERWINTER",
         "status": "expired",
         "rewards": [
           "Primogem ×100",
@@ -437,448 +443,196 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "2BJ64QRZ7RT8",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "3SXYPDLD3FYV",
-        "status": "expired",
-        "rewards": [
-          "Mora ×5,000",
-          "Adventurer's Experience ×2",
-          "Mystic Enhancement Ore ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "4BWU6FCNYUSH",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×30",
-          "Glowing Hornshroom ×3",
-          "Mora ×20,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "4S5RTSV3P5CC",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "4SLPH3BSFVH9",
-        "status": "expired",
-        "rewards": [
-          "Primogems ×100",
-          "Mora ×50,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "54YUANSHEN0212",
-        "status": "expired",
-        "rewards": [
-          "Primogems ×100",
-          "Mystic Enhancement Ore ×10"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "56CACUCUVSAJAW",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×60",
-          "Mora ×20,000",
-          "Hero's Wit ×3"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "5AM75NYUGTTR",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×30",
-          "Mora ×20,000",
-          "Hero's Wit ×3",
-          "Blazed Meat Stew ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "6ALMWAVKLK35",
+        "code": "EXPERTMITYA",
         "status": "expired",
         "rewards": [
           "Primogem ×100",
-          "Mystic Enhancement Ore ×10"
+          "Hero's Wit ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "6LS3F3LS5K87",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×20",
-          "Geode of Replication ×160"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7B476N4TDJ6V",
-        "status": "expired",
-        "rewards": [
-          "Mora ×20,000",
-          "Crepes Suzette ×1",
-          "Cold Cut Platter ×1",
-          "Tea Break Pancake ×1",
-          "Matsutake Meat Rolls ×1",
-          "Sparkling Berry Juice ×1",
-          "Teyvat Fried Egg ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7TBZAGPP2WRD",
-        "status": "expired",
-        "rewards": [
-          "Geode of Replication ×160",
-          "Mora ×2,000",
-          "Hero's Wit ×2",
-          "Mystic Enhancement Ore ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7TLMXSD243JR",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×100",
-          "Hero's Wit ×10"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "8BHA0KFRG94K",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "8EVXSMCPCYAA",
-        "status": "expired",
-        "rewards": [
-          "Primogems ×100",
-          "Mora ×50,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "8QD412QXCEU1",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "8X73KH58KDHN",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "A0NBWRZZI3XJ",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×20",
-          "Geode of Replication ×160"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "AAUMUV96X7R",
-        "status": "expired",
-        "rewards": [],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ABEJDF",
-        "status": "expired",
-        "rewards": [
-          "Withering Purpurbloom ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ACUI96V85FCK",
+        "code": "EZIZ8W3J47NA",
         "status": "expired",
         "rewards": [
           "Mora ×10,000",
           "Adventurer's Experience ×10",
           "Fine Enhancement Ore ×5",
-          "Seasoned Fang ×3"
+          "Stir-Fried Fish Noodles ×5",
+          "Jueyun Chili Chicken ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "AEXK6S4U93CF",
+        "code": "EZSB8889C2BZ",
         "status": "expired",
         "rewards": [
-          "Brilliant Chrysanthemum ×3",
+          "Mora ×10000",
+          "Adventurer's Experience ×10",
+          "Fine Enhancement Ore ×5",
+          "Stir-Fried Fish Noodles ×5",
+          "Jueyun Chili Chicken ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FAIRYGIRLLINNEA",
+        "status": "expired",
+        "rewards": [
+          "Primogem ×30",
+          "Tattered Warrant ×3",
+          "Mora ×20000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FATUI",
+        "status": "expired",
+        "rewards": [
+          "Primogem ×30"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FEOMBCVX6UO7",
+        "status": "expired",
+        "rewards": [
+          "Mora ×10000",
+          "Adventurer's Experience ×10",
+          "Fine Enhancement Ore ×5",
+          "Jueyun Chili Chicken ×5",
+          "Stir-Fried Fish Noodles ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FIBE54PL5995",
+        "status": "expired",
+        "rewards": [
           "Mora ×10,000",
           "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5"
+          "Fine Enhancement Ore ×5",
+          "Stir-Fried Fish Noodles ×5",
+          "Jueyun Chili Chicken ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "AISABATHHOUSE",
+        "code": "FIGHTLIKESKIRK57",
         "status": "expired",
         "rewards": [
-          "Primogem ×100",
-          "Mora ×50,000"
+          "Primogem ×40",
+          "Hero's Wit ×3",
+          "\"Abyssal Bounty\" ×1"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "ANAKUZY",
+        "code": "FORNATLAN",
         "status": "expired",
         "rewards": [
-          "Withering Purpurbloom ×5"
+          "Primogem ×40",
+          "Withering Purpurbloom ×5",
+          "Warrior's Metal Whistle ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "ANANAS",
+        "code": "FROSTMOONSCIONS",
         "status": "expired",
         "rewards": [
-          "Withering Purpurbloom ×5"
+          "Primogem ×30"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "AOZJ2TD5FZPV",
+        "code": "G5HS7EMI47D0",
         "status": "expired",
         "rewards": [
           "Primogem ×60",
@@ -889,17 +643,143 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "ARCHONSANSWERS",
+        "code": "G9VY57AWQACW",
         "status": "expired",
         "rewards": [
-          "Primogem ×40",
+          "Primogem ×60",
+          "Mystic Enhancement Ore ×10"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GALLOPYEAH",
+        "status": "expired",
+        "rewards": [
+          "Primogem ×100",
+          "Mora ×50000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GENSHIN52X8399",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
           "Hero's Wit ×3",
+          "Guide to Kindling ×3",
+          "Mystic Enhancement Ore ×5",
+          "Vayuda Turquoise Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GENSHIN5THSPRADIO",
+        "status": "expired",
+        "rewards": [
+          "Mora ×10,000",
+          "Adventurer's Experience ×10",
+          "Frostlamp Flower ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GENSHINHIGH5FIGHT",
+        "status": "expired",
+        "rewards": [
+          "Primogem ×30",
+          "Hero's Wit ×3",
+          "Fine Enhancement Ore ×3",
+          "Ile flottante ×1"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GI55TETEOCAN",
+        "status": "expired",
+        "rewards": [
+          "Primogem ×100",
+          "Mystic Enhancement Ore ×10"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GI56PARALOGISM",
+        "status": "expired",
+        "rewards": [
+          "Primogem ×100",
+          "Mystic Enhancement Ore ×10"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GIFTFROMSKIRK57",
+        "status": "expired",
+        "rewards": [
+          "Shivada Jade Fragment ×3",
+          "Meshing Gear ×3",
+          "Fine Enhancement Ore ×3",
           "Mora ×30,000"
         ],
         "sources": [
@@ -907,53 +787,13 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "AZHG3SKV31LU",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "AZHGG7H2ZQZS",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "BACKTOSUMERU",
+        "code": "GISPECIALPROGRAM54",
         "status": "expired",
         "rewards": [
           "Primogem ×100",
@@ -964,175 +804,30 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "BALLETCOLLAB",
+        "code": "GOGOCRAFTSPEOPLE",
         "status": "expired",
         "rewards": [
-          "Primogem ×30",
-          "Mora ×10000",
-          "Hero's Wit ×3",
-          "Mystic Enhancement Ore ×3"
+          "Primogem ×100",
+          "Mora ×50000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "BLINYMOIBLINY",
-        "status": "expired",
-        "rewards": [
-          "Mora ×20000",
-          "Hero's Wit ×3",
-          "Crepes Suzette ×1",
-          "Thunderclap Slash! ×1",
-          "Midsommar Torte ×1",
-          "Tea Break Pancake ×1",
-          "Teyvat Fried Egg ×2",
-          "Long Night Alight ×1"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "BLKS3198XVS2",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "BLKS3Z1CL8N8",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "BLKS76MP2B6C",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Stir-Fried Fish Noodles ×5",
-          "Jueyun Chili Chicken ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "BLKSMCJ3N725",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "BLKSOK1236QU",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "CDOF4X83H7X2",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Stir-Fried Fish Noodles ×5",
-          "Jueyun Chili Chicken ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "CHEFESCOFFIER0507",
+        "code": "GOGOVARESA0326",
         "status": "expired",
         "rewards": [
           "Primogem ×100",
@@ -1143,103 +838,349 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "CLD6ZWU35GTH",
+        "code": "GS54MTX685",
         "status": "expired",
         "rewards": [
-          "Primogem ×60",
-          "Adventurer's Experience ×5"
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Transience ×3",
+          "Mystic Enhancement Ore ×5",
+          "Vayuda Turquoise Sliver ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "COACHIANSAN0326",
+        "code": "GS55YTONVQ",
         "status": "expired",
         "rewards": [
-          "Primogem ×100",
-          "Mora ×50,000"
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Teachings of Conflict ×3",
+          "Vajrada Amethyst Sliver ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "CODENAMEK",
+        "code": "GS55YTPY8X",
         "status": "expired",
         "rewards": [
-          "Recipe: Meat-Lover's Feast ×1",
-          "Recipe: Nine-Fruit Nectar ×1",
-          "Recipe: Bubblemilk Pie ×1",
-          "Masked Ball Invitation Letter ×1"
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Teachings of Conflict ×3",
+          "Vajrada Amethyst Sliver ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "COMENIGHTORDAY",
+        "code": "GS57YTSNLJ",
         "status": "expired",
         "rewards": [
-          "Primogem ×100",
-          "Mystic Enhancement Ore ×10"
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Teachings of Contention ×3",
+          "Shivada Jade Sliver ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "CXDFS4CNBJRN",
+        "code": "GS58OT75MG",
         "status": "expired",
         "rewards": [
-          "Primogems ×100",
-          "Hero's Wit ×5"
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Teachings of Conflict ×3",
+          "Vajrada Amethyst Sliver ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "DABHTY763DAZ",
+        "code": "GS60RDDADL",
         "status": "expired",
         "rewards": [
+          "Mora ×30,000",
+          "Adventurer's Experience ×10",
+          "Fine Enhancement Ore ×5",
+          "Jueyun Chili Chicken ×5",
+          "Stir-Fried Fish Noodles ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS60X27445",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Adventurer's Experience ×10",
+          "Fine Enhancement Ore ×5",
+          "Jueyun Chili Chicken ×5",
+          "Stir-Fried Fish Noodles ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS60YTM4NW",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Adventurer's Experience ×10",
+          "Fine Enhancement Ore ×5",
+          "Jueyun Chili Chicken ×5",
+          "Stir-Fried Fish Noodles ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS60YTQ4NT",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Adventurer's Experience ×10",
+          "Fine Enhancement Ore ×5",
+          "Jueyun Chili Chicken ×5",
+          "Stir-Fried Fish Noodles ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS61RD26W966",
+        "status": "expired",
+        "rewards": [
+          "Geode of Replication ×80",
           "Mora ×20,000",
+          "Hero's Wit ×2",
+          "Fine Enhancement Ore ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS61YTEFW9V6",
+        "status": "expired",
+        "rewards": [
+          "Mora ×10,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Nagadus Emerald Sliver ×3",
+          "Teachings of Elysium ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS62YT82QLCE",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3",
+          "Teachings of Ballad ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS63YTOO2X",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Varunada Lazurite Sliver ×3",
+          "Teachings of Moonlight ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS64YTW65O",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5",
+          "Vayuda Turquoise Sliver ×3",
+          "Teachings of Freedom ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS70XINGOJ",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30000",
+          "Hero's Wit ×5",
+          "Mystic Enhancement Ore ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS70XRNWFB",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30000",
+          "Hero's Wit ×3",
+          "Fine Enhancement Ore ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS70YTASTJ",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30000",
+          "Hero's Wit ×5",
+          "Mystic Enhancement Ore ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS71XAVWDS",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30000",
           "Hero's Wit ×3",
           "Mystic Enhancement Ore ×5"
         ],
@@ -1248,16 +1189,308 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "DATG5HG1PL89",
+        "code": "GS71XDYGEO",
         "status": "expired",
         "rewards": [
-          "Mora ×10000",
+          "Mora ×30000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS71XOXYLG",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS71XYNSYJ",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GS71YTAICB",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Mystic Enhancement Ore ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSMTCT96",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSMTH14N",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSRDTE5CE",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSXB7OA",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSXF6G3",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSXQL4L",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSYT1Q1X",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSYT667U",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSYT912Z",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSYTDH0Q",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GSYTIH9U",
+        "status": "expired",
+        "rewards": [
+          "Mora ×30,000",
+          "Hero's Wit ×3",
+          "Guide to Contention ×3",
+          "Mystic Enhancement Ore ×5",
+          "Agnidus Agate Sliver ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "GWLN97614C8L",
+        "status": "expired",
+        "rewards": [
+          "Mora ×10,000",
           "Adventurer's Experience ×10",
           "Fine Enhancement Ore ×5",
           "Jueyun Chili Chicken ×5",
@@ -1268,198 +1501,26 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "DDDDHDHDH",
-        "status": "expired",
-        "rewards": [
-          "Withering Purpurbloom ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "DEOB21CK9Y6N",
-        "status": "expired",
-        "rewards": [
-          "Brilliant Chrysanthemum ×3",
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "DRAGON1203DURIN",
+        "code": "HIFIVETRAVELER",
         "status": "expired",
         "rewards": [
           "Primogem ×100",
-          "Hero's Wit ×5"
+          "Mora ×50000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "DUGODWKRHAKDNJ",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×30",
-          "Mora ×10,000",
-          "Hero's Wit ×3",
-          "Mystic Enhancement Ore ×3"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "EAOL18BJ8S64",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Stir-Fried Fish Noodles ×5",
-          "Jueyun Chili Chicken ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "EHVE2TEAFY6O",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "EKLP57EFE4G4",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Jueyun Chili Chicken ×5",
-          "Stir-Fried Fish Noodles ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "EMVDL6W28D8A",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Stir-Fried Fish Noodles ×5",
-          "Jueyun Chili Chicken ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "EMVDUW5HW812",
-        "status": "expired",
-        "rewards": [
-          "Mora ×10,000",
-          "Adventurer's Experience ×10",
-          "Fine Enhancement Ore ×5",
-          "Stir-Fried Fish Noodles ×5",
-          "Jueyun Chili Chicken ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "EPIC2025",
-        "status": "expired",
-        "rewards": [
-          "Primogem ×40",
-          "Adventurer's Experience ×5",
-          "Mora ×20,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       }
     ],
@@ -1631,142 +1692,7 @@
         }
       },
       {
-        "code": "0206GRANDOPEN",
-        "status": "expired",
-        "rewards": [
-          "Credits ×5000",
-          "Energy Drink ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "0206PENACONY",
-        "status": "expired",
-        "rewards": [
-          "Credits ×5000",
-          "Steamed Puffergoat Milk ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "0206STARRAIL",
-        "status": "expired",
-        "rewards": [
-          "Credits ×5000",
-          "x2 Startaro Bubble ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "0327CARNIVAL",
-        "status": "expired",
-        "rewards": [
-          "Sour Dreams Soft Candy ×2",
-          "Credits ×5000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2026HYFXOXO",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×60"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2A3LF64ANXSX",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credit ×10000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2AQA294J5R37",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2B8PN53ABVQT",
-        "status": "expired",
-        "rewards": [
-          "'Dreamlight' Mixed Sweets ×3",
-          "Credits ×5000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2BKWKEHL6DJX",
+        "code": "4A5DU8BBHXT3",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
@@ -1777,47 +1703,13 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "2S8N6M3ATV6T",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×100",
-          "Refined Aether ×4"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2SP2XE4YBJBB",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2T3Z77PLCK67",
+        "code": "7SLDDQTSZESF",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
@@ -1828,32 +1720,13 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "2T7BP4JVEBT7",
-        "status": "expired",
-        "rewards": [
-          "Adventure Log ×3",
-          "Condensed Aether ×2",
-          "Cosmic Fried Rice ×3",
-          "Credits ×5,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "2TKRKAR6YG2X",
+        "code": "AHAHAHAHAHAHA",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
@@ -1864,16 +1737,33 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3A23UG9FR24T",
+        "code": "ALETTERFORYOU",
         "status": "expired",
         "rewards": [
-          "Stellar Jade ×50",
+          "Adventure Log ×6",
+          "Dreamlight - Mixed Sweets ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ALLORNOTHING",
+        "status": "expired",
+        "rewards": [
+          "All or Nothing Lucky Wheel consumable ×1",
           "Credits ×10,000"
         ],
         "sources": [
@@ -1881,81 +1771,132 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3AJUD36P766B",
+        "code": "AMPHOREUS0115",
+        "status": "expired",
+        "rewards": [
+          "Credits ×5000",
+          "Clockie Pizza (Whole) ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "AS3J6MNJVCA7",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jades ×50",
+          "EXP materials"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ASN6CHXBRHW3",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
-          "Credits ×50,000"
+          "Refined Aether ×4"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3BKGPPN4VJN3",
+        "code": "AT45Q",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
-          "Credits ×50,000"
+          "Credit ×50,000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3S3RGX2PGL7P",
+        "code": "ATELIERANAXA",
         "status": "expired",
         "rewards": [
-          "Stellar Jade ×50",
-          "Credit ×10,000"
+          "Traveler's Guide ×3",
+          "Dried Sagelore Fruit ×2"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3S3XKXZ5NU27",
+        "code": "ATKEJEY47CLP",
         "status": "expired",
         "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
+          "Travel Encounters ×5",
+          "Scalegorge Spring Water ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3S9N65KTBD63",
+        "code": "AWAITSYOURLIGHT",
+        "status": "expired",
+        "rewards": [
+          "Credits ×5000",
+          "Golden Slumbernana ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "BA7NCHFA9HWX",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
@@ -1966,51 +1907,136 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3SRN6L3AADLK",
+        "code": "BESTCOFFEEEVER",
         "status": "expired",
         "rewards": [
-          "Stellar Jade ×100",
-          "Credits ×50,000"
+          "Traveler's Guide ×3",
+          "Express Special Blend - Rustic Infusion ×2"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "3V2WG3H4I5J6",
+        "code": "BGF3A",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Traveler's Guide ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "BKWHQ9B3G7T1M",
         "status": "expired",
         "rewards": [
           "Credits ×20,000",
-          "Refined Aether ×3",
-          "Energy Drink ×3"
+          "Traveler's Guide ×3",
+          "Immortal's Delight ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "4A2KLEHFPBGF",
+        "code": "BLADEFITCHECK",
         "status": "expired",
         "rewards": [
-          "Stellar Jades ×100",
+          "Traveler's Guide ×3",
+          "Cold Joke ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "BP6Q5Z6X7C8VB",
+        "status": "expired",
+        "rewards": [
+          "Credits ×20,000",
+          "Bija of Consciousness ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "BS3265PKCVXT",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Credits ×50,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "BSN2EWMHA4RP",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×50",
+          "Credits ×10,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "BT3BG67LPS9X",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
           "Traveler's Guide ×5"
         ],
         "sources": [
@@ -2018,46 +2044,99 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "4AKKCZQF92P3",
+        "code": "BTKBH6P47B77",
         "status": "expired",
         "rewards": [
-          "Lost Crystal ×3",
-          "Dreamlight Mixed Sweets ×2"
+          "Stellar Jade ×50",
+          "Credits ×10,000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "4BQSPDKLVQFF",
+        "code": "BTN5EL69P6K3",
         "status": "expired",
         "rewards": [
-          "Camo Paint ×3"
+          "Stellar Jade ×50",
+          "Credits ×10,000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "4T28RJM4MS3B",
+        "code": "BZ61Z8D5Q6K1",
+        "status": "expired",
+        "rewards": [
+          "Traveler's Guide ×3",
+          "Immortal's Delight ×3",
+          "Credits ×20,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "CA353MC6WMQB",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Refined Aether ×4"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "CA395VK8ULCP",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Credit ×50000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "CB2RUY7Y2P9B",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×50",
@@ -2068,30 +2147,96 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "4TJ9UZ7Z36N7",
+        "code": "CHARMEDONE",
         "status": "expired",
         "rewards": [
-          "Stellar Jade ×50",
-          "Credit ×10,000"
+          "Adventure Log ×4"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "5AJTZPPMN8VB",
+        "code": "CIPHERLOOT",
+        "status": "expired",
+        "rewards": [
+          "Traveler's Guide ×3",
+          "Purple Consumables ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "CM25RWG44W62",
+        "status": "expired",
+        "rewards": [
+          "Credits ×30,000",
+          "Traveler's Guide ×3"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "CM26EFGH5678",
+        "status": "expired",
+        "rewards": [
+          "Traveler's Guide ×3",
+          "Credits ×30,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "CODE",
+        "status": "expired",
+        "rewards": [
+          "reward"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "CS75WMP976AK",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100"
@@ -2101,167 +2246,81 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "5O6PU1V2W3X4",
-        "status": "expired",
-        "rewards": [
-          "Credits ×20,000",
-          "Traveler's Guide ×3",
-          "Dried Sagelore Fruit ×3"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "5S9BND25CRBK",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "5T3Y6764D3Q3",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "5TJE2WYM6C6T",
-        "status": "expired",
-        "rewards": [
-          "Credits ×5000",
-          "Signature Chili Oil Beef Offal Stew ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "5TPBPGAGBDAK",
+        "code": "CSJ882LL4BHF",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
-          "Refined Aether ×4"
+          "Traveler's Guide ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "6B976L2STURF",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "6B9BFPK58Q3T",
+        "code": "CT2N72RRUAJK",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
-          "Refined Aether ×4"
+          "Traveler's Guide ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "6T3F5HVD6LK7",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "6T96N52TADN7",
+        "code": "DA3VV367PP7X",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
-          "Refined Aether ×4"
+          "Traveler's Guide ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "7A324EYX6SHT",
+        "code": "DB22LWYXPSY3",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jades ×100",
+          "Refined Aether ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "DB3FKWZ4NUG7",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
@@ -2272,131 +2331,13 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "7B36DCTC5SZ7",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7B4VU9SSYEVT",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credit ×10000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7B6B7GBZTVTB",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×100",
-          "Credits ×50,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7S2QGPW4R7YK",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credit ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7S4AD2X35NE3",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×100",
-          "Traveler's Guide ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7S9SPCJ5CRUT",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×100",
-          "Credits ×50,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7T34K5YLU5GT",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "7T3R83MMMTY3",
+        "code": "DB7A64BW8LC7",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
@@ -2407,64 +2348,30 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "8A6T6LBFQ4D3",
+        "code": "DBJ9RJLMLSZB",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
-          "Traveler's Guide ×5"
+          "Credit ×50000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "8B64E57RPP3P",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "8SMSVJWJM7ZT",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credit ×10000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "9BJ8YE37HM8B",
+        "code": "DBKMW7MA6XB3",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×50",
@@ -2475,165 +2382,83 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "9TRB7C2LDQBP",
+        "code": "DEF3C9D0E1F2",
         "status": "expired",
         "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
+          "Credits ×20,000",
+          "Traveler's Guide ×3",
+          "Cosmic Fried Rice ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "AA2G7664C2RX",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "AA39GPEL9NHB",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×100",
-          "Traveler's Guide ×5"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ABC1CDEF0123",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jades",
-          "EXP materials"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ABC1GHIJ4567",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credits ×10000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ABKN6KR9UB5B",
-        "status": "expired",
-        "rewards": [
-          "Stellar Jade ×50",
-          "Credit ×10,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ACEDETECTIVE",
-        "status": "expired",
-        "rewards": [
-          "Traveler's Guide ×3"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "AEONAHA",
+        "code": "DEF3Y5Z6A7B8",
         "status": "expired",
         "rewards": [
           "Traveler's Guide ×3",
-          "Aeon Balloon ×2"
+          "Cosmic Fried Rice ×3",
+          "Credit ×20000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "AGLAEAGIFT",
+        "code": "DIVEINTODREAMS",
         "status": "expired",
         "rewards": [
-          "Traveler's Guide ×3",
-          "Chrysis Heir Dolium ×2"
+          "Credits ×5000",
+          "Bottled Soda ×2"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "AHABLESSYOU",
+        "code": "DREAMTOGETHER",
+        "status": "expired",
+        "rewards": [
+          "Credits ×5000",
+          "Flaming Potent Tea ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "DSJKDYQF82J3",
         "status": "expired",
         "rewards": [
           "Stellar Jade ×100",
@@ -2644,9 +2469,248 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "DSLSPNBREASP",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×50",
+          "Credit ×10000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "DTJ7CVACLBGF",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Refined Aether ×4"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "EA8BKR4JL93T",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Traveler's Guide ×5"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "EAJJPMN3DDE3",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Refined Aether ×4"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "EB28LCJRU4W3",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×50",
+          "Credit ×10,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "EB395CJ8V5XF",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×100",
+          "Refined Aether ×4"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "EB3KUYQW833P",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×50",
+          "Credits ×10,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "EBKLKMGLVMG7",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×120"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ELFNBN5W2J",
+        "status": "expired",
+        "rewards": [
+          "Lost Gold Fragment ×3",
+          "Energy Drink ×2",
+          "Startaro Bubble, ×2",
+          "Credits ×10,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FA2CU3P7P6QT",
+        "status": "expired",
+        "rewards": [
+          "Stellar Jade ×50",
+          "Credits ×10,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FEIXIAO0910",
+        "status": "expired",
+        "rewards": [
+          "Jade Marrow Diffusion ×2",
+          "Credit ×5000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FEIXIAOFILES",
+        "status": "expired",
+        "rewards": [
+          "Lost Crystal ×3",
+          "Five-Grain Jade Elixir ×2"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FEIXIAOGENERAL",
+        "status": "expired",
+        "rewards": [
+          "Five-Grain Jade Elixir ×2",
+          "Credit ×5000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "FEIXIAOGIFT",
+        "status": "expired",
+        "rewards": [
+          "Adventure Log ×2",
+          "Credits ×5000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       }
     ],
@@ -2782,107 +2846,66 @@
         }
       },
       {
-        "code": "3BRINGER1202",
+        "code": "SUNCHASER",
         "status": "expired",
         "rewards": [
-          "Polychrome ×120"
+          "Dennies ×30000",
+          "Polychrome ×300",
+          "W-Engine Energy Module ×3",
+          "Senior Investigator Logs ×2"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "4BPDRBT459RH",
+        "code": "YANAGIGIFTALL",
         "status": "expired",
         "rewards": [
-          "Denny ×6,000"
+          "Official Investigator Log ×10,000",
+          "W-Engine Power Supply ×10",
+          "Crystallized Plating Agent ×10"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "5OZ2HDP95I",
+        "code": "YUZUHAGIFT",
         "status": "expired",
         "rewards": [
-          "Denny ×20,000"
+          "Official Investigator Log ×10",
+          "Denny ×10,000",
+          "W-Engine Power Supply ×10",
+          "Crystallized Plating Agent ×10"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "64GM5HQF2F",
+        "code": "ZENLESSLAUNCH",
         "status": "expired",
         "rewards": [
-          "Denny ×20,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ABZVGEWK3O",
-        "status": "expired",
-        "rewards": [
-          "Denny ×20,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ALICEYUZUHA",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×50"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "AODDEBUT",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×30",
-          "Senior Investigator Log ×3",
+          "Polychrome ×60",
           "Denny ×6,666"
         ],
         "sources": [
@@ -2890,30 +2913,130 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "ASTRANOMICAL",
+        "code": "ZENLESSZONEZERO",
         "status": "expired",
         "rewards": [
-          "Polychrome, x2 Senior Investigator Log, x3 W-Engine Energy Module, ×300",
-          "30k Dennies"
+          "Tips & StrategiesTeam Synergy MattersMaster Dodge and Assist TimingUse Resources WiselyTake Advantage of Daily ContentUnderstand Enemy Weaknesses"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "BANDP43VWC7H",
+        "code": "ZHAOISFREE",
+        "status": "expired",
+        "rewards": [
+          "Polychromes ×50"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ15MINA",
+        "status": "expired",
+        "rewards": [
+          "Polychromes ×60",
+          "Dennies ×666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ15MIORI",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ15MOLLO",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Dennies ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ15SWEETILY",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Dennies ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ15VINHETEIRO",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ16SPECIAL",
         "status": "expired",
         "rewards": [
           "Polychrome ×60",
@@ -2924,64 +3047,711 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "BEYONDTHECLOUDS",
+        "code": "ZZZ17SHOWUNFOLD",
         "status": "expired",
         "rewards": [
-          "Dennies ×30000",
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ17TIMOTHYRANDY",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ17XSZ5Y11M",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ2024",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×50",
+          "Denny ×6,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ2026",
+        "status": "expired",
+        "rewards": [
+          "Senior Investigator Logs ×5",
+          "W-Engine Energy Modules ×2",
+          "30k Dennies"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ20CHIKEN",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ20NEWSEASON",
+        "status": "expired",
+        "rewards": [
+          "Polychromes ×60",
+          "Dennies ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ20REGGIE",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ20SIMI",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ21EDDIE",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ21SUMMER",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ22INDIANASOUF",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ22OBOLSQUAD",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ23SWEETILY",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ24DILLONGOO",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ24KRAMPUS",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ25BZV8P33M",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ25CHIKEN",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ25FXH1M90I",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ25GINGERPALE",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ25MINA",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ25ROWBY",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×50"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ25VOIDHUNTERRISES",
+        "status": "expired",
+        "rewards": [
+          "Polychromes ×60"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ26DELUSION",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ26KYU5C44A",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ26UZC2J37W",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ27CHAMPION",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ27ZYU9H99K",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ28FCY1S70N",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ28HERO",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ28ZCY1L09B",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ2NDSEASON",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×50"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ2YEAR",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×50"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ30BANGBOO",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ31REMIELLE",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×60",
+          "Denny ×6,666"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ4PC",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×50",
+          "Official Investigator Log ×2",
+          "W-Engine Power Supply ×3",
+          "Bangboo Algorithm Module ×1"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZ4PCPCREDEEMCODE",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×50"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZANGELS",
+        "status": "expired",
+        "rewards": [
+          "Polychrome ×50"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZANIMATE",
+        "status": "expired",
+        "rewards": [
+          "W-Engine Energy Module ×1",
+          "Senior Investigator Log ×1",
+          "Denny ×15,000"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZANNIVERSARY",
+        "status": "expired",
+        "rewards": [
           "Polychrome ×300",
+          "Senior Investigator Logs ×2",
           "W-Engine Energy Module ×3",
-          "Senior Investigator Logs ×2"
+          "30k Dennies"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "BJLHLMVGCN",
+        "code": "ZZZAOD0206",
         "status": "expired",
         "rewards": [
-          "20k Dennies"
+          "Polychrome ×10",
+          "Senior Investigator Log ×2",
+          "W-Engine Energy Module ×2",
+          "Denny ×5,000"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "BJLHLMVGCN / 5OZ2HDP95I",
-        "status": "expired",
-        "rewards": [
-          "20k Dennies"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "CATCHABOO",
+        "code": "ZZZASSEMBLE",
         "status": "expired",
         "rewards": [
           "Polychrome ×30"
@@ -2991,15 +3761,51 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "CBW0884678",
+        "code": "ZZZCREATOR25",
         "status": "expired",
         "rewards": [
+          "Polychrome ×20",
+          "Denny"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZCREATOR26",
+        "status": "expired",
+        "rewards": [
+          "Senior Investigator Logs ×2",
+          "W-Engine Energy Module ×3",
+          "10k Dennies"
+        ],
+        "sources": [
+          "hoyoverse-api"
+        ],
+        "permanent": false,
+        "regional": false,
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
+        "expiresAt": null,
+        "expiredAt": "2026-12-23T17:13:32.179Z",
+        "note": null
+      },
+      {
+        "code": "ZZZCUTENESS",
+        "status": "expired",
+        "rewards": [
+          "W-Engine Energy Module ×1",
           "Denny ×20,000"
         ],
         "sources": [
@@ -3007,810 +3813,60 @@
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "CODE",
-        "status": "expired",
-        "rewards": [
-          "reward"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "DIALYN1125",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×60",
-          "Dennies ×6,666"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "DREAMINGANGEL",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Module ×3",
-          "30k Dennies"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "FLINTWORKS",
-        "status": "expired",
-        "rewards": [
-          "Dennies ×30000",
-          "Polychrome ×300",
-          "W-Engine Energy Module ×3",
-          "Senior Investigator Logs ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "HARUMASAFREE",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×50"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "HARUMASAGIFTALL",
-        "status": "expired",
-        "rewards": [
-          "Denny ×10,000, Official Investigator Log ×10"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "HOLLOWRUN33",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×20",
-          "Denny ×2222"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "HSAHLWFEFE",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×60",
-          "Denny ×6666"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "INKSHIFT33",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×20",
-          "Denny ×2222"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "JRNY2SKY",
-        "status": "expired",
-        "rewards": [
-          "Dennies ×30000",
-          "Polychrome ×300",
-          "W-Engine Energy Module ×3",
-          "Senior Investigator Logs ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "KANURBT5MQ8D",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×40"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "KRAMPUS",
-        "status": "expired",
-        "rewards": [
-          "Dennies ×30000",
-          "Polychrome ×300",
-          "W-Engine Energy Module ×3",
-          "Senior Investigator Logs ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "LEVELUP33",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×20",
-          "Denny ×2222"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "LIVESTREAM CODE",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Module ×3",
-          "Denny ×30000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "LS7FG347AHRH",
-        "status": "expired",
-        "rewards": [
-          "Polychromes ×10",
-          "Crystallized Plating Agent ×4",
-          "Official Investigator Log x4. Denny ×6666"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "LUCIA1015",
-        "status": "expired",
-        "rewards": [
-          "Dennies ×30000",
-          "Polychrome ×300",
-          "W-Engine Energy Module ×3",
-          "Senior Investigator Logs ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "MEETTHEVOIDHUNTER",
-        "status": "expired",
-        "rewards": [
-          "Polychromes ×30"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "MEETTHEVOIDHUNTER / ZZZ25VOIDHUNTERRISES",
+        "code": "ZZZDREAMLAND",
         "status": "expired",
         "rewards": [
           "Polychrome ×30",
-          "Senior Investigator Logs ×3",
-          "Dennies ×6,666"
+          "Denny ×6,666"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "MISSHISS",
+        "code": "ZZZFM",
         "status": "expired",
         "rewards": [
-          "Polychrome ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Module ×3",
-          "Denny ×30,000"
+          "Senior Investigator Logs, x3 W-Engine Energy Module, x3 Ether Plating Agent, x1 Ether Battery, 50k Dennies ×3"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       },
       {
-        "code": "MIYABIRELEASE",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×60"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "MOCKINGBIRD",
-        "status": "expired",
-        "rewards": [
-          "Polychrome, x2 Senior Investigator Log, x3 W-Engine Energy Module, ×300",
-          "30k Dennies"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "NB6D9SB4MPSZ",
-        "status": "expired",
-        "rewards": [
-          "Crystallized Plating Agent ×6"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "NIJIDELUSION",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×60",
-          "Official Investigator Log ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "NIJIZZZSUMMER",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×60"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "NS6U9TTLM6AV",
-        "status": "expired",
-        "rewards": [
-          "Bangboo Algorithm Module ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "OBOLSQUAD",
-        "status": "expired",
-        "rewards": [
-          "Polychromes ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Modules ×3",
-          "Dennies ×30,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "PEY0T25T",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×60",
-          "Dennies ×6,666"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "PROMEIA",
-        "status": "expired",
-        "rewards": [
-          "Dennies ×30000",
-          "Polychrome ×300",
-          "W-Engine Energy Module ×3",
-          "Senior Investigator Logs ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "REMIELLE0729",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×120"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "REMIELLEDANCE31",
+        "code": "ZZZFOR",
         "status": "expired",
         "rewards": [
           "Polychrome ×20",
-          "Denny ×8888",
-          "Official Investigator Log ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "ROSCAELIFER0617",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×30"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "RPANNIVERSARY",
-        "status": "expired",
-        "rewards": [
-          "Polychromes ×60",
-          "Official Investigator Log ×2",
-          "W-Engine Power Supply ×2",
-          "Bangboo Algorithm Module ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "SGJADSHBF",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×60",
-          "Denny ×6666"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "SHUNGUANGWINTERGIFT",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×30"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "SOLDIER0ANBY",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Module ×3",
-          "Denny ×30,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "SPOOKSHACK",
-        "status": "expired",
-        "rewards": [
-          "Dennies ×30000",
-          "Polychrome ×300",
-          "W-Engine Energy Module ×3",
-          "Senior Investigator Logs ×2"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "SUNBRINGER",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×30"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "TOURDEINFERNO",
-        "status": "expired",
-        "rewards": [
-          "Polychromes ×300",
           "Denny ×30,000",
-          "Senior Investigator Logs ×2",
-          "W-Engine Energy Modules ×3"
+          "Ether Plating Agent ×5"
         ],
         "sources": [
           "hoyoverse-api"
         ],
         "permanent": false,
         "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
+        "firstSeenAt": "2026-12-23T17:13:32.179Z",
         "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "UNDERCOVERRNB",
-        "status": "expired",
-        "rewards": [
-          "Denny ×30,000",
-          "Senior Investigator Logs ×2",
-          "W-Engine Energy Modules ×3"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "USNC9SB4499R",
-        "status": "expired",
-        "rewards": [
-          "W-Engine Power Supply ×6"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "VIRTUALREVENGE",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Module ×3",
-          "Denny ×30,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "VOIDHUNTER",
-        "status": "expired",
-        "rewards": [
-          "Polychromes ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Modules ×3",
-          "Dennies ×30,000"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "VOIDHUNTER1230",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×300",
-          "Senior Investigator Log ×2",
-          "W-Engine Energy Module ×3",
-          "30k Dennies,"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "VRELEASE25",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×100"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "VRELEASE31",
-        "status": "expired",
-        "rewards": [
-          "Polychrome ×50"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
-        "note": null
-      },
-      {
-        "code": "XTNDQAS44985",
-        "status": "expired",
-        "rewards": [
-          "Official Investigator Log ×4"
-        ],
-        "sources": [
-          "hoyoverse-api"
-        ],
-        "permanent": false,
-        "regional": false,
-        "firstSeenAt": "2026-12-23T16:42:53.859Z",
-        "expiresAt": null,
-        "expiredAt": "2026-12-23T16:42:53.859Z",
+        "expiredAt": "2026-12-23T17:13:32.179Z",
         "note": null
       }
     ],

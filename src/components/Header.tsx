@@ -3,12 +3,14 @@ import { BookOpen, DatabaseBackup, Globe, Moon, Sparkles, Sun } from 'lucide-rea
 import { SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
 import { formatDateShort } from '../utils/date';
-import type { Locale, Theme } from '../types';
+import type { AppPage, Locale, Theme } from '../types';
 
 interface HeaderProps {
+  page: AppPage;
   locale: Locale;
   theme: Theme;
   updatedAt: string | null;
+  onNavigatePage: (page: AppPage) => void;
   onToggleLocale: () => void;
   onToggleTheme: () => void;
   onOpenGuide: () => void;
@@ -16,9 +18,11 @@ interface HeaderProps {
 }
 
 export function Header({
+  page,
   locale,
   theme,
   updatedAt,
+  onNavigatePage,
   onToggleLocale,
   onToggleTheme,
   onOpenGuide,
@@ -27,8 +31,14 @@ export function Header({
   return (
     <header className="site-header">
       <div className="container header-inner">
-        <div className="brand-group">
-          <motion.div
+        <button
+          id="brand-home-link"
+          type="button"
+          className="brand-group brand-group--interactive"
+          onClick={() => onNavigatePage('home')}
+          aria-label={t(locale, 'navHome')}
+        >
+          <motion.span
             className="brand-mark"
             whileHover={{ rotate: 12, scale: 1.05 }}
             whileTap={{ scale: 0.94 }}
@@ -36,16 +46,53 @@ export function Header({
             aria-hidden="true"
           >
             <Sparkles size={18} strokeWidth={2.2} />
-          </motion.div>
-          <div className="brand-text">
-            <h1 className="brand-title">{t(locale, 'brandTitle')}</h1>
+          </motion.span>
+          <span className="brand-text">
+            <span className="brand-title">{t(locale, 'brandTitle')}</span>
             <span className="brand-meta">
               {updatedAt
                 ? `${t(locale, 'lastUpdated')} ${formatDateShort(updatedAt, locale)}`
                 : t(locale, 'brandSubtitle')}
             </span>
-          </div>
-        </div>
+          </span>
+        </button>
+
+        {/* Centered Apple-style Route Pill (Desktop) */}
+        <nav className="header-nav" aria-label="Primary navigation">
+          <button
+            id="nav-home"
+            type="button"
+            className={`header-nav__btn ${page === 'home' ? 'header-nav__btn--active' : ''}`}
+            aria-current={page === 'home' ? 'page' : undefined}
+            onClick={() => onNavigatePage('home')}
+          >
+            {page === 'home' && (
+              <motion.span
+                layoutId="navRoutePill"
+                className="header-nav__pill"
+                transition={SPRING_SNAPPY}
+              />
+            )}
+            <span>{t(locale, 'navHome')}</span>
+          </button>
+
+          <button
+            id="nav-codes"
+            type="button"
+            className={`header-nav__btn ${page === 'codes' ? 'header-nav__btn--active' : ''}`}
+            aria-current={page === 'codes' ? 'page' : undefined}
+            onClick={() => onNavigatePage('codes')}
+          >
+            {page === 'codes' && (
+              <motion.span
+                layoutId="navRoutePill"
+                className="header-nav__pill"
+                transition={SPRING_SNAPPY}
+              />
+            )}
+            <span>{t(locale, 'navCodes')}</span>
+          </button>
+        </nav>
 
         <div className="header-actions">
           <motion.button

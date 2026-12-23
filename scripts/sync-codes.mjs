@@ -16,6 +16,8 @@ const MANUAL_PATH = path.join(ROOT_DIR, 'data', 'manual-codes.json');
 const DRY_RUN = process.argv.includes('--dry-run');
 const TIMEOUT_MS = 15_000;
 
+const HOYO_CODES_ORIGIN = 'https://hoyo-codes.seria.moe';
+
 const HOYO_CODES_SLUGS = {
   genshin: 'genshin',
   hsr: 'hkrpg',
@@ -36,6 +38,7 @@ const HOYOVERSE_API_BASES = [
 ];
 
 async function fetchJson(url) {
+  const start = performance.now();
   const res = await fetch(url, {
     headers: {
       Accept: 'application/json',
@@ -46,17 +49,19 @@ async function fetchJson(url) {
   if (!res.ok) {
     throw new Error(`HTTP ${res.status} from ${url}`);
   }
-  return res.json();
+  const json = await res.json();
+  const latencyMs = Math.max(1, Math.round(performance.now() - start));
+  return { json, latencyMs };
 }
 
 async function fetchHoyoCodes(gameId) {
   const slug = HOYO_CODES_SLUGS[gameId];
-  const url = `https://hoyo-codes.seria.moe/codes?game=${encodeURIComponent(slug)}`;
+  const url = `${HOYO_CODES_ORIGIN}/codes?game=${encodeURIComponent(slug)}`;
   try {
-    const json = await fetchJson(url);
+    const { json, latencyMs } = await fetchJson(url);
     const parsed = parseHoyoCodesPayload(json);
     if (!parsed) throw new Error('Unexpected payload schema');
-    return parsed;
+    return { parsed, latencyMs, endpoint: HOYO_CODES_ORIGIN };
   } catch (err) {
     console.warn(`[hoyo-codes] ${gameId} unavailable: ${err.message}`);
     return null;
@@ -65,18 +70,31 @@ async function fetchHoyoCodes(gameId) {
 
 async function fetchHoyoverseApi(gameId) {
   const slug = HOYOVERSE_API_SLUGS[gameId];
-  for (const base of HOYOVERSE_API_BASES) {
+  for (let i = 0; i < HOYOVERSE_API_BASES.length; i += 1) {
+    const base = HOYOVERSE_API_BASES[i];
     const url = `${base}/${encodeURIComponent(slug)}/codes`;
     try {
-      const json = await fetchJson(url);
+      const { json, latencyMs } = await fetchJson(url);
       const parsed = parseHoyoverseApiPayload(json);
       if (!parsed) throw new Error('Unexpected payload schema');
-      return parsed;
+      return { parsed, latencyMs, endpoint: base, fallbackUsed: i > 0 };
     } catch (err) {
       console.warn(`[hoyoverse-api] ${gameId} failed on ${base}: ${err.message}`);
     }
   }
   return null;
+}
+
+function avgLatency(latencies) {
+  if (!latencies.length) return null;
+  const sum = latencies.reduce((acc, n) => acc + n, 0);
+  return Math.round(sum / latencies.length);
+}
+
+function deriveStatus(okCount, total) {
+  if (okCount === total) return 'ok';
+  if (okCount > 0) return 'partial';
+  return 'unavailable';
 }
 
 async function readJsonSafe(filePath, fallback) {
@@ -104,15 +122,29 @@ async function main() {
   const nextGames = {};
   let hoyoOkCount = 0;
   let hoyoverseOkCount = 0;
+  const hoyoLatencies = [];
+  const hoyoverseLatencies = [];
+  let hoyoverseFallbackUsed = false;
+  let hoyoverseActiveEndpoint = HOYOVERSE_API_BASES[0];
 
   for (const gameId of GAME_IDS) {
-    const [hoyoCodes, hoyoverseApi] = await Promise.all([
+    const [hoyoResult, hoyoverseResult] = await Promise.all([
       fetchHoyoCodes(gameId),
       fetchHoyoverseApi(gameId),
     ]);
 
-    if (hoyoCodes) hoyoOkCount += 1;
-    if (hoyoverseApi) hoyoverseOkCount += 1;
+    if (hoyoResult) {
+      hoyoOkCount += 1;
+      hoyoLatencies.push(hoyoResult.latencyMs);
+    }
+    if (hoyoverseResult) {
+      hoyoverseOkCount += 1;
+      hoyoverseLatencies.push(hoyoverseResult.latencyMs);
+      if (hoyoverseResult.fallbackUsed) {
+        hoyoverseFallbackUsed = true;
+        hoyoverseActiveEndpoint = hoyoverseResult.endpoint;
+      }
+    }
 
     const existing = Array.isArray(prevDataset.games?.[gameId])
       ? prevDataset.games[gameId]
@@ -129,8 +161,8 @@ async function main() {
 
     const merged = mergeGameCodes({
       existing,
-      hoyoCodes,
-      hoyoverseApi,
+      hoyoCodes: hoyoResult ? hoyoResult.parsed : null,
+      hoyoverseApi: hoyoverseResult ? hoyoverseResult.parsed : null,
       manualAddOrOverride,
       manualForceExpire,
       nowIso,
@@ -142,26 +174,41 @@ async function main() {
     const expiredCount = merged.filter((c) => c.status === 'expired').length;
     console.log(
       `[${gameId}] active=${activeCount} expired=${expiredCount} ` +
-        `(hoyo-codes=${hoyoCodes ? 'ok' : 'skip'}, hoyoverse-api=${hoyoverseApi ? 'ok' : 'skip'})`
+        `(hoyo-codes=${hoyoResult ? `ok ${hoyoResult.latencyMs}ms` : 'skip'}, ` +
+        `hoyoverse-api=${hoyoverseResult ? `ok ${hoyoverseResult.latencyMs}ms` : 'skip'})`
     );
   }
+
+  const hoyoStatus = deriveStatus(hoyoOkCount, GAME_IDS.length);
+  const hoyoverseStatus = deriveStatus(hoyoverseOkCount, GAME_IDS.length);
 
   const nextDataset = {
     schemaVersion: 1,
     updatedAt: nowIso,
     sourceStatus: {
-      'hoyo-codes':
-        hoyoOkCount === GAME_IDS.length
-          ? 'ok'
-          : hoyoOkCount > 0
-            ? 'partial'
-            : 'unavailable',
-      'hoyoverse-api':
-        hoyoverseOkCount === GAME_IDS.length
-          ? 'ok'
-          : hoyoverseOkCount > 0
-            ? 'partial'
-            : 'unavailable',
+      'hoyo-codes': hoyoStatus,
+      'hoyoverse-api': hoyoverseStatus,
+    },
+    sourceDetails: {
+      'hoyo-codes': {
+        status: hoyoStatus,
+        endpoint: HOYO_CODES_ORIGIN,
+        okGames: hoyoOkCount,
+        totalGames: GAME_IDS.length,
+        avgLatencyMs: avgLatency(hoyoLatencies),
+      },
+      'hoyoverse-api': {
+        status: hoyoverseStatus,
+        endpoint: hoyoverseActiveEndpoint,
+        fallbackUsed: hoyoverseFallbackUsed,
+        okGames: hoyoverseOkCount,
+        totalGames: GAME_IDS.length,
+        avgLatencyMs: avgLatency(hoyoverseLatencies),
+      },
+      manual: {
+        overrideCount: Array.isArray(manual.addOrOverride) ? manual.addOrOverride.length : 0,
+        forceExpireCount: Array.isArray(manual.forceExpire) ? manual.forceExpire.length : 0,
+      },
     },
     games: nextGames,
   };

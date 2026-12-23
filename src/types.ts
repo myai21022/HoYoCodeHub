@@ -2,6 +2,8 @@ export type GameId = 'genshin' | 'hsr' | 'zzz' | 'petit-planet';
 
 export type GameFilter = 'all' | GameId;
 
+export type AppPage = 'home' | 'codes';
+
 export type CodeStatus = 'active' | 'expired';
 
 export type Locale = 'zh-Hant' | 'en';
@@ -31,10 +33,31 @@ export interface FlattenedCodeEntry extends CodeEntry {
   key: string; // `${gameId}:${code.toUpperCase()}`
 }
 
+export interface SourceDetail {
+  status: 'ok' | 'partial' | 'unavailable' | 'seed';
+  endpoint: string;
+  fallbackUsed?: boolean;
+  okGames: number;
+  totalGames: number;
+  avgLatencyMs: number | null;
+}
+
+export interface ManualSourceDetail {
+  overrideCount: number;
+  forceExpireCount: number;
+}
+
+export interface SourceDetails {
+  'hoyo-codes': SourceDetail;
+  'hoyoverse-api': SourceDetail;
+  manual: ManualSourceDetail;
+}
+
 export interface CodesDataset {
   schemaVersion: number;
   updatedAt: string;
   sourceStatus: Record<string, string>;
+  sourceDetails?: SourceDetails;
   games: Record<GameId, CodeEntry[]>;
 }
 

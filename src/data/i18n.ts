@@ -4,6 +4,8 @@ const ZH_HANT = {
   brandTitle: 'HoYoCodeHub',
   brandSubtitle: 'HoYoverse 兌換碼收集站',
   lastUpdated: '上次同步',
+  navHome: '首頁',
+  navCodes: '兌換碼',
   guideBtn: '兌換教學',
   backupBtn: '備份進度',
   langToggle: 'EN',
@@ -68,6 +70,98 @@ const ZH_HANT = {
   retryBtn: '重新載入',
   footerDisclaimer: '本網站為玩家個人整理專案，與 HoYoverse / miHoYo 無關。所有兌換碼與獎勵內容以官方實際發放為準。',
   footerSyncHint: '資料由 GitHub Actions 每 3 小時自動同步公開社群 API，並支援手動覆寫補充。',
+
+  // Home Page (Full-viewport scroll-snap slides)
+  homeSlideNavHero: '總覽',
+  homeSlideNavAbout: '網站介紹',
+  homeSlideNavApi: 'API 狀態',
+  homeSlideNavDisclaimer: '免責聲明',
+  homeHeroEyebrow: 'HOYOVERSE 兌換碼中心',
+  homeHeroTitle: 'HoYoverse 兌換碼圖鑑',
+  homeHeroSubtitle:
+    '一站式收集《原神》、《崩壞：星穹鐵道》、《絕區零》同《星布谷地》最新官方兌換碼，支援自動填入官網與本地進度追蹤。',
+  homeHeroCtaPrimary: '瀏覽全部有效碼',
+  homeHeroCtaSecondary: '兌換教學',
+  homeStatActive: '有效兌換碼',
+  homeStatGames: '支援遊戲',
+  homeStatInterval: '每 3 小時同步',
+  homeCardActiveCount: '{count} 組有效',
+  homeCardUnclaimedCount: '{count} 組未領',
+  homeScrollHint: '向下探索',
+
+  homeAboutEyebrow: 'ABOUT · 網站介紹',
+  homeAboutTitle: '為 HoYoverse 玩家而設嘅零干擾工具',
+  homeAboutLead:
+    '將分散於直播、社群同各遊戲官網嘅序號統一整理，開網頁即抄、跳轉即領，再亦唔會漏領任何一粒原石或露芽。',
+  homeFeature1Title: '一鍵官方兌換',
+  homeFeature1Desc:
+    '點擊「前往兌換」即自動帶入 ?code= 參數跳轉四款遊戲官方禮包頁，並自動將英文獎勵翻譯成繁體中文。',
+  homeFeature2Title: '雙來源自動同步',
+  homeFeature2Desc:
+    'GitHub Actions 每 3 小時聚合 hoyo-codes（HoYoLAB 驗證）與 hoyoverse-api 雙節點，並支援 manual-codes.json 最高優先覆寫。',
+  homeFeature3Title: '零登入本機追蹤',
+  homeFeature3Desc:
+    '無需建立帳號或提供密碼，所有「已兌換」紀錄儲存於你嘅瀏覽器 localStorage，並支援 JSON 匯出與跨裝置還原。',
+  homeFlowStep1: 'GitHub Actions 每 3 小時偵測新碼',
+  homeFlowStep2: '複製或一鍵帶入官網兌換',
+  homeFlowStep3: '靈動島一按標記已領取',
+
+  homeApiEyebrow: 'API STATUS · 即時同步狀態',
+  homeApiTitle: '資料來源與同步監控',
+  homeApiLead:
+    '所有指標均由最新一次 GitHub Actions 同步時實測寫入 public/data/codes.json，確保前端靜態高速載入且無 CORS 限制。',
+  apiOverallOk: '全部資料來源正常運作',
+  apiOverallPartial: '部分來源降級（已啟用備援）',
+  apiOverallUnavailable: '使用快取資料（上游暫時不可達）',
+  apiOverallSeed: '初始種子資料模式',
+  apiStatusOk: '正常運作',
+  apiStatusPartial: '部分可用',
+  apiStatusUnavailable: '暫時異常',
+  apiStatusSeed: '種子模式',
+  apiStatusPriority: '最高優先',
+  apiLastSynced: '最近同步時間',
+  apiSyncCadence: '自動同步頻率：每 3 小時',
+  apiGamesCovered: '覆蓋遊戲',
+  apiAvgLatency: '平均回應',
+  apiActiveNode: '使用節點',
+  apiFallbackBadge: '已切換備援',
+  apiSourceHoyoDesc: '經 HoYoLAB 實測驗證之有效兌換碼來源',
+  apiSourceHoyoverseDesc: '涵蓋有效碼與已失效歸檔（支援雙節點備援）',
+  apiSourceManualTitle: 'Manual Overrides',
+  apiSourceManualDesc: 'data/manual-codes.json 手動補充與限時規則',
+  apiManualOverridesCount: '{count} 筆補充 / 覆寫',
+  apiManualExpireCount: '{count} 筆強制失效',
+  apiExpiredArchived: '{count} 筆歸檔',
+  apiLatencyUnknown: '—',
+
+  homeDisclaimerEyebrow: 'DISCLAIMER · 免責聲明與使用須知',
+  homeDisclaimerTitle: '透明、安全、純玩家整理專案',
+  homeDisclaimerLead:
+    '使用本站前請先了解以下權利歸屬、兌換限制與本機隱私承諾。',
+  disclaimer1Title: '非官方專案聲明',
+  disclaimer1Desc:
+    'HoYoCodeHub 為個人玩家整理與技術示範工具，與 HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo 無任何關聯、贊助或授權關係。',
+  disclaimer2Title: '商標與版權歸屬',
+  disclaimer2Desc:
+    '《原神》、《崩壞：星穹鐵道》、《絕區零》、《星布谷地》之遊戲名稱、道具名稱及相關商標權利均屬其原官方所有。',
+  disclaimer3Title: '時效與兌換準則',
+  disclaimer3Desc:
+    '部分兌換碼具名額上限、伺服器或地區限制，亦可能隨時提前失效。所有獎勵內容與兌換結果一律以遊戲官方實際發放為準。',
+  disclaimer4Title: '隱私與帳號安全',
+  disclaimer4Desc:
+    '本站絕不會要求你登入、輸入或上傳任何 HoYoverse 帳號密碼或 Cookie。已兌換打勾紀錄僅儲存於本機瀏覽器 localStorage。',
+  homeDisclaimerCta: '立即前往查看兌換碼',
+
+  // Shared Multi-Column Footer
+  footerColGames: '遊戲目錄',
+  footerColPortals: '官方兌換入口',
+  footerColTools: '網站功能',
+  footerHomeLink: '首頁總覽',
+  footerCodesLink: '兌換碼清單',
+  footerAllGames: '全部遊戲',
+  footerCopyright: '© {year} HoYoCodeHub · 非官方玩家整理工具',
+  footerSyncStatusLabel: '同步狀態',
+
   // Backup Modal
   backupTitle: '本地兌換進度與備份',
   backupSubtitle: '進度僅儲存於你呢部裝置嘅瀏覽器 localStorage，無需登入帳號。',
@@ -99,6 +193,8 @@ const EN: Record<keyof typeof ZH_HANT, string> = {
   brandTitle: 'HoYoCodeHub',
   brandSubtitle: 'HoYoverse Code Tracker',
   lastUpdated: 'Synced',
+  navHome: 'Home',
+  navCodes: 'Codes',
   guideBtn: 'Guide',
   backupBtn: 'Backup',
   langToggle: '繁中',
@@ -163,6 +259,98 @@ const EN: Record<keyof typeof ZH_HANT, string> = {
   retryBtn: 'Retry',
   footerDisclaimer: 'Fan-made utility not affiliated with HoYoverse / miHoYo. Official in-game redemption results always take precedence.',
   footerSyncHint: 'Automatically synced every 3 hours via GitHub Actions with manual override support.',
+
+  // Home Page
+  homeSlideNavHero: 'Overview',
+  homeSlideNavAbout: 'About',
+  homeSlideNavApi: 'API Status',
+  homeSlideNavDisclaimer: 'Disclaimer',
+  homeHeroEyebrow: 'HOYOVERSE CODE HUB',
+  homeHeroTitle: 'HoYoverse Code Compendium',
+  homeHeroSubtitle:
+    'One clean hub for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet redemption codes — pre-filled official links and local progress tracking.',
+  homeHeroCtaPrimary: 'Browse Active Codes',
+  homeHeroCtaSecondary: 'Redeem Guide',
+  homeStatActive: 'Active Codes',
+  homeStatGames: 'Games Covered',
+  homeStatInterval: 'Every 3h Sync',
+  homeCardActiveCount: '{count} active',
+  homeCardUnclaimedCount: '{count} left',
+  homeScrollHint: 'Scroll to explore',
+
+  homeAboutEyebrow: 'ABOUT',
+  homeAboutTitle: 'A calm, zero-clutter tool built for players',
+  homeAboutLead:
+    'Stop chasing livestream screenshots and forum threads. Copy, jump straight to the official portal, and track what you have claimed across all four games.',
+  homeFeature1Title: 'One-Click Official Redeem',
+  homeFeature1Desc:
+    'Opens each game’s official HoYoverse redemption page with ?code= pre-filled and switches seamlessly between Traditional Chinese and English reward names.',
+  homeFeature2Title: 'Dual-Source Auto Sync',
+  homeFeature2Desc:
+    'GitHub Actions merges hoyo-codes (HoYoLAB-verified) and hoyoverse-api (with fallback) every 3 hours, keeping manual-codes.json overrides highest priority.',
+  homeFeature3Title: 'Zero-Login Local Progress',
+  homeFeature3Desc:
+    'No accounts or passwords needed. Your redeemed checkmarks stay in browser localStorage with one-click JSON export and import.',
+  homeFlowStep1: 'Auto-detects codes every 3h',
+  homeFlowStep2: 'Copy or open pre-filled official page',
+  homeFlowStep3: 'Confirm redeemed in Dynamic Island',
+
+  homeApiEyebrow: 'API STATUS',
+  homeApiTitle: 'Data Sources & Sync Health',
+  homeApiLead:
+    'Metrics below are measured during the latest GitHub Actions run and baked into public/data/codes.json for fast, CORS-free loading.',
+  apiOverallOk: 'All upstream sources operational',
+  apiOverallPartial: 'Partial degradation (fallback active)',
+  apiOverallUnavailable: 'Serving cached data (upstreams unreachable)',
+  apiOverallSeed: 'Initial seed dataset mode',
+  apiStatusOk: 'Operational',
+  apiStatusPartial: 'Partial',
+  apiStatusUnavailable: 'Unavailable',
+  apiStatusSeed: 'Seed',
+  apiStatusPriority: 'Top Priority',
+  apiLastSynced: 'Last synced',
+  apiSyncCadence: 'Cadence: every 3 hours',
+  apiGamesCovered: 'Coverage',
+  apiAvgLatency: 'Avg latency',
+  apiActiveNode: 'Active node',
+  apiFallbackBadge: 'Fallback used',
+  apiSourceHoyoDesc: 'HoYoLAB-verified active redemption code feed',
+  apiSourceHoyoverseDesc: 'Active & expired archive with backup endpoint',
+  apiSourceManualTitle: 'Manual Overrides',
+  apiSourceManualDesc: 'Curated additions & expiries via manual-codes.json',
+  apiManualOverridesCount: '{count} overrides',
+  apiManualExpireCount: '{count} force-expired',
+  apiExpiredArchived: '{count} archived',
+  apiLatencyUnknown: '—',
+
+  homeDisclaimerEyebrow: 'DISCLAIMER',
+  homeDisclaimerTitle: 'Transparent, safe, and fan-maintained',
+  homeDisclaimerLead:
+    'Please review attribution, redemption limits, and privacy commitments before using this tracker.',
+  disclaimer1Title: 'Unofficial Project',
+  disclaimer1Desc:
+    'HoYoCodeHub is an independent fan-made utility and is not affiliated with, endorsed by, or sponsored by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo.',
+  disclaimer2Title: 'Trademarks & Assets',
+  disclaimer2Desc:
+    'Game titles, item names, and trademarks for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet belong to their respective owners.',
+  disclaimer3Title: 'Validity & Limits',
+  disclaimer3Desc:
+    'Codes may be capped, server/region restricted, or expire without notice. Official in-game redemption results always take precedence.',
+  disclaimer4Title: 'Privacy & Account Safety',
+  disclaimer4Desc:
+    'We never ask for HoYoverse passwords or cookies. Redeemed progress stays strictly on your device inside browser localStorage.',
+  homeDisclaimerCta: 'Go to Active Codes',
+
+  // Shared Footer
+  footerColGames: 'Games',
+  footerColPortals: 'Official Portals',
+  footerColTools: 'Site',
+  footerHomeLink: 'Home Overview',
+  footerCodesLink: 'All Codes',
+  footerAllGames: 'All Games',
+  footerCopyright: '© {year} HoYoCodeHub · Unofficial fan utility',
+  footerSyncStatusLabel: 'Sync',
+
   backupTitle: 'Progress & Backup',
   backupSubtitle: 'Redeemed progress is stored locally in your browser via localStorage — no sign-in required.',
   backupSummaryTitle: 'Redeemed by Game',

@@ -196,5 +196,13 @@ describe('merge-codes helpers', () => {
     };
     expect(hasSubstantialChanges(base, sameContent)).toBe(false);
     expect(hasSubstantialChanges(base, changedContent)).toBe(true);
+    expect(
+      hasSubstantialChanges(base, {
+        ...base,
+        sourceDetails: {
+          'hoyo-codes': { status: 'ok', endpoint: 'https://hoyo-codes.seria.moe', okGames: 4, totalGames: 4, avgLatencyMs: 200 },
+        },
+      })
+    ).toBe(true);
   });
 });

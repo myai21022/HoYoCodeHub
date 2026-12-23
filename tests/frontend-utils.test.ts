@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { buildRedeemUrl, makeCodeKey } from '../src/config/games';
 import { extractPremiumAmount, isPremiumReward, localizeReward } from '../src/data/rewards';
 import { validateBackupJson } from '../src/hooks/useRedeemed';
+import { buildRouteHash, parseRouteHash } from '../src/utils/routing';
 
 describe('frontend utility helpers', () => {
   it('builds verified official redeem URLs with locale and URL encoding for all 4 games', () => {
@@ -73,5 +74,20 @@ describe('frontend utility helpers', () => {
       'petit-planet:XBGD1204': '2026-12-23T02:00:00.000Z',
     });
     expect(validateBackupJson('not json')).toBeNull();
+  });
+
+  it('parses and builds hash routes with desktop home / mobile codes defaults', () => {
+    expect(parseRouteHash('', true)).toEqual({ page: 'home', game: 'all' });
+    expect(parseRouteHash('#/', false)).toEqual({ page: 'codes', game: 'all' });
+    expect(parseRouteHash('#/home', false)).toEqual({ page: 'home', game: 'all' });
+    expect(parseRouteHash('#/codes', true)).toEqual({ page: 'codes', game: 'all' });
+    expect(parseRouteHash('#/codes/petit-planet', true)).toEqual({
+      page: 'codes',
+      game: 'petit-planet',
+    });
+    expect(parseRouteHash('#/codes/unknown', true)).toEqual({ page: 'codes', game: 'all' });
+    expect(buildRouteHash('home', 'all')).toBe('#/home');
+    expect(buildRouteHash('codes', 'all')).toBe('#/codes');
+    expect(buildRouteHash('codes', 'hsr')).toBe('#/codes/hsr');
   });
 });
