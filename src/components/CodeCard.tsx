@@ -87,7 +87,7 @@ export function CodeCard({
       data-card-game={entry.gameId}
       data-code={entry.code}
     >
-      {/* Header Row: Game Chip + Status Badges / Expired Stamp */}
+      {/* Header Row (Desktop & Tablet): Game Chip + Status Badges / Expired Stamp */}
       <div className="code-card__top">
         <div className="code-card__meta-left">
           {showGameChip && (
@@ -203,7 +203,7 @@ export function CodeCard({
           </motion.button>
         )}
 
-        <div className="code-display">
+        <div className="code-display" title={entry.code}>
           <AnimatePresence>
             {copied && (
               <motion.span
@@ -230,12 +230,35 @@ export function CodeCard({
               transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
             />
           </span>
+
+          {/* Compact inline badges shown on mobile (<= 640px) only */}
+          <span className="code-inline-meta">
+            {isExpired ? (
+              <motion.span
+                className="expired-stamp expired-stamp--inline"
+                variants={STAMP_VARIANTS}
+                initial="initial"
+                animate="animate"
+              >
+                {t(locale, 'badgeExpired')}
+              </motion.span>
+            ) : fresh && !redeemed ? (
+              <span className="meta-badge meta-badge--new meta-badge--inline">{t(locale, 'badgeNew')}</span>
+            ) : entry.permanent && !redeemed ? (
+              <span className="meta-badge meta-badge--permanent meta-badge--inline">{t(locale, 'badgePermanent')}</span>
+            ) : null}
+          </span>
         </div>
       </div>
 
-      {/* Rewards Chips */}
-      {entry.rewards.length > 0 && (
+      {/* Rewards Chips (on mobile includes compact game icon dot when viewing All) */}
+      {(entry.rewards.length > 0 || showGameChip) && (
         <div className="rewards-list">
+          {showGameChip && (
+            <span className="mobile-game-chip" aria-hidden="true">
+              <img src={game.image} alt="" />
+            </span>
+          )}
           {entry.rewards.map((reward, rIdx) => {
             const premium = !isExpired && isPremiumReward(reward);
             return (
@@ -248,12 +271,19 @@ export function CodeCard({
               </span>
             );
           })}
+          {!isExpired && expiry.isSoon && !redeemed && (
+            <span className="mobile-expiry-pill">
+              {expiry.hoursLeft !== null && expiry.hoursLeft <= 48
+                ? t(locale, 'hoursLeft', { hours: Math.max(1, expiry.hoursLeft) })
+                : t(locale, 'badgeExpiringSoon')}
+            </span>
+          )}
         </div>
       )}
 
       {noteText && <p className="code-note">{noteText}</p>}
 
-      {/* Footer: Date / Expiry + Action Buttons */}
+      {/* Footer: Date / Expiry + Action Buttons (display: contents on mobile so actions sit inline with code) */}
       <div className="code-card__footer">
         <span className={`code-date-info ${expiry.isSoon && !redeemed ? 'code-date-info--soon' : ''}`}>
           {isExpired
@@ -280,6 +310,7 @@ export function CodeCard({
             onClick={() => void handleCopyClick()}
             whileTap={{ scale: 0.93 }}
             transition={SPRING_SNAPPY}
+            aria-label={t(locale, copied ? 'copied' : 'copy')}
           >
             <AnimatePresence mode="popLayout" initial={false}>
               <motion.span
@@ -293,7 +324,7 @@ export function CodeCard({
                 {copied ? <Check size={13} strokeWidth={2.7} /> : <Copy size={13} strokeWidth={2.1} />}
               </motion.span>
             </AnimatePresence>
-            <span>{t(locale, copied ? 'copied' : 'copy')}</span>
+            <span className="label-desktop">{t(locale, copied ? 'copied' : 'copy')}</span>
           </motion.button>
 
           {!isExpired && (
@@ -307,7 +338,8 @@ export function CodeCard({
               whileTap={{ scale: 0.94 }}
               transition={SPRING_SNAPPY}
             >
-              <span>{t(locale, 'redeem')}</span>
+              <span className="label-desktop">{t(locale, 'redeem')}</span>
+              <span className="label-mobile">{t(locale, 'redeemShort')}</span>
               <ArrowUpRight size={14} strokeWidth={2.4} />
             </motion.a>
           )}

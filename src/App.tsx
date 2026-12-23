@@ -18,6 +18,8 @@ import { GameTabs } from './components/GameTabs';
 import { GuideModal } from './components/GuideModal';
 import { Header } from './components/Header';
 import { HomePage, HomeSnapNav } from './components/HomePage';
+import { MobileFilterSheet } from './components/MobileFilterSheet';
+import { MobileMenuSheet } from './components/MobileMenuSheet';
 import type {
   AppPage,
   CodeStatus,
@@ -68,6 +70,9 @@ export default function App() {
 
   const [guideOpen, setGuideOpen] = useState(false);
   const [backupOpen, setBackupOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
+  const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [toast, setToast] = useState<DynamicIslandToast | null>(null);
   const [prompt, setPrompt] = useState<PendingRedeemPrompt | null>(null);
 
@@ -75,7 +80,7 @@ export default function App() {
   const toastSeqRef = useRef(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
 
-  const anyModalOpen = guideOpen || backupOpen;
+  const anyModalOpen = guideOpen || backupOpen || mobileMenuOpen || mobileFilterOpen;
 
   // Apply dynamic per-game palette and page state smoothly on <html>
   useEffect(() => {
@@ -134,6 +139,20 @@ export default function App() {
     },
     [page]
   );
+
+  const handleToggleMobileSearch = useCallback(() => {
+    if (page !== 'codes') {
+      setPage('codes');
+      setMobileSearchOpen(true);
+      const nextHash = buildRouteHash('codes', selectedGame);
+      if (window.location.hash !== nextHash) {
+        window.location.hash = nextHash;
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      return;
+    }
+    setMobileSearchOpen((prev) => !prev);
+  }, [page, selectedGame]);
 
   const handleSelectGameCodes = useCallback((game: GameFilter) => {
     setSelectedGame(game);
@@ -352,9 +371,11 @@ export default function App() {
     setSearchQuery('');
     setHideRedeemed(false);
     setPremiumOnly(false);
+    setMobileSearchOpen(false);
   };
 
   const guideInitialGame: GameId = selectedGame === 'all' ? GAME_ORDER[0] : selectedGame;
+  const hasActiveFilters = Boolean(searchQuery || hideRedeemed || premiumOnly);
   const allClaimedInView =
     statusTab === 'active' &&
     scopedActiveCount > 0 &&
@@ -379,11 +400,14 @@ export default function App() {
             locale={locale}
             theme={theme}
             updatedAt={dataset?.updatedAt ?? null}
+            mobileSearchActive={mobileSearchOpen || searchQuery.length > 0}
             onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage('codes'))}
             onToggleLocale={toggleLocale}
             onToggleTheme={toggleTheme}
             onOpenGuide={() => setGuideOpen(true)}
             onOpenBackup={() => setBackupOpen(true)}
+            onToggleMobileSearch={handleToggleMobileSearch}
+            onOpenMobileMenu={() => setMobileMenuOpen(true)}
           />
 
           <AnimatePresence mode="wait" initial={false}>
@@ -440,12 +464,15 @@ export default function App() {
                     premiumOnly={premiumOnly}
                     unclaimedVisibleCount={unclaimedVisibleCodes.length}
                     copiedAll={copiedAll}
+                    mobileSearchOpen={mobileSearchOpen}
                     searchInputRef={searchInputRef}
                     onChangeStatusTab={handleChangeStatusTab}
                     onChangeSearch={setSearchQuery}
                     onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
                     onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
                     onCopyAllUnclaimed={() => void handleCopyAllUnclaimed()}
+                    onOpenMobileFilter={() => setMobileFilterOpen(true)}
+                    onCloseMobileSearch={() => setMobileSearchOpen(false)}
                   />
 
                   {loading ? (
@@ -490,7 +517,7 @@ export default function App() {
                             <p className="state-card__desc">
                               {t(locale, allClaimedInView ? 'emptyDescAllClaimed' : 'emptyDescActive')}
                             </p>
-                            {(searchQuery || hideRedeemed || premiumOnly) && (
+                            {hasActiveFilters && (
                               <button
                                 type="button"
                                 className="sheet-btn"
@@ -555,6 +582,34 @@ export default function App() {
           prompt={prompt}
           onConfirmPrompt={handleConfirmPrompt}
           onDismissPrompt={() => setPrompt(null)}
+        />
+
+        <MobileMenuSheet
+          open={mobileMenuOpen}
+          page={page}
+          locale={locale}
+          theme={theme}
+          dataset={dataset}
+          onClose={() => setMobileMenuOpen(false)}
+          onToggleTheme={toggleTheme}
+          onToggleLocale={toggleLocale}
+          onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage('codes'))}
+          onOpenGuide={() => setGuideOpen(true)}
+          onOpenBackup={() => setBackupOpen(true)}
+        />
+
+        <MobileFilterSheet
+          open={mobileFilterOpen}
+          locale={locale}
+          selectedGame={selectedGame}
+          statusTab={statusTab}
+          hideRedeemed={hideRedeemed}
+          premiumOnly={premiumOnly}
+          hasActiveFilters={hasActiveFilters}
+          onClose={() => setMobileFilterOpen(false)}
+          onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
+          onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
+          onResetFilters={handleResetFilters}
         />
 
         <BackupModal

@@ -2682,3 +2682,614 @@ a {
     align-items: flex-start;
   }
 }
+
+/* ==========================================================================
+   Minimalist Mobile Redesign (<= 640px) — Desktop & Tablet (> 640px) Unchanged
+   ========================================================================== */
+
+/* Hide mobile-only elements on desktop & tablet */
+.header-actions--mobile,
+.label-mobile,
+.game-tab__badge--corner,
+.mobile-filter-actions,
+.mobile-search-drawer,
+.code-inline-meta,
+.mobile-game-chip,
+.mobile-expiry-pill {
+  display: none;
+}
+
+/* Transparent wrappers on desktop so existing flex layouts remain pixel-identical */
+.game-tab__icon-wrap,
+.game-tab__label,
+.filter-bar__primary-row {
+  display: contents;
+}
+
+.header-btn--active {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  border-color: transparent;
+}
+
+/* iOS Grouped List & Switch (used in Mobile Bottom Sheets) */
+.mobile-sheet__header {
+  padding: 14px 20px 12px;
+}
+
+.mobile-sheet__sync-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 0;
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+}
+
+.mobile-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.mobile-status-dot--ok {
+  background: var(--status-success);
+}
+
+.mobile-status-dot--partial {
+  background: var(--status-warning);
+}
+
+.mobile-status-dot--unavailable {
+  background: var(--status-expired);
+}
+
+.mobile-status-dot--seed {
+  background: var(--accent);
+}
+
+.mobile-sheet__body {
+  padding: 14px 16px max(22px, env(safe-area-inset-bottom));
+  gap: 14px;
+}
+
+.ios-list-group {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.ios-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 14px;
+  border: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-align: left;
+  text-decoration: none;
+  transition: background-color var(--transition-fast);
+}
+
+.ios-list-row + .ios-list-row {
+  border-top: 1px solid var(--border-hairline);
+}
+
+.ios-list-row:active {
+  background: var(--bg-segment-track);
+}
+
+.ios-list-row__left {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.ios-list-row__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-icon);
+  display: grid;
+  place-items: center;
+  background: var(--bg-surface);
+  color: var(--accent-strong);
+  border: 1px solid var(--border-hairline);
+  flex-shrink: 0;
+}
+
+.ios-list-row__game-img {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.ios-list-row__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ios-list-row__right {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ios-list-row__value {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
+}
+
+.ios-list-row__chevron {
+  color: var(--text-tertiary);
+  flex-shrink: 0;
+}
+
+.ios-switch {
+  position: relative;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  background: var(--bg-segment-track);
+  border: 1px solid var(--border-hairline);
+  padding: 2px;
+  flex-shrink: 0;
+  transition: background-color 200ms ease;
+}
+
+.ios-switch--on {
+  background: var(--accent);
+  border-color: transparent;
+}
+
+.ios-switch__thumb {
+  display: block;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.ios-switch--on .ios-switch__thumb {
+  transform: translateX(18px);
+}
+
+@media (max-width: 640px) {
+  .label-desktop {
+    display: none;
+  }
+
+  .label-mobile {
+    display: inline;
+  }
+
+  /* 1. Ultra-clean 52px Mobile Header */
+  .header-inner {
+    min-height: 52px;
+    padding-top: 2px;
+    padding-bottom: 2px;
+  }
+
+  .brand-meta {
+    display: none;
+  }
+
+  .brand-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  .brand-title {
+    font-size: 0.98rem;
+  }
+
+  .header-actions--desktop {
+    display: none;
+  }
+
+  .header-actions--mobile {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .header-actions--mobile .header-btn--icon {
+    width: 36px;
+    height: 36px;
+    padding: 0;
+  }
+
+  .main-content {
+    padding-top: 12px;
+    padding-bottom: 92px;
+  }
+
+  /* 2. Five-column equal Game Icon Dock (zero horizontal scroll) */
+  .game-tabs-wrapper {
+    margin-bottom: 12px;
+  }
+
+  .game-tabs {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    padding: 4px;
+    border-radius: 18px;
+    background: transparent;
+    border: none;
+    overflow: visible;
+  }
+
+  .game-tab,
+  .game-tab--all {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 5px;
+    padding: 7px 2px 6px;
+    border-radius: 15px;
+    font-size: 0.7rem;
+    font-weight: 600;
+  }
+
+  .game-tab--active {
+    color: var(--text-primary);
+  }
+
+  .game-tab__pill {
+    border-radius: 15px;
+    background: var(--accent-soft);
+    border: 1px solid transparent;
+    box-shadow: none;
+  }
+
+  .game-tab__icon-wrap {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+  }
+
+  .game-tab__avatar,
+  .game-tab__icon {
+    width: 42px;
+    height: 42px;
+    border-radius: var(--radius-icon);
+    box-shadow: 0 3px 10px -4px rgba(0, 0, 0, 0.2);
+  }
+
+  .game-tab__label {
+    display: block;
+    line-height: 1.15;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    letter-spacing: -0.01em;
+  }
+
+  .game-tab__badge--inline {
+    display: none;
+  }
+
+  .game-tab__badge--corner {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    font-size: 0.64rem;
+    font-weight: 800;
+    background: var(--accent);
+    color: var(--text-on-accent);
+    border: 2px solid var(--bg-canvas);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
+  }
+
+  .game-tab__badge--corner.game-tab__badge--done {
+    background: var(--status-success);
+    color: #ffffff;
+  }
+
+  /* Hide bulky repetitive banner on mobile so codes appear above the fold */
+  .context-strip {
+    display: none;
+  }
+
+  /* 3. Single-row compact Filter Toolbar + Collapsible Search Drawer */
+  .filter-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .filter-bar__primary-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+
+  .segmented-control {
+    width: auto;
+    flex: 1 1 auto;
+    min-width: 0;
+    padding: 3px;
+  }
+
+  .segment-btn {
+    flex: 1;
+    justify-content: center;
+    padding: 6px 10px;
+    font-size: 0.8rem;
+    gap: 5px;
+  }
+
+  .filter-controls--desktop {
+    display: none;
+  }
+
+  .mobile-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .mobile-filter-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 36px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--border-hairline);
+    background: var(--bg-surface);
+    color: var(--text-primary);
+    font-size: 0.8rem;
+    font-weight: 600;
+    box-shadow: var(--shadow-xs);
+    white-space: nowrap;
+  }
+
+  .mobile-filter-btn--active {
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    border-color: transparent;
+  }
+
+  .mobile-filter-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .mobile-copy-all-btn {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: var(--radius-pill);
+    border: 1px solid var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent-strong);
+    padding: 0;
+  }
+
+  .mobile-search-drawer {
+    display: block;
+    overflow: hidden;
+  }
+
+  .mobile-search-box {
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    flex: none;
+    padding-top: 2px;
+  }
+
+  .mobile-search-box .search-box__input {
+    height: 38px;
+  }
+
+  /* 4. Ultra-compact 2-row Code Cards (3-4 visible at once on 390x844) */
+  .codes-grid {
+    gap: 10px;
+  }
+
+  .code-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'code actions'
+      'rewards rewards';
+    align-items: center;
+    gap: 9px 8px;
+    padding: 12px 12px 11px;
+    border-radius: 16px;
+  }
+
+  .code-card__top,
+  .code-note,
+  .code-date-info {
+    display: none;
+  }
+
+  .code-card__code-row {
+    grid-area: code;
+    min-width: 0;
+    gap: 9px;
+  }
+
+  .check-btn {
+    width: 24px;
+    height: 24px;
+    border-width: 1.8px;
+  }
+
+  .code-display {
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 6px;
+    gap: 6px;
+    justify-content: flex-start;
+  }
+
+  .code-display__text-wrap {
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .code-display__text {
+    font-size: 0.9rem;
+    letter-spacing: 0.015em;
+  }
+
+  .code-inline-meta {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  .meta-badge--inline {
+    padding: 2px 6px;
+    font-size: 0.62rem;
+    line-height: 1.25;
+  }
+
+  .expired-stamp--inline {
+    padding: 1px 6px;
+    font-size: 0.6rem;
+    border-width: 1px;
+  }
+
+  .code-card__footer {
+    display: contents;
+  }
+
+  .code-actions {
+    grid-area: actions;
+    width: auto;
+    gap: 5px;
+    justify-content: flex-end;
+  }
+
+  .btn-copy {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    border-radius: 10px;
+  }
+
+  .btn-redeem {
+    height: 32px;
+    padding: 0 10px;
+    gap: 3px;
+    font-size: 0.76rem;
+    border-radius: 10px;
+  }
+
+  .rewards-list {
+    grid-area: rewards;
+    align-items: center;
+    gap: 5px 6px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-hairline);
+  }
+
+  .mobile-game-chip {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    margin-right: 1px;
+  }
+
+  .mobile-game-chip img {
+    width: 18px;
+    height: 18px;
+    border-radius: var(--radius-icon);
+    object-fit: cover;
+  }
+
+  .reward-chip {
+    padding: 2px 7px;
+    font-size: 0.72rem;
+    border-radius: 6px;
+    gap: 3px;
+  }
+
+  .reward-chip--premium {
+    padding: 2px 7px;
+  }
+
+  .mobile-expiry-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 6px;
+    border-radius: 6px;
+    font-size: 0.66rem;
+    font-weight: 700;
+    background: var(--status-warning-soft);
+    color: var(--status-warning);
+  }
+
+  /* 5. Compact 2-column Mobile Footer */
+  .site-footer {
+    padding: 28px 0 22px;
+  }
+
+  .footer-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 16px;
+    padding-bottom: 20px;
+  }
+
+  .footer-brand-col {
+    grid-column: 1 / -1;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px 12px;
+  }
+
+  .footer-brand__desc {
+    display: none;
+  }
+
+  .footer-bottom {
+    padding-top: 14px;
+    gap: 4px 16px;
+    font-size: 0.72rem;
+  }
+}

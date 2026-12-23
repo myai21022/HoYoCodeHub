@@ -44,12 +44,28 @@ export function GameTabs({
               transition={SPRING_FLUID}
             />
           )}
-          <span className="game-tab__icon" aria-hidden="true">
-            <Layers size={15} strokeWidth={2.2} />
+          <span className="game-tab__icon-wrap">
+            <span className="game-tab__icon" aria-hidden="true">
+              <Layers size={16} strokeWidth={2.2} />
+            </span>
+            <span
+              className={`game-tab__badge game-tab__badge--corner ${
+                unclaimedCounts.all === 0 && activeTotals.all > 0 ? 'game-tab__badge--done' : ''
+              }`}
+            >
+              {unclaimedCounts.all === 0 && activeTotals.all > 0 ? (
+                <Check size={10} strokeWidth={3} />
+              ) : (
+                <AnimatedNumber value={unclaimedCounts.all} />
+              )}
+            </span>
           </span>
-          <span>{t(locale, 'allGames')}</span>
+          <span className="game-tab__label">
+            <span className="label-desktop">{t(locale, 'allGames')}</span>
+            <span className="label-mobile">{t(locale, 'allGamesShort')}</span>
+          </span>
           <span
-            className={`game-tab__badge ${
+            className={`game-tab__badge game-tab__badge--inline ${
               unclaimedCounts.all === 0 && activeTotals.all > 0 ? 'game-tab__badge--done' : ''
             }`}
           >
@@ -85,15 +101,27 @@ export function GameTabs({
                   transition={SPRING_FLUID}
                 />
               )}
-              <motion.img
-                src={game.image}
-                alt=""
-                className="game-tab__avatar"
-                animate={{ scale: isSelected ? 1.07 : 1 }}
-                transition={SPRING_SNAPPY}
-              />
-              <span>{game.shortName[locale]}</span>
-              <span className={`game-tab__badge ${allDone ? 'game-tab__badge--done' : ''}`}>
+              <span className="game-tab__icon-wrap">
+                <motion.img
+                  src={game.image}
+                  alt=""
+                  className="game-tab__avatar"
+                  animate={{ scale: isSelected ? 1.07 : 1 }}
+                  transition={SPRING_SNAPPY}
+                />
+                <span
+                  className={`game-tab__badge game-tab__badge--corner ${
+                    allDone ? 'game-tab__badge--done' : ''
+                  }`}
+                >
+                  {allDone ? <Check size={10} strokeWidth={3} /> : <AnimatedNumber value={left} />}
+                </span>
+              </span>
+              <span className="game-tab__label">
+                <span className="label-desktop">{game.shortName[locale]}</span>
+                <span className="label-mobile">{game.mobileLabel[locale]}</span>
+              </span>
+              <span className={`game-tab__badge game-tab__badge--inline ${allDone ? 'game-tab__badge--done' : ''}`}>
                 {allDone ? <Check size={12} strokeWidth={2.8} /> : <AnimatedNumber value={left} />}
               </span>
             </button>
@@ -101,7 +129,7 @@ export function GameTabs({
         })}
       </nav>
 
-      {/* Blur-to-sharp cross-dissolve context header */}
+      {/* Blur-to-sharp cross-dissolve context header (Desktop & Tablet only; hidden on compact mobile) */}
       <div className="context-strip" style={{ marginTop: 14 }}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.div

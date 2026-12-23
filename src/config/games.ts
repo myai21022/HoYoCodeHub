@@ -4,6 +4,7 @@ export interface GameMeta {
   id: GameId;
   name: Record<Locale, string>;
   shortName: Record<Locale, string>;
+  mobileLabel: Record<Locale, string>;
   tagline: Record<Locale, string>;
   image: string;
   accentLabel: Record<Locale, string>;
@@ -22,6 +23,10 @@ export const GAMES: Record<GameId, GameMeta> = {
       en: 'Genshin Impact',
     },
     shortName: {
+      'zh-Hant': '原神',
+      en: 'Genshin',
+    },
+    mobileLabel: {
       'zh-Hant': '原神',
       en: 'Genshin',
     },
@@ -79,6 +84,10 @@ export const GAMES: Record<GameId, GameMeta> = {
       'zh-Hant': '星穹鐵道',
       en: 'Star Rail',
     },
+    mobileLabel: {
+      'zh-Hant': '星鐵',
+      en: 'HSR',
+    },
     tagline: {
       'zh-Hant': '星瓊、燃料與開拓資源最新兌換碼',
       en: 'Stellar Jade, Fuel, and Trailblazing resource codes',
@@ -127,6 +136,10 @@ export const GAMES: Record<GameId, GameMeta> = {
       en: 'Zenless Zone Zero',
     },
     shortName: {
+      'zh-Hant': '絕區零',
+      en: 'ZZZ',
+    },
+    mobileLabel: {
       'zh-Hant': '絕區零',
       en: 'ZZZ',
     },
@@ -183,6 +196,10 @@ export const GAMES: Record<GameId, GameMeta> = {
     shortName: {
       'zh-Hant': '星布谷地',
       en: 'Petit Planet',
+    },
+    mobileLabel: {
+      'zh-Hant': '星布谷地',
+      en: 'Planet',
     },
     tagline: {
       'zh-Hant': '露芽、奇物海哨、麵團與星球生活福利碼',

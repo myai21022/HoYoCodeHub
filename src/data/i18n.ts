@@ -187,6 +187,23 @@ const ZH_HANT = {
   guideInGameHeading: '遊戲內手動兌換',
   guideOpenPortal: '直接前往 {game} 官方兌換頁',
   closeBtn: '關閉',
+  // Mobile streamlined labels & sheets
+  allGamesShort: '全部',
+  tabActiveShort: '有效',
+  tabExpiredShort: '過期',
+  filterBtn: '篩選',
+  filterSheetTitle: '篩選與選項',
+  redeemShort: '兌換',
+  mobileMenuTitle: '選單與設定',
+  mobileSearchAria: '搜尋兌換碼',
+  mobileMenuAria: '開啟更多選單',
+  themeLabel: '外觀主題',
+  themeLight: '淺色模式',
+  themeDark: '深色模式',
+  languageLabel: '介面語言',
+  languageCurrent: '繁體中文',
+  goHomeLabel: '首頁與 API 狀態',
+  goCodesLabel: '兌換碼清單',
 } as const;
 
 const EN: Record<keyof typeof ZH_HANT, string> = {
@@ -374,6 +391,22 @@ const EN: Record<keyof typeof ZH_HANT, string> = {
   guideInGameHeading: 'In-Game Redemption',
   guideOpenPortal: 'Open {game} official redeem page',
   closeBtn: 'Close',
+  allGamesShort: 'All',
+  tabActiveShort: 'Active',
+  tabExpiredShort: 'Expired',
+  filterBtn: 'Filter',
+  filterSheetTitle: 'Filter & Options',
+  redeemShort: 'Redeem',
+  mobileMenuTitle: 'Menu & Settings',
+  mobileSearchAria: 'Search codes',
+  mobileMenuAria: 'Open menu',
+  themeLabel: 'Appearance',
+  themeLight: 'Light',
+  themeDark: 'Dark',
+  languageLabel: 'Language',
+  languageCurrent: 'English',
+  goHomeLabel: 'Home & API Status',
+  goCodesLabel: 'Redemption Codes',
 };
 
 export type TranslationKey = keyof typeof ZH_HANT;

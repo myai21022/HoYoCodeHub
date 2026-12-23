@@ -1,5 +1,14 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { BookOpen, DatabaseBackup, Globe, Moon, Sparkles, Sun } from 'lucide-react';
+import {
+  BookOpen,
+  DatabaseBackup,
+  Globe,
+  Moon,
+  MoreHorizontal,
+  Search,
+  Sparkles,
+  Sun,
+} from 'lucide-react';
 import { SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
 import { formatDateShort } from '../utils/date';
@@ -10,11 +19,14 @@ interface HeaderProps {
   locale: Locale;
   theme: Theme;
   updatedAt: string | null;
+  mobileSearchActive: boolean;
   onNavigatePage: (page: AppPage) => void;
   onToggleLocale: () => void;
   onToggleTheme: () => void;
   onOpenGuide: () => void;
   onOpenBackup: () => void;
+  onToggleMobileSearch: () => void;
+  onOpenMobileMenu: () => void;
 }
 
 export function Header({
@@ -22,11 +34,14 @@ export function Header({
   locale,
   theme,
   updatedAt,
+  mobileSearchActive,
   onNavigatePage,
   onToggleLocale,
   onToggleTheme,
   onOpenGuide,
   onOpenBackup,
+  onToggleMobileSearch,
+  onOpenMobileMenu,
 }: HeaderProps) {
   return (
     <header className="site-header">
@@ -57,7 +72,7 @@ export function Header({
           </span>
         </button>
 
-        {/* Centered Apple-style Route Pill (Desktop) */}
+        {/* Centered Apple-style Route Pill (Desktop & Tablet) */}
         <nav className="header-nav" aria-label="Primary navigation">
           <button
             id="nav-home"
@@ -94,7 +109,8 @@ export function Header({
           </button>
         </nav>
 
-        <div className="header-actions">
+        {/* Desktop & Tablet Actions */}
+        <div className="header-actions header-actions--desktop">
           <motion.button
             id="btn-open-guide"
             type="button"
@@ -159,6 +175,34 @@ export function Header({
                 {theme === 'light' ? <Moon size={16} strokeWidth={2.1} /> : <Sun size={16} strokeWidth={2.1} />}
               </motion.span>
             </AnimatePresence>
+          </motion.button>
+        </div>
+
+        {/* Minimalist Mobile Actions (Search + More Menu) */}
+        <div className="header-actions header-actions--mobile">
+          <motion.button
+            id="btn-mobile-search"
+            type="button"
+            className={`header-btn header-btn--icon ${mobileSearchActive ? 'header-btn--active' : ''}`}
+            onClick={onToggleMobileSearch}
+            whileTap={{ scale: 0.92 }}
+            transition={SPRING_SNAPPY}
+            aria-label={t(locale, 'mobileSearchAria')}
+            aria-expanded={mobileSearchActive}
+          >
+            <Search size={16} strokeWidth={2.2} />
+          </motion.button>
+
+          <motion.button
+            id="btn-mobile-menu"
+            type="button"
+            className="header-btn header-btn--icon"
+            onClick={onOpenMobileMenu}
+            whileTap={{ scale: 0.92 }}
+            transition={SPRING_SNAPPY}
+            aria-label={t(locale, 'mobileMenuAria')}
+          >
+            <MoreHorizontal size={18} strokeWidth={2.2} />
           </motion.button>
         </div>
       </div>
