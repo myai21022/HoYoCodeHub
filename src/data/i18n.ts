@@ -1,427 +1,128 @@
-import type { Locale } from '../types';
+import type { Locale, LocalizedNote } from '../types';
+import { YUE_HK, type TranslationDict, type TranslationKey } from './locales/yue-HK';
+import { ZH_HK } from './locales/zh-HK';
+import { ZH_TW } from './locales/zh-TW';
+import { ZH_CN } from './locales/zh-CN';
+import { EN } from './locales/en';
+import { JA } from './locales/ja';
+import { KO } from './locales/ko';
 
-const ZH_HANT = {
-  brandTitle: 'HoYoCodeHub',
-  brandSubtitle: 'HoYoverse 兌換碼收集站',
-  lastUpdated: '上次同步',
-  navHome: '首頁',
-  navCodes: '兌換碼',
-  guideBtn: '兌換教學',
-  backupBtn: '備份進度',
-  langToggle: 'EN',
-  langToggleAria: 'Switch to English',
-  themeToDarkAria: '切換至深色模式',
-  themeToLightAria: '切換至淺色模式',
-  allGames: '全部遊戲',
-  allGamesTagline: '一次掌握原神、崩壞：星穹鐵道、絕區零同星布谷地最新有效兌換碼',
-  unclaimedBadge: '{count} 組未領',
-  allClaimedShort: '已領齊',
-  openOfficialPortal: '官方兌換頁',
-  heroActiveSummary: '目前共有',
-  heroActiveUnit: '組有效兌換碼',
-  heroUnclaimedUnit: '組待你領取',
-  heroClaimedUnit: '組已兌換',
-  tabActive: '有效兌換碼',
-  tabExpired: '已失效紀錄',
-  searchPlaceholder: '搜尋兌換碼、獎勵（如 原石 / 星瓊 / 露芽）…',
-  searchShortcutHint: '按 / 搜尋',
-  clearSearchAria: '清除搜尋',
-  hideRedeemed: '隱藏已兌換',
-  premiumOnly: '僅含抽卡資源',
-  copyAllUnclaimed: '複製全部未領',
-  copyAllDone: '已複製 {count} 組',
-  nothingToCopy: '目前頁面冇未領取嘅有效碼',
-  badgeNew: '新碼',
-  badgePermanent: '常駐',
-  badgeRegional: '地區限定',
-  badgeExpired: '已失效',
-  badgeExpiringSoon: '即將到期',
-  badgeRedeemed: '已兌換',
-  sourceLabel: '來源',
-  copy: '複製',
-  copied: '已複製',
-  redeem: '前往兌換',
-  markRedeemedAria: '標記 {code} 為已兌換',
-  unmarkRedeemedAria: '取消標記 {code} 為已兌換',
-  expiresOn: '截止：{date}',
-  expiredOn: '失效：{date}',
-  hoursLeft: '餘約 {hours} 小時',
-  daysLeft: '餘約 {days} 天',
-  toastCopied: '已複製 {code}',
-  toastCopiedExpired: '已複製過期碼 {code}（可能已無法使用）',
-  toastRedeemed: '已標記 {code} 為已兌換',
-  toastUnredeemed: '已取消標記 {code}',
-  toastCopyFailed: '複製失敗，請手動選取兌換碼',
-  toastBackupExported: '已下載備份檔',
-  toastBackupCopied: '已複製備份 JSON',
-  toastBackupImported: '已匯入 {count} 筆兌換紀錄',
-  toastBackupError: '備份格式有誤，請確認 JSON 內容',
-  toastCleared: '已清除兌換紀錄',
-  promptJustOpened: '剛開啟 {code} 兌換頁，要標記已兌換嗎？',
-  promptMarkBtn: '標記已兌換',
-  promptDismissAria: '關閉提示',
-  emptyTitle: '搵唔到符合條件嘅兌換碼',
-  emptyDescActive: '你可以嘗試清除搜尋關鍵字、關閉篩選器，或者切換去「已失效紀錄」睇返過往序號。',
-  emptyDescAllClaimed: '太叻啦！呢個分頁嘅有效兌換碼已經全部標記領取晒。',
-  emptyResetBtn: '重設篩選條件',
-  loadingText: '正在讀取最新兌換碼清單…',
-  errorTitle: '暫時未能載入兌換碼資料',
-  errorDesc: '請檢查網絡連線或重新整理頁面再試。',
-  retryBtn: '重新載入',
-  footerDisclaimer: '本網站為玩家個人整理專案，與 HoYoverse / miHoYo 無關。所有兌換碼與獎勵內容以官方實際發放為準。',
-  footerSyncHint: '資料由 GitHub Actions 每 3 小時自動同步公開社群 API，並支援手動覆寫補充。',
-
-  // Home Page (Full-viewport scroll-snap slides)
-  homeSlideNavHero: '總覽',
-  homeSlideNavAbout: '網站介紹',
-  homeSlideNavApi: 'API 狀態',
-  homeSlideNavDisclaimer: '免責聲明',
-  homeHeroEyebrow: 'HOYOVERSE 兌換碼中心',
-  homeHeroTitle: 'HoYoverse 兌換碼圖鑑',
-  homeHeroSubtitle:
-    '一站式收集《原神》、《崩壞：星穹鐵道》、《絕區零》同《星布谷地》最新官方兌換碼，支援自動填入官網與本地進度追蹤。',
-  homeHeroCtaPrimary: '瀏覽全部有效碼',
-  homeHeroCtaSecondary: '兌換教學',
-  homeStatActive: '有效兌換碼',
-  homeStatGames: '支援遊戲',
-  homeStatInterval: '每 3 小時同步',
-  homeCardActiveCount: '{count} 組有效',
-  homeCardUnclaimedCount: '{count} 組未領',
-  homeScrollHint: '向下探索',
-
-  homeAboutEyebrow: 'ABOUT · 網站介紹',
-  homeAboutTitle: '為 HoYoverse 玩家而設嘅零干擾工具',
-  homeAboutLead:
-    '將分散於直播、社群同各遊戲官網嘅序號統一整理，開網頁即抄、跳轉即領，再亦唔會漏領任何一粒原石或露芽。',
-  homeFeature1Title: '一鍵官方兌換',
-  homeFeature1Desc:
-    '點擊「前往兌換」即自動帶入 ?code= 參數跳轉四款遊戲官方禮包頁，並自動將英文獎勵翻譯成繁體中文。',
-  homeFeature2Title: '雙來源自動同步',
-  homeFeature2Desc:
-    'GitHub Actions 每 3 小時聚合 hoyo-codes（HoYoLAB 驗證）與 hoyoverse-api 雙節點，並支援 manual-codes.json 最高優先覆寫。',
-  homeFeature3Title: '零登入本機追蹤',
-  homeFeature3Desc:
-    '無需建立帳號或提供密碼，所有「已兌換」紀錄儲存於你嘅瀏覽器 localStorage，並支援 JSON 匯出與跨裝置還原。',
-  homeFlowStep1: 'GitHub Actions 每 3 小時偵測新碼',
-  homeFlowStep2: '複製或一鍵帶入官網兌換',
-  homeFlowStep3: '靈動島一按標記已領取',
-
-  homeApiEyebrow: 'API STATUS · 即時同步狀態',
-  homeApiTitle: '資料來源與同步監控',
-  homeApiLead:
-    '所有指標均由最新一次 GitHub Actions 同步時實測寫入 public/data/codes.json，確保前端靜態高速載入且無 CORS 限制。',
-  apiOverallOk: '全部資料來源正常運作',
-  apiOverallPartial: '部分來源降級（已啟用備援）',
-  apiOverallUnavailable: '使用快取資料（上游暫時不可達）',
-  apiOverallSeed: '初始種子資料模式',
-  apiStatusOk: '正常運作',
-  apiStatusPartial: '部分可用',
-  apiStatusUnavailable: '暫時異常',
-  apiStatusSeed: '種子模式',
-  apiStatusPriority: '最高優先',
-  apiLastSynced: '最近同步時間',
-  apiSyncCadence: '自動同步頻率：每 3 小時',
-  apiGamesCovered: '覆蓋遊戲',
-  apiAvgLatency: '平均回應',
-  apiActiveNode: '使用節點',
-  apiFallbackBadge: '已切換備援',
-  apiSourceHoyoDesc: '經 HoYoLAB 實測驗證之有效兌換碼來源',
-  apiSourceHoyoverseDesc: '涵蓋有效碼與已失效歸檔（支援雙節點備援）',
-  apiSourceManualTitle: 'Manual Overrides',
-  apiSourceManualDesc: 'data/manual-codes.json 手動補充與限時規則',
-  apiManualOverridesCount: '{count} 筆補充 / 覆寫',
-  apiManualExpireCount: '{count} 筆強制失效',
-  apiExpiredArchived: '{count} 筆歸檔',
-  apiLatencyUnknown: '—',
-
-  homeDisclaimerEyebrow: 'DISCLAIMER · 免責聲明與使用須知',
-  homeDisclaimerTitle: '透明、安全、純玩家整理專案',
-  homeDisclaimerLead:
-    '使用本站前請先了解以下權利歸屬、兌換限制與本機隱私承諾。',
-  disclaimer1Title: '非官方專案聲明',
-  disclaimer1Desc:
-    'HoYoCodeHub 為個人玩家整理與技術示範工具，與 HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo 無任何關聯、贊助或授權關係。',
-  disclaimer2Title: '商標與版權歸屬',
-  disclaimer2Desc:
-    '《原神》、《崩壞：星穹鐵道》、《絕區零》、《星布谷地》之遊戲名稱、道具名稱及相關商標權利均屬其原官方所有。',
-  disclaimer3Title: '時效與兌換準則',
-  disclaimer3Desc:
-    '部分兌換碼具名額上限、伺服器或地區限制，亦可能隨時提前失效。所有獎勵內容與兌換結果一律以遊戲官方實際發放為準。',
-  disclaimer4Title: '隱私與帳號安全',
-  disclaimer4Desc:
-    '本站絕不會要求你登入、輸入或上傳任何 HoYoverse 帳號密碼或 Cookie。已兌換打勾紀錄僅儲存於本機瀏覽器 localStorage。',
-  homeDisclaimerCta: '立即前往查看兌換碼',
-
-  // Shared Multi-Column Footer
-  footerColGames: '遊戲目錄',
-  footerColPortals: '官方兌換入口',
-  footerColTools: '網站功能',
-  footerHomeLink: '首頁總覽',
-  footerCodesLink: '兌換碼清單',
-  footerAllGames: '全部遊戲',
-  footerCopyright: '© {year} HoYoCodeHub · 非官方玩家整理工具',
-  footerSyncStatusLabel: '同步狀態',
-
-  // Backup Modal
-  backupTitle: '本地兌換進度與備份',
-  backupSubtitle: '進度僅儲存於你呢部裝置嘅瀏覽器 localStorage，無需登入帳號。',
-  backupSummaryTitle: '各遊戲已標記紀錄',
-  backupTotalCount: '總計 {count} 筆',
-  backupExportSection: '匯出備份',
-  backupDownloadBtn: '下載 .json 備份檔',
-  backupCopyBtn: '複製 JSON 文字',
-  backupImportSection: '匯入還原',
-  backupImportModeMerge: '合併（保留現有＋加入匯入）',
-  backupImportModeReplace: '覆蓋（完全以匯入取代）',
-  backupUploadFile: '選擇 .json 檔案匯入',
-  backupPastePlaceholder: '或者直接喺度貼上之前匯出嘅 JSON 備份內容…',
-  backupImportPasteBtn: '匯入貼上嘅內容',
-  backupClearSection: '清除紀錄',
-  backupClearGame: '清除',
-  backupClearAll: '清除全部紀錄',
-  backupClearConfirm: '確定清除全部？再按一次確認',
-  // Guide Modal
-  guideTitle: '兌換碼使用教學',
-  guideSubtitle: '點選以下遊戲查看官方網頁同遊戲內兌換步驟。',
-  guideWebHeading: '網頁一鍵兌換（推薦）',
-  guideInGameHeading: '遊戲內手動兌換',
-  guideOpenPortal: '直接前往 {game} 官方兌換頁',
-  closeBtn: '關閉',
-  // Mobile streamlined labels & sheets
-  allGamesShort: '全部',
-  tabActiveShort: '有效',
-  tabExpiredShort: '過期',
-  filterBtn: '篩選',
-  filterSheetTitle: '篩選與選項',
-  redeemShort: '兌換',
-  mobileMenuTitle: '選單與設定',
-  mobileSearchAria: '搜尋兌換碼',
-  mobileMenuAria: '開啟更多選單',
-  themeLabel: '外觀主題',
-  themeLight: '淺色模式',
-  themeDark: '深色模式',
-  languageLabel: '介面語言',
-  languageCurrent: '繁體中文',
-  goHomeLabel: '首頁與 API 狀態',
-  goCodesLabel: '兌換碼清單',
-} as const;
-
-const EN: Record<keyof typeof ZH_HANT, string> = {
-  brandTitle: 'HoYoCodeHub',
-  brandSubtitle: 'HoYoverse Code Tracker',
-  lastUpdated: 'Synced',
-  navHome: 'Home',
-  navCodes: 'Codes',
-  guideBtn: 'Guide',
-  backupBtn: 'Backup',
-  langToggle: '繁中',
-  langToggleAria: '切換至繁體中文',
-  themeToDarkAria: 'Switch to dark mode',
-  themeToLightAria: 'Switch to light mode',
-  allGames: 'All Games',
-  allGamesTagline: 'Latest active & expired codes for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet',
-  unclaimedBadge: '{count} left',
-  allClaimedShort: 'All done',
-  openOfficialPortal: 'Official Portal',
-  heroActiveSummary: 'Tracking',
-  heroActiveUnit: 'active codes',
-  heroUnclaimedUnit: 'unclaimed',
-  heroClaimedUnit: 'redeemed',
-  tabActive: 'Active Codes',
-  tabExpired: 'Expired Archive',
-  searchPlaceholder: 'Search code or reward (e.g. Primogem, Jade, Dough)…',
-  searchShortcutHint: 'Press /',
-  clearSearchAria: 'Clear search',
-  hideRedeemed: 'Hide redeemed',
-  premiumOnly: 'Pull currency only',
-  copyAllUnclaimed: 'Copy all unclaimed',
-  copyAllDone: 'Copied {count}',
-  nothingToCopy: 'No unclaimed active codes in this view',
-  badgeNew: 'NEW',
-  badgePermanent: 'Permanent',
-  badgeRegional: 'Regional',
-  badgeExpired: 'EXPIRED',
-  badgeExpiringSoon: 'Ending soon',
-  badgeRedeemed: 'Redeemed',
-  sourceLabel: 'Source',
-  copy: 'Copy',
-  copied: 'Copied',
-  redeem: 'Redeem',
-  markRedeemedAria: 'Mark {code} as redeemed',
-  unmarkRedeemedAria: 'Unmark {code} as redeemed',
-  expiresOn: 'Ends: {date}',
-  expiredOn: 'Expired: {date}',
-  hoursLeft: '~{hours}h left',
-  daysLeft: '~{days}d left',
-  toastCopied: 'Copied {code}',
-  toastCopiedExpired: 'Copied expired code {code} (may no longer work)',
-  toastRedeemed: 'Marked {code} as redeemed',
-  toastUnredeemed: 'Unmarked {code}',
-  toastCopyFailed: 'Clipboard unavailable — please copy manually',
-  toastBackupExported: 'Backup file downloaded',
-  toastBackupCopied: 'Backup JSON copied',
-  toastBackupImported: 'Imported {count} redeemed records',
-  toastBackupError: 'Invalid backup JSON format',
-  toastCleared: 'Cleared redeemed records',
-  promptJustOpened: 'Opened {code} — mark it as redeemed?',
-  promptMarkBtn: 'Mark redeemed',
-  promptDismissAria: 'Dismiss prompt',
-  emptyTitle: 'No matching codes found',
-  emptyDescActive: 'Try clearing your search query, loosening filters, or checking the Expired Archive.',
-  emptyDescAllClaimed: 'All active codes in this view are checked off!',
-  emptyResetBtn: 'Reset filters',
-  loadingText: 'Loading latest redemption codes…',
-  errorTitle: 'Unable to load code data',
-  errorDesc: 'Please check your connection or refresh the page.',
-  retryBtn: 'Retry',
-  footerDisclaimer: 'Fan-made utility not affiliated with HoYoverse / miHoYo. Official in-game redemption results always take precedence.',
-  footerSyncHint: 'Automatically synced every 3 hours via GitHub Actions with manual override support.',
-
-  // Home Page
-  homeSlideNavHero: 'Overview',
-  homeSlideNavAbout: 'About',
-  homeSlideNavApi: 'API Status',
-  homeSlideNavDisclaimer: 'Disclaimer',
-  homeHeroEyebrow: 'HOYOVERSE CODE HUB',
-  homeHeroTitle: 'HoYoverse Code Compendium',
-  homeHeroSubtitle:
-    'One clean hub for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet redemption codes — pre-filled official links and local progress tracking.',
-  homeHeroCtaPrimary: 'Browse Active Codes',
-  homeHeroCtaSecondary: 'Redeem Guide',
-  homeStatActive: 'Active Codes',
-  homeStatGames: 'Games Covered',
-  homeStatInterval: 'Every 3h Sync',
-  homeCardActiveCount: '{count} active',
-  homeCardUnclaimedCount: '{count} left',
-  homeScrollHint: 'Scroll to explore',
-
-  homeAboutEyebrow: 'ABOUT',
-  homeAboutTitle: 'A calm, zero-clutter tool built for players',
-  homeAboutLead:
-    'Stop chasing livestream screenshots and forum threads. Copy, jump straight to the official portal, and track what you have claimed across all four games.',
-  homeFeature1Title: 'One-Click Official Redeem',
-  homeFeature1Desc:
-    'Opens each game’s official HoYoverse redemption page with ?code= pre-filled and switches seamlessly between Traditional Chinese and English reward names.',
-  homeFeature2Title: 'Dual-Source Auto Sync',
-  homeFeature2Desc:
-    'GitHub Actions merges hoyo-codes (HoYoLAB-verified) and hoyoverse-api (with fallback) every 3 hours, keeping manual-codes.json overrides highest priority.',
-  homeFeature3Title: 'Zero-Login Local Progress',
-  homeFeature3Desc:
-    'No accounts or passwords needed. Your redeemed checkmarks stay in browser localStorage with one-click JSON export and import.',
-  homeFlowStep1: 'Auto-detects codes every 3h',
-  homeFlowStep2: 'Copy or open pre-filled official page',
-  homeFlowStep3: 'Confirm redeemed in Dynamic Island',
-
-  homeApiEyebrow: 'API STATUS',
-  homeApiTitle: 'Data Sources & Sync Health',
-  homeApiLead:
-    'Metrics below are measured during the latest GitHub Actions run and baked into public/data/codes.json for fast, CORS-free loading.',
-  apiOverallOk: 'All upstream sources operational',
-  apiOverallPartial: 'Partial degradation (fallback active)',
-  apiOverallUnavailable: 'Serving cached data (upstreams unreachable)',
-  apiOverallSeed: 'Initial seed dataset mode',
-  apiStatusOk: 'Operational',
-  apiStatusPartial: 'Partial',
-  apiStatusUnavailable: 'Unavailable',
-  apiStatusSeed: 'Seed',
-  apiStatusPriority: 'Top Priority',
-  apiLastSynced: 'Last synced',
-  apiSyncCadence: 'Cadence: every 3 hours',
-  apiGamesCovered: 'Coverage',
-  apiAvgLatency: 'Avg latency',
-  apiActiveNode: 'Active node',
-  apiFallbackBadge: 'Fallback used',
-  apiSourceHoyoDesc: 'HoYoLAB-verified active redemption code feed',
-  apiSourceHoyoverseDesc: 'Active & expired archive with backup endpoint',
-  apiSourceManualTitle: 'Manual Overrides',
-  apiSourceManualDesc: 'Curated additions & expiries via manual-codes.json',
-  apiManualOverridesCount: '{count} overrides',
-  apiManualExpireCount: '{count} force-expired',
-  apiExpiredArchived: '{count} archived',
-  apiLatencyUnknown: '—',
-
-  homeDisclaimerEyebrow: 'DISCLAIMER',
-  homeDisclaimerTitle: 'Transparent, safe, and fan-maintained',
-  homeDisclaimerLead:
-    'Please review attribution, redemption limits, and privacy commitments before using this tracker.',
-  disclaimer1Title: 'Unofficial Project',
-  disclaimer1Desc:
-    'HoYoCodeHub is an independent fan-made utility and is not affiliated with, endorsed by, or sponsored by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo.',
-  disclaimer2Title: 'Trademarks & Assets',
-  disclaimer2Desc:
-    'Game titles, item names, and trademarks for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet belong to their respective owners.',
-  disclaimer3Title: 'Validity & Limits',
-  disclaimer3Desc:
-    'Codes may be capped, server/region restricted, or expire without notice. Official in-game redemption results always take precedence.',
-  disclaimer4Title: 'Privacy & Account Safety',
-  disclaimer4Desc:
-    'We never ask for HoYoverse passwords or cookies. Redeemed progress stays strictly on your device inside browser localStorage.',
-  homeDisclaimerCta: 'Go to Active Codes',
-
-  // Shared Footer
-  footerColGames: 'Games',
-  footerColPortals: 'Official Portals',
-  footerColTools: 'Site',
-  footerHomeLink: 'Home Overview',
-  footerCodesLink: 'All Codes',
-  footerAllGames: 'All Games',
-  footerCopyright: '© {year} HoYoCodeHub · Unofficial fan utility',
-  footerSyncStatusLabel: 'Sync',
-
-  backupTitle: 'Progress & Backup',
-  backupSubtitle: 'Redeemed progress is stored locally in your browser via localStorage — no sign-in required.',
-  backupSummaryTitle: 'Redeemed by Game',
-  backupTotalCount: '{count} total',
-  backupExportSection: 'Export Backup',
-  backupDownloadBtn: 'Download .json',
-  backupCopyBtn: 'Copy JSON',
-  backupImportSection: 'Import & Restore',
-  backupImportModeMerge: 'Merge (keep existing + add imported)',
-  backupImportModeReplace: 'Replace (overwrite existing)',
-  backupUploadFile: 'Choose .json file',
-  backupPastePlaceholder: 'Or paste a previously exported JSON backup here…',
-  backupImportPasteBtn: 'Import pasted JSON',
-  backupClearSection: 'Reset Data',
-  backupClearGame: 'Clear',
-  backupClearAll: 'Clear all progress',
-  backupClearConfirm: 'Click again to confirm reset',
-  guideTitle: 'How to Redeem Codes',
-  guideSubtitle: 'Select a game below for web and in-game redemption steps.',
-  guideWebHeading: 'Web Redemption (Fastest)',
-  guideInGameHeading: 'In-Game Redemption',
-  guideOpenPortal: 'Open {game} official redeem page',
-  closeBtn: 'Close',
-  allGamesShort: 'All',
-  tabActiveShort: 'Active',
-  tabExpiredShort: 'Expired',
-  filterBtn: 'Filter',
-  filterSheetTitle: 'Filter & Options',
-  redeemShort: 'Redeem',
-  mobileMenuTitle: 'Menu & Settings',
-  mobileSearchAria: 'Search codes',
-  mobileMenuAria: 'Open menu',
-  themeLabel: 'Appearance',
-  themeLight: 'Light',
-  themeDark: 'Dark',
-  languageLabel: 'Language',
-  languageCurrent: 'English',
-  goHomeLabel: 'Home & API Status',
-  goCodesLabel: 'Redemption Codes',
+const DICTS: Record<Locale, TranslationDict> = {
+  'yue-HK': YUE_HK,
+  'zh-HK': ZH_HK,
+  'zh-TW': ZH_TW,
+  'zh-CN': ZH_CN,
+  en: EN,
+  ja: JA,
+  ko: KO,
 };
 
-export type TranslationKey = keyof typeof ZH_HANT;
+export type { TranslationKey, TranslationDict };
 
 export function t(
   locale: Locale,
   key: TranslationKey,
   params?: Record<string, string | number>
 ): string {
-  const dict = locale === 'en' ? EN : ZH_HANT;
-  let template: string = dict[key] ?? ZH_HANT[key];
+  const dict = DICTS[locale] ?? YUE_HK;
+  let template: string = dict[key] ?? YUE_HK[key];
   if (params) {
     for (const [k, v] of Object.entries(params)) {
       template = template.replaceAll(`{${k}}`, String(v));
     }
   }
   return template;
+}
+
+export function resolveLocalizedNote(
+  note: LocalizedNote | null | undefined,
+  locale: Locale
+): string | null {
+  if (!note) return null;
+  switch (locale) {
+    case 'yue-HK':
+      return (
+        note.yueHK ??
+        note.zhHK ??
+        note.zh ??
+        note.zhTW ??
+        note.en ??
+        note.zhCN ??
+        note.ja ??
+        note.ko ??
+        null
+      );
+    case 'zh-HK':
+      return (
+        note.zhHK ??
+        note.zh ??
+        note.yueHK ??
+        note.zhTW ??
+        note.en ??
+        note.zhCN ??
+        note.ja ??
+        note.ko ??
+        null
+      );
+    case 'zh-TW':
+      return (
+        note.zhTW ??
+        note.zh ??
+        note.zhHK ??
+        note.yueHK ??
+        note.en ??
+        note.zhCN ??
+        note.ja ??
+        note.ko ??
+        null
+      );
+    case 'zh-CN':
+      return (
+        note.zhCN ??
+        note.zh ??
+        note.en ??
+        note.zhTW ??
+        note.zhHK ??
+        note.yueHK ??
+        note.ja ??
+        note.ko ??
+        null
+      );
+    case 'en':
+      return (
+        note.en ??
+        note.zh ??
+        note.zhHK ??
+        note.zhTW ??
+        note.yueHK ??
+        note.zhCN ??
+        note.ja ??
+        note.ko ??
+        null
+      );
+    case 'ja':
+      return (
+        note.ja ??
+        note.en ??
+        note.zh ??
+        note.zhHK ??
+        note.zhTW ??
+        note.yueHK ??
+        note.zhCN ??
+        note.ko ??
+        null
+      );
+    case 'ko':
+      return (
+        note.ko ??
+        note.en ??
+        note.zh ??
+        note.zhHK ??
+        note.zhTW ??
+        note.yueHK ??
+        note.zhCN ??
+        note.ja ??
+        null
+      );
+  }
 }

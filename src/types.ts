@@ -6,13 +6,28 @@ export type AppPage = 'home' | 'codes';
 
 export type CodeStatus = 'active' | 'expired';
 
-export type Locale = 'zh-Hant' | 'en';
+export type Locale =
+  | 'yue-HK'
+  | 'zh-HK'
+  | 'zh-TW'
+  | 'zh-CN'
+  | 'en'
+  | 'ja'
+  | 'ko';
+
+export type LocaleMode = 'auto' | 'manual';
 
 export type Theme = 'light' | 'dark';
 
 export interface LocalizedNote {
   zh?: string;
   en?: string;
+  yueHK?: string;
+  zhHK?: string;
+  zhTW?: string;
+  zhCN?: string;
+  ja?: string;
+  ko?: string;
 }
 
 export interface CodeEntry {

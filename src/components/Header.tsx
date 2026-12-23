@@ -2,7 +2,6 @@ import { AnimatePresence, motion } from 'motion/react';
 import {
   BookOpen,
   DatabaseBackup,
-  Globe,
   Moon,
   MoreHorizontal,
   Search,
@@ -12,16 +11,20 @@ import {
 import { SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
 import { formatDateShort } from '../utils/date';
-import type { AppPage, Locale, Theme } from '../types';
+import { LanguagePopover } from './LanguagePopover';
+import type { AppPage, Locale, LocaleMode, Theme } from '../types';
 
 interface HeaderProps {
   page: AppPage;
   locale: Locale;
+  localeMode: LocaleMode;
+  detectedCountry: string | null;
   theme: Theme;
   updatedAt: string | null;
   mobileSearchActive: boolean;
   onNavigatePage: (page: AppPage) => void;
-  onToggleLocale: () => void;
+  onSelectLocale: (next: Locale) => void;
+  onSelectAutoLocale: () => void;
   onToggleTheme: () => void;
   onOpenGuide: () => void;
   onOpenBackup: () => void;
@@ -32,11 +35,14 @@ interface HeaderProps {
 export function Header({
   page,
   locale,
+  localeMode,
+  detectedCountry,
   theme,
   updatedAt,
   mobileSearchActive,
   onNavigatePage,
-  onToggleLocale,
+  onSelectLocale,
+  onSelectAutoLocale,
   onToggleTheme,
   onOpenGuide,
   onOpenBackup,
@@ -139,19 +145,13 @@ export function Header({
             <span className="header-btn__label">{t(locale, 'backupBtn')}</span>
           </motion.button>
 
-          <motion.button
-            id="btn-toggle-locale"
-            type="button"
-            className="header-btn"
-            onClick={onToggleLocale}
-            whileHover={{ y: -1 }}
-            whileTap={{ scale: 0.95 }}
-            transition={SPRING_SNAPPY}
-            aria-label={t(locale, 'langToggleAria')}
-          >
-            <Globe size={15} strokeWidth={2.1} />
-            <span>{t(locale, 'langToggle')}</span>
-          </motion.button>
+          <LanguagePopover
+            locale={locale}
+            localeMode={localeMode}
+            detectedCountry={detectedCountry}
+            onSelectLocale={onSelectLocale}
+            onSelectAutoLocale={onSelectAutoLocale}
+          />
 
           <motion.button
             id="btn-toggle-theme"

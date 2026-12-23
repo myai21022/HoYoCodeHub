@@ -295,16 +295,19 @@ export function HomePage({
           <div className="home-features-grid">
             {[
               {
+                id: 'redeem',
                 icon: Ticket,
                 title: t(locale, 'homeFeature1Title'),
                 desc: t(locale, 'homeFeature1Desc'),
               },
               {
+                id: 'sync',
                 icon: RefreshCw,
                 title: t(locale, 'homeFeature2Title'),
                 desc: t(locale, 'homeFeature2Desc'),
               },
               {
+                id: 'local',
                 icon: DatabaseBackup,
                 title: t(locale, 'homeFeature3Title'),
                 desc: t(locale, 'homeFeature3Desc'),
@@ -313,7 +316,7 @@ export function HomePage({
               const Icon = item.icon;
               return (
                 <motion.div
-                  key={item.title}
+                  key={item.id}
                   className="home-feature-card"
                   initial={false}
                   animate={isRevealed(1) ? { opacity: 1, y: 0 } : { opacity: 0, y: 24 }}
@@ -381,7 +384,7 @@ export function HomePage({
               </span>
               <span className="home-api-overall__meta">
                 {dataset?.updatedAt
-                  ? `${t(locale, 'apiLastSynced')}：${formatDateShort(dataset.updatedAt, locale)} · `
+                  ? `${t(locale, 'apiLastSyncedAt', { time: formatDateShort(dataset.updatedAt, locale) })} · `
                   : ''}
                 {t(locale, 'apiSyncCadence')}
               </span>
@@ -585,21 +588,25 @@ export function HomePage({
           <div className="home-disclaimer-grid">
             {[
               {
+                id: 'unofficial',
                 icon: ShieldCheck,
                 title: t(locale, 'disclaimer1Title'),
                 desc: t(locale, 'disclaimer1Desc'),
               },
               {
+                id: 'trademark',
                 icon: Scale,
                 title: t(locale, 'disclaimer2Title'),
                 desc: t(locale, 'disclaimer2Desc'),
               },
               {
+                id: 'validity',
                 icon: CheckCircle2,
                 title: t(locale, 'disclaimer3Title'),
                 desc: t(locale, 'disclaimer3Desc'),
               },
               {
+                id: 'privacy',
                 icon: Lock,
                 title: t(locale, 'disclaimer4Title'),
                 desc: t(locale, 'disclaimer4Desc'),
@@ -608,7 +615,7 @@ export function HomePage({
               const Icon = item.icon;
               return (
                 <motion.div
-                  key={item.title}
+                  key={item.id}
                   className="home-disclaimer-card"
                   initial={false}
                   animate={isRevealed(3) ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}

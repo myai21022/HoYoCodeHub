@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { Inbox, RotateCcw, WifiOff } from 'lucide-react';
 import { GAME_ORDER } from './config/games';
+import { LOCALE_META } from './config/locales';
 import { EASE_APPLE, SPRING_GENTLE, STATUS_PANEL_VARIANTS } from './config/motion';
 import { t } from './data/i18n';
 import { isPremiumReward, localizeReward } from './data/rewards';
@@ -27,6 +28,7 @@ import type {
   FlattenedCodeEntry,
   GameFilter,
   GameId,
+  Locale,
   PendingRedeemPrompt,
 } from './types';
 
@@ -42,7 +44,8 @@ function getInitialRoute() {
 
 export default function App() {
   const initialRoute = useMemo(() => getInitialRoute(), []);
-  const { locale, theme, toggleLocale, toggleTheme } = usePreferences();
+  const { locale, localeMode, detectedCountry, theme, setLocale, setAutoLocale, toggleTheme } =
+    usePreferences();
   const { dataset, allCodes, loading, error, reload } = useCodes();
   const {
     redeemed,
@@ -216,6 +219,19 @@ export default function App() {
     }, 2600);
   }, []);
 
+  const handleSelectLocale = useCallback(
+    (next: Locale) => {
+      setLocale(next);
+      notify('info', t(next, 'toastLocaleChanged', { lang: LOCALE_META[next].nativeName }));
+    },
+    [notify, setLocale]
+  );
+
+  const handleSelectAutoLocale = useCallback(async () => {
+    const resolved = await setAutoLocale();
+    notify('info', t(resolved, 'toastLocaleAuto', { lang: LOCALE_META[resolved].nativeName }));
+  }, [notify, setAutoLocale]);
+
   const handleChangeStatusTab = (next: CodeStatus) => {
     if (next === statusTab) return;
     setStatusDirection(next === 'expired' ? 1 : -1);
@@ -287,14 +303,21 @@ export default function App() {
           entry.code.toLowerCase(),
           entry.note?.zh?.toLowerCase() ?? '',
           entry.note?.en?.toLowerCase() ?? '',
+          entry.note?.yueHK?.toLowerCase() ?? '',
+          entry.note?.zhHK?.toLowerCase() ?? '',
+          entry.note?.zhTW?.toLowerCase() ?? '',
+          entry.note?.zhCN?.toLowerCase() ?? '',
+          entry.note?.ja?.toLowerCase() ?? '',
+          entry.note?.ko?.toLowerCase() ?? '',
           ...entry.rewards.map((r) => r.toLowerCase()),
-          ...entry.rewards.map((r) => localizeReward(r, 'zh-Hant').toLowerCase()),
+          ...entry.rewards.map((r) => localizeReward(r, locale).toLowerCase()),
+          ...entry.rewards.map((r) => localizeReward(r, 'yue-HK').toLowerCase()),
         ];
         if (!haystacks.some((h) => h.includes(q))) return false;
       }
       return true;
     });
-  }, [scopedByGame, statusTab, hideRedeemed, premiumOnly, searchQuery, redeemed]);
+  }, [scopedByGame, statusTab, hideRedeemed, premiumOnly, searchQuery, redeemed, locale]);
 
   const unclaimedVisibleCodes = useMemo(
     () => visibleCodes.filter((c) => c.status === 'active' && !redeemed[c.key]),
@@ -398,11 +421,14 @@ export default function App() {
           <Header
             page={page}
             locale={locale}
+            localeMode={localeMode}
+            detectedCountry={detectedCountry}
             theme={theme}
             updatedAt={dataset?.updatedAt ?? null}
             mobileSearchActive={mobileSearchOpen || searchQuery.length > 0}
             onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage('codes'))}
-            onToggleLocale={toggleLocale}
+            onSelectLocale={handleSelectLocale}
+            onSelectAutoLocale={() => void handleSelectAutoLocale()}
             onToggleTheme={toggleTheme}
             onOpenGuide={() => setGuideOpen(true)}
             onOpenBackup={() => setBackupOpen(true)}
@@ -588,11 +614,14 @@ export default function App() {
           open={mobileMenuOpen}
           page={page}
           locale={locale}
+          localeMode={localeMode}
+          detectedCountry={detectedCountry}
           theme={theme}
           dataset={dataset}
           onClose={() => setMobileMenuOpen(false)}
           onToggleTheme={toggleTheme}
-          onToggleLocale={toggleLocale}
+          onSelectLocale={handleSelectLocale}
+          onSelectAutoLocale={() => void handleSelectAutoLocale()}
           onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage('codes'))}
           onOpenGuide={() => setGuideOpen(true)}
           onOpenBackup={() => setBackupOpen(true)}

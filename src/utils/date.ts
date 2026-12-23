@@ -1,3 +1,4 @@
+import { LOCALE_META } from '../config/locales';
 import type { Locale } from '../types';
 
 const HOUR_MS = 3_600_000;
@@ -32,7 +33,7 @@ export function formatDateShort(iso: string | null, locale: Locale): string {
   if (!iso) return '';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat(locale === 'zh-Hant' ? 'zh-HK' : 'en-US', {
+  return new Intl.DateTimeFormat(LOCALE_META[locale].intlTag, {
     month: '2-digit',
     day: '2-digit',
     hour: '2-digit',
@@ -45,7 +46,7 @@ export function formatDateOnly(iso: string | null, locale: Locale): string {
   if (!iso) return '';
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return '';
-  return new Intl.DateTimeFormat(locale === 'zh-Hant' ? 'zh-HK' : 'en-US', {
+  return new Intl.DateTimeFormat(LOCALE_META[locale].intlTag, {
     year: 'numeric',
     month: '2-digit',
     day: '2-digit',

@@ -10,7 +10,7 @@ import {
   SPRING_SNAPPY,
   STAMP_VARIANTS,
 } from '../config/motion';
-import { t } from '../data/i18n';
+import { resolveLocalizedNote, t } from '../data/i18n';
 import { isPremiumReward, localizeReward } from '../data/rewards';
 import { formatDateOnly, getExpiryInfo, isNewCode } from '../utils/date';
 import type { FlattenedCodeEntry, Locale } from '../types';
@@ -46,7 +46,7 @@ export function CodeCard({
   const fresh = !isExpired && isNewCode(entry.firstSeenAt);
   const expiry = !isExpired ? getExpiryInfo(entry.expiresAt) : { isSoon: false, hoursLeft: null, daysLeft: null };
   const redeemUrl = buildRedeemUrl(entry.gameId, entry.code, locale);
-  const noteText = locale === 'zh-Hant' ? entry.note?.zh ?? entry.note?.en : entry.note?.en ?? entry.note?.zh;
+  const noteText = resolveLocalizedNote(entry.note, locale);
 
   const handleCheckClick = () => {
     const willBeChecked = !redeemed;
