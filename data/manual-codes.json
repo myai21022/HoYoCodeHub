@@ -1,0 +1,28 @@
+{
+  "_comment": "手動補充或覆寫兌換碼規則（最高優先權）。編輯並 push 此檔案會自動觸發 GitHub Actions 重新合併 public/data/codes.json。",
+  "addOrOverride": [
+    {
+      "game": "genshin",
+      "code": "TsaritsasCallToArms",
+      "status": "active",
+      "rewards": ["Primogem ×40", "Mora ×20,000", "Hero's Wit ×3"],
+      "expiresAt": "2027-01-15T15:59:00.000Z",
+      "note": {
+        "zh": "7.3 版本活動限時兌換碼",
+        "en": "Version 7.3 event limited-time code"
+      }
+    },
+    {
+      "game": "petit-planet",
+      "code": "XBGD1204",
+      "status": "active",
+      "rewards": ["Lucasprout ×100", "Dough ×50"],
+      "expiresAt": "2027-01-03T02:00:00.000Z",
+      "note": {
+        "zh": "公測前瞻特別節目福利碼（2027/01/03 10:00 UTC+8 截止）",
+        "en": "Launch preview special program code (expires Jan 3, 2027 10:00 UTC+8)"
+      }
+    }
+  ],
+  "forceExpire": []
+}

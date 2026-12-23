@@ -1,0 +1,46 @@
+name: Sync HoYoverse Codes
+
+on:
+  schedule:
+    # Run every 3 hours (UTC)
+    - cron: '0 */3 * * *'
+  workflow_dispatch: {}
+  push:
+    paths:
+      - 'data/manual-codes.json'
+      - 'scripts/sync-codes.mjs'
+      - 'scripts/lib/merge-codes.mjs'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-codes
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Run redemption code sync
+        run: node scripts/sync-codes.mjs
+
+      - name: Commit and push updated codes
+        run: |
+          if git diff --quiet public/data/codes.json; then
+            echo "No changes to public/data/codes.json — skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/codes.json
+          git commit -m "chore(data): sync HoYoverse redemption codes"
+          git push

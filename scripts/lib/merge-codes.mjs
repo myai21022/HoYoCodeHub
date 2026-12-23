@@ -1,0 +1,420 @@
+/**
+ * Pure helper functions for parsing, deduplicating, merging, and tracking
+ * HoYoverse redemption codes across multiple public APIs and manual overrides.
+ * Zero external dependencies so GitHub Actions can run directly on Node 22.
+ */
+
+export const GAME_IDS = ['genshin', 'hsr', 'zzz', 'petit-planet'];
+
+/**
+ * Normalize a reward string so formatting stays consistent across sources.
+ * Example: "Primogems x60" -> "Primogem ×60"
+ * @param {string} raw
+ * @returns {string}
+ */
+const WORD_NUMBERS = {
+  one: '1',
+  two: '2',
+  three: '3',
+  four: '4',
+  five: '5',
+  six: '6',
+  seven: '7',
+  eight: '8',
+  nine: '9',
+  ten: '10',
+};
+
+export function normalizeRewardItem(raw) {
+  if (typeof raw !== 'string') return '';
+  let text = raw.replace(/\s+/g, ' ').trim();
+  if (!text) return '';
+
+  // Strip leading conjunction from prose reward lists (e.g. "and 100 dough")
+  text = text.replace(/^and\s+/i, '');
+
+  // Normalize "x60 Item", "60x Item", or "Item x60" patterns into "Item ×60"
+  const leadingX = text.match(/^[x×]\s*(\d[\d,]*)\s+(.+)$/i);
+  const prefixQty = text.match(/^(\d[\d,]*)\s*[x×]\s+(.+)$/i);
+  const suffixQty = text.match(/^(.+?)\s*[x×]\s*(\d[\d,]*)$/i);
+  const plainPrefixNum = text.match(/^(\d[\d,]*)\s+([a-zA-Z].+)$/);
+  const wordPrefixNum = text.match(/^(one|two|three|four|five|six|seven|eight|nine|ten)\s+(.+)$/i);
+
+  if (leadingX) {
+    text = `${leadingX[2].trim()} ×${leadingX[1]}`;
+  } else if (prefixQty) {
+    text = `${prefixQty[2].trim()} ×${prefixQty[1]}`;
+  } else if (suffixQty) {
+    text = `${suffixQty[1].trim()} ×${suffixQty[2]}`;
+  } else if (plainPrefixNum && !/^\d{1,2}th$/i.test(plainPrefixNum[1])) {
+    const title = plainPrefixNum[2].trim();
+    text = `${title} ×${plainPrefixNum[1]}`;
+  } else if (wordPrefixNum) {
+    const qty = WORD_NUMBERS[wordPrefixNum[1].toLowerCase()];
+    if (qty) {
+      text = `${wordPrefixNum[2].trim()} ×${qty}`;
+    }
+  }
+  return text;
+}
+
+/**
+ * Split a comma- or newline-delimited reward string from hoyo-codes API.
+ * @param {string | string[] | null | undefined} raw
+ * @returns {string[]}
+ */
+export function parseRewardString(raw) {
+  if (!raw) return [];
+  if (Array.isArray(raw)) {
+    return raw.map(normalizeRewardItem).filter(Boolean);
+  }
+  if (typeof raw !== 'string') return [];
+
+  // Split on newlines, semicolons, or commas NOT surrounded by digits (e.g., 10,000)
+  return raw
+    .split(/(?:\r?\n|;|,(?!\d{3}(?!\d)))/)
+    .map(normalizeRewardItem)
+    .filter(Boolean);
+}
+
+/**
+ * Normalize canonical lookup key for case-insensitive deduplication.
+ * @param {string} code
+ * @returns {string}
+ */
+export function canonicalCode(code) {
+  return String(code ?? '').trim().toUpperCase();
+}
+
+/**
+ * Parse payload from seriaati/hoyo-codes: { codes: [{ code, status, rewards }] }
+ * @param {any} payload
+ * @returns {{ active: Array<{ code: string, rewards: string[] }> } | null}
+ */
+export function parseHoyoCodesPayload(payload) {
+  if (!payload || !Array.isArray(payload.codes)) return null;
+  const active = [];
+  for (const item of payload.codes) {
+    if (!item || typeof item.code !== 'string') continue;
+    const code = item.code.trim();
+    if (!code) continue;
+    if (item.status && String(item.status).toUpperCase() !== 'OK') continue;
+    active.push({
+      code,
+      rewards: parseRewardString(item.rewards),
+    });
+  }
+  return { active };
+}
+
+/**
+ * Parse payload from torikushiii/hoyoverse-api: { active: [...], inactive: [...] }
+ * @param {any} payload
+ * @returns {{ active: Array<{ code: string, rewards: string[] }>, inactive: Array<{ code: string, rewards: string[] }> } | null}
+ */
+export function parseHoyoverseApiPayload(payload) {
+  if (!payload || (!Array.isArray(payload.active) && !Array.isArray(payload.inactive))) {
+    return null;
+  }
+  const mapList = (list) => {
+    if (!Array.isArray(list)) return [];
+    const out = [];
+    for (const item of list) {
+      if (!item || typeof item.code !== 'string') continue;
+      const code = item.code.trim();
+      if (!code) continue;
+      out.push({
+        code,
+        rewards: parseRewardString(item.rewards),
+      });
+    }
+    return out;
+  };
+  return {
+    active: mapList(payload.active),
+    inactive: mapList(payload.inactive),
+  };
+}
+
+/**
+ * Pick the richer reward array between existing and incoming entries.
+ * @param {string[]} prevRewards
+ * @param {string[]} nextRewards
+ * @returns {string[]}
+ */
+function pickRicherRewards(prevRewards, nextRewards) {
+  const prev = Array.isArray(prevRewards) ? prevRewards.filter(Boolean) : [];
+  const next = Array.isArray(nextRewards) ? nextRewards.filter(Boolean) : [];
+  if (next.length === 0) return prev;
+  if (prev.length === 0) return next;
+  if (next.length > prev.length) return next;
+  if (prev.length > next.length) return prev;
+  const prevChars = prev.join('').length;
+  const nextChars = next.join('').length;
+  return nextChars > prevChars ? next : prev;
+}
+
+/**
+ * Merge unique source names cleanly.
+ * @param {string[]} current
+ * @param {string[]} extra
+ * @returns {string[]}
+ */
+function mergeSources(current, extra) {
+  return [...new Set([...(current || []), ...(extra || [])])].sort();
+}
+
+/**
+ * Merge code data for a single game with full resilience and manual override support.
+ */
+export function mergeGameCodes({
+  existing = [],
+  hoyoCodes = null,
+  hoyoverseApi = null,
+  manualAddOrOverride = [],
+  manualForceExpire = [],
+  nowIso = new Date().toISOString(),
+  maxExpired = 60,
+}) {
+  const nowMs = Date.parse(nowIso);
+  const anyUpstreamOk = hoyoCodes !== null || hoyoverseApi !== null;
+
+  /** @type {Map<string, any>} */
+  const map = new Map();
+
+  // 1. Seed with existing entries
+  for (const item of existing) {
+    if (!item || typeof item.code !== 'string') continue;
+    const key = canonicalCode(item.code);
+    if (!key) continue;
+    map.set(key, {
+      code: item.code.trim(),
+      status: item.status === 'expired' ? 'expired' : 'active',
+      rewards: Array.isArray(item.rewards) ? item.rewards.map(normalizeRewardItem).filter(Boolean) : [],
+      sources: Array.isArray(item.sources) ? [...item.sources] : [],
+      permanent: Boolean(item.permanent),
+      regional: Boolean(item.regional),
+      firstSeenAt: item.firstSeenAt || nowIso,
+      expiresAt: item.expiresAt || null,
+      expiredAt: item.expiredAt || null,
+      note: item.note || null,
+    });
+  }
+
+  // Track which codes were reported active/inactive by upstream sources
+  const activeFromHoyo = new Set();
+  const activeFromHoyoverse = new Set();
+  const inactiveFromHoyoverse = new Set();
+
+  // 2. Apply hoyo-codes (HoYoLAB-verified active list)
+  if (hoyoCodes !== null) {
+    for (const item of hoyoCodes.active) {
+      const key = canonicalCode(item.code);
+      activeFromHoyo.add(key);
+      const prev = map.get(key);
+      if (prev) {
+        prev.status = 'active';
+        prev.expiredAt = null;
+        prev.rewards = pickRicherRewards(prev.rewards, item.rewards);
+        prev.sources = mergeSources(prev.sources, ['hoyo-codes']);
+      } else {
+        map.set(key, {
+          code: item.code.trim(),
+          status: 'active',
+          rewards: item.rewards,
+          sources: ['hoyo-codes'],
+          permanent: false,
+          regional: false,
+          firstSeenAt: nowIso,
+          expiresAt: null,
+          expiredAt: null,
+          note: null,
+        });
+      }
+    }
+  }
+
+  // 3. Apply hoyoverse-api (active + inactive lists)
+  if (hoyoverseApi !== null) {
+    for (const item of hoyoverseApi.active) {
+      const key = canonicalCode(item.code);
+      activeFromHoyoverse.add(key);
+      const prev = map.get(key);
+      if (prev) {
+        prev.status = 'active';
+        prev.expiredAt = null;
+        prev.rewards = pickRicherRewards(prev.rewards, item.rewards);
+        prev.sources = mergeSources(prev.sources, ['hoyoverse-api']);
+      } else {
+        map.set(key, {
+          code: item.code.trim(),
+          status: 'active',
+          rewards: item.rewards,
+          sources: ['hoyoverse-api'],
+          permanent: false,
+          regional: false,
+          firstSeenAt: nowIso,
+          expiresAt: null,
+          expiredAt: null,
+          note: null,
+        });
+      }
+    }
+
+    for (const item of hoyoverseApi.inactive) {
+      const key = canonicalCode(item.code);
+      inactiveFromHoyoverse.add(key);
+      const prev = map.get(key);
+      if (prev) {
+        prev.rewards = pickRicherRewards(prev.rewards, item.rewards);
+        prev.sources = mergeSources(prev.sources, ['hoyoverse-api']);
+        // Only mark expired if hoyo-codes didn't actively verify it as OK
+        if (!activeFromHoyo.has(key) && !prev.permanent) {
+          prev.status = 'expired';
+          prev.expiredAt = prev.expiredAt || nowIso;
+        }
+      } else if (!activeFromHoyo.has(key)) {
+        map.set(key, {
+          code: item.code.trim(),
+          status: 'expired',
+          rewards: item.rewards,
+          sources: ['hoyoverse-api'],
+          permanent: false,
+          regional: false,
+          firstSeenAt: nowIso,
+          expiresAt: null,
+          expiredAt: nowIso,
+          note: null,
+        });
+      }
+    }
+  }
+
+  // 4. Transition missing active codes to expired ONLY when at least one upstream succeeded
+  if (anyUpstreamOk) {
+    for (const [key, entry] of map.entries()) {
+      if (entry.status !== 'active' || entry.permanent) continue;
+      const seenActive = activeFromHoyo.has(key) || activeFromHoyoverse.has(key);
+      const explicitlyInactive = inactiveFromHoyoverse.has(key) && !activeFromHoyo.has(key);
+      if (!seenActive || explicitlyInactive) {
+        entry.status = 'expired';
+        entry.expiredAt = entry.expiredAt || nowIso;
+      }
+    }
+  }
+
+  // 5. Apply manual overrides (highest priority)
+  const forceExpireSet = new Set(
+    (manualForceExpire || []).map((c) => canonicalCode(c)).filter(Boolean)
+  );
+
+  for (const rawOverride of manualAddOrOverride || []) {
+    if (!rawOverride || typeof rawOverride.code !== 'string') continue;
+    const key = canonicalCode(rawOverride.code);
+    if (!key) continue;
+    const prev = map.get(key);
+    const nextRewards =
+      Array.isArray(rawOverride.rewards) && rawOverride.rewards.length > 0
+        ? rawOverride.rewards.map(normalizeRewardItem).filter(Boolean)
+        : prev?.rewards || [];
+
+    const nextEntry = {
+      code: rawOverride.code.trim(),
+      status: rawOverride.status === 'expired' ? 'expired' : 'active',
+      rewards: nextRewards,
+      sources: mergeSources(prev?.sources || [], ['manual']),
+      permanent:
+        rawOverride.permanent !== undefined
+          ? Boolean(rawOverride.permanent)
+          : Boolean(prev?.permanent),
+      regional:
+        rawOverride.regional !== undefined
+          ? Boolean(rawOverride.regional)
+          : Boolean(prev?.regional),
+      firstSeenAt: rawOverride.firstSeenAt || prev?.firstSeenAt || nowIso,
+      expiresAt:
+        rawOverride.expiresAt !== undefined
+          ? rawOverride.expiresAt
+          : prev?.expiresAt || null,
+      expiredAt:
+        rawOverride.status === 'expired'
+          ? rawOverride.expiredAt || prev?.expiredAt || nowIso
+          : null,
+      note: rawOverride.note !== undefined ? rawOverride.note : prev?.note || null,
+    };
+
+    map.set(key, nextEntry);
+  }
+
+  // 6. Apply forceExpire list and expiresAt wall-clock expiration
+  for (const [key, entry] of map.entries()) {
+    if (forceExpireSet.has(key)) {
+      entry.status = 'expired';
+      entry.expiredAt = entry.expiredAt || nowIso;
+      continue;
+    }
+    if (entry.expiresAt && !Number.isNaN(nowMs)) {
+      const expMs = Date.parse(entry.expiresAt);
+      if (!Number.isNaN(expMs) && expMs <= nowMs && entry.status === 'active') {
+        entry.status = 'expired';
+        entry.expiredAt = entry.expiredAt || entry.expiresAt;
+      }
+    }
+  }
+
+  // 7. Split, sort, and cap expired history
+  const active = [];
+  const expired = [];
+  for (const entry of map.values()) {
+    if (entry.status === 'active') {
+      active.push(entry);
+    } else {
+      expired.push(entry);
+    }
+  }
+
+  active.sort((a, b) => {
+    if (a.permanent !== b.permanent) return a.permanent ? 1 : -1;
+    const tDiff = Date.parse(b.firstSeenAt || 0) - Date.parse(a.firstSeenAt || 0);
+    if (tDiff !== 0) return tDiff;
+    return a.code.localeCompare(b.code);
+  });
+
+  expired.sort((a, b) => {
+    const tDiff =
+      Date.parse(b.expiredAt || b.firstSeenAt || 0) -
+      Date.parse(a.expiredAt || a.firstSeenAt || 0);
+    if (tDiff !== 0) return tDiff;
+    return a.code.localeCompare(b.code);
+  });
+
+  return [...active, ...expired.slice(0, maxExpired)];
+}
+
+/**
+ * Compare two datasets ignoring updatedAt and sourceStatus so no-op syncs
+ * do not trigger empty commits in GitHub Actions.
+ */
+export function hasSubstantialChanges(prevData, nextData) {
+  if (!prevData || !prevData.games) return true;
+  const normalize = (dataset) => {
+    const obj = {};
+    for (const gameId of GAME_IDS) {
+      const list = Array.isArray(dataset.games?.[gameId]) ? dataset.games[gameId] : [];
+      obj[gameId] = list.map((item) => ({
+        code: item.code,
+        status: item.status,
+        rewards: item.rewards || [],
+        sources: [...(item.sources || [])].sort(),
+        permanent: Boolean(item.permanent),
+        regional: Boolean(item.regional),
+        firstSeenAt: item.firstSeenAt || null,
+        expiresAt: item.expiresAt || null,
+        expiredAt: item.expiredAt || null,
+        note: item.note || null,
+      }));
+    }
+    return JSON.stringify(obj);
+  };
+  return normalize(prevData) !== normalize(nextData);
+}
