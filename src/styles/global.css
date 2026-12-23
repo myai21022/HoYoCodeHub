@@ -8,6 +8,22 @@
   box-sizing: border-box;
 }
 
+/* Hide scrollbars across all browsers (desktop & mobile) while keeping scroll active */
+html,
+body,
+* {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+html::-webkit-scrollbar,
+body::-webkit-scrollbar,
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
 html {
   font-family: var(--font-sans);
   background-color: var(--bg-canvas);
@@ -1762,7 +1778,8 @@ a {
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
     overscroll-behavior-y: contain;
-    scrollbar-width: thin;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
   }
 
   .home-slide {
