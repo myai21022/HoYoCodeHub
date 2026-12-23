@@ -154,7 +154,7 @@ a {
 .brand-mark {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--radius-icon);
   background: var(--accent);
   color: var(--text-on-accent);
   display: grid;
@@ -311,7 +311,7 @@ a {
 .game-tab__avatar {
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: var(--radius-icon);
   object-fit: cover;
   flex-shrink: 0;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.14);
@@ -320,7 +320,7 @@ a {
 .game-tab__icon {
   width: 28px;
   height: 28px;
-  border-radius: 9px;
+  border-radius: var(--radius-icon);
   display: grid;
   place-items: center;
   background: var(--accent-soft);
@@ -379,7 +379,7 @@ a {
 .context-strip__emblem {
   width: 58px;
   height: 58px;
-  border-radius: 16px;
+  border-radius: var(--radius-icon);
   object-fit: cover;
   flex-shrink: 0;
   box-shadow: 0 10px 22px -8px rgba(0, 0, 0, 0.28);
@@ -388,7 +388,7 @@ a {
 .context-strip__all-mark {
   width: 58px;
   height: 58px;
-  border-radius: 16px;
+  border-radius: var(--radius-icon);
   display: grid;
   place-items: center;
   flex-shrink: 0;
@@ -771,7 +771,7 @@ a {
 .game-chip img {
   width: 16px;
   height: 16px;
-  border-radius: 5px;
+  border-radius: var(--radius-icon);
   object-fit: cover;
 }
 
@@ -1097,7 +1097,7 @@ a {
 .state-card__icon {
   width: 52px;
   height: 52px;
-  border-radius: 16px;
+  border-radius: var(--radius-icon);
   display: grid;
   place-items: center;
   background: var(--accent-soft);
@@ -1362,7 +1362,7 @@ a {
 .backup-game-row__name img {
   width: 22px;
   height: 22px;
-  border-radius: 6px;
+  border-radius: var(--radius-icon);
 }
 
 .backup-game-row__right {
@@ -1480,7 +1480,7 @@ a {
 .guide-tab img {
   width: 18px;
   height: 18px;
-  border-radius: 5px;
+  border-radius: var(--radius-icon);
 }
 
 .guide-card {
@@ -1565,7 +1565,7 @@ a {
   .brand-mark {
     width: 30px;
     height: 30px;
-    border-radius: 9px;
+    border-radius: var(--radius-icon);
   }
 
   .brand-title {
@@ -1607,7 +1607,7 @@ a {
   .context-strip__all-mark {
     width: 48px;
     height: 48px;
-    border-radius: 13px;
+    border-radius: var(--radius-icon);
   }
 
   .context-stats {
@@ -1748,7 +1748,7 @@ a {
 .brand-mark--sm {
   width: 28px;
   height: 28px;
-  border-radius: 8px;
+  border-radius: var(--radius-icon);
 }
 
 /* ==========================================================================
@@ -1971,7 +1971,7 @@ a {
 .home-game-card__img {
   width: 60px;
   height: 60px;
-  border-radius: 16px;
+  border-radius: var(--radius-icon);
   object-fit: cover;
   flex-shrink: 0;
   box-shadow: 0 8px 18px -6px rgba(0, 0, 0, 0.25);
@@ -2082,7 +2082,7 @@ a {
 .home-feature-card__icon {
   width: 46px;
   height: 46px;
-  border-radius: 14px;
+  border-radius: var(--radius-icon);
   display: grid;
   place-items: center;
   background: var(--accent-soft);
@@ -2304,7 +2304,7 @@ a {
 .home-coverage-item img {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: var(--radius-icon);
   object-fit: cover;
   flex-shrink: 0;
 }
