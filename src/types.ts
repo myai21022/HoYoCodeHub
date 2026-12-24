@@ -67,6 +67,7 @@ export interface ManualSourceDetail {
 export interface SourceDetails {
   'hoyo-codes': SourceDetail;
   'hoyoverse-api': SourceDetail;
+  'wiki-expiry'?: SourceDetail & { enrichedCount?: number };
   manual: ManualSourceDetail;
 }
 

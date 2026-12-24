@@ -1024,6 +1024,10 @@ a {
   gap: 6px;
 }
 
+.rewards-list--empty-desktop {
+  display: none;
+}
+
 .reward-chip {
   display: inline-flex;
   align-items: center;
@@ -1067,6 +1071,10 @@ a {
 }
 
 .code-date-info {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-width: 0;
   font-size: 0.75rem;
   color: var(--text-tertiary);
   font-variant-numeric: tabular-nums;
@@ -1075,9 +1083,27 @@ a {
   text-overflow: ellipsis;
 }
 
+.code-date-info svg {
+  flex-shrink: 0;
+}
+
+.code-date-info > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
 .code-date-info--soon {
   color: var(--status-warning);
   font-weight: 600;
+}
+
+.code-date-info--permanent {
+  color: var(--status-success);
+  font-weight: 600;
+}
+
+.code-date-info--unknown {
+  color: var(--text-tertiary);
 }
 
 .code-actions {
@@ -3462,6 +3488,10 @@ a {
     border-top: 1px solid var(--border-hairline);
   }
 
+  .rewards-list--empty-desktop {
+    display: flex;
+  }
+
   .mobile-game-chip {
     display: inline-flex;
     align-items: center;
@@ -3490,12 +3520,47 @@ a {
   .mobile-expiry-pill {
     display: inline-flex;
     align-items: center;
+    gap: 3px;
+    white-space: nowrap;
+    flex-shrink: 0;
     padding: 2px 6px;
     border-radius: 6px;
     font-size: 0.66rem;
-    font-weight: 700;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .mobile-expiry-pill svg {
+    flex-shrink: 0;
+  }
+
+  .mobile-expiry-pill--soon {
     background: var(--status-warning-soft);
     color: var(--status-warning);
+    font-weight: 700;
+  }
+
+  .mobile-expiry-pill--dated {
+    background: var(--bg-surface-muted);
+    color: var(--text-secondary);
+  }
+
+  .mobile-expiry-pill--permanent {
+    background: var(--status-success-soft);
+    color: var(--status-success);
+  }
+
+  .mobile-expiry-pill--unknown {
+    background: transparent;
+    color: var(--text-tertiary);
+    font-weight: 500;
+    padding-inline: 2px;
+  }
+
+  .mobile-expiry-pill--expired {
+    background: var(--bg-surface-muted);
+    color: var(--text-tertiary);
+    font-weight: 500;
   }
 
   /* 5. Compact 2-column Mobile Footer */
@@ -5035,13 +5100,57 @@ html[data-theme='dark'] .quest-card__stamp {
   flex-shrink: 0;
 }
 
+.bento-urgent-row__sub {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
 .bento-urgent-row__reward {
+  min-width: 0;
   font-size: 0.7rem;
   font-weight: 600;
   color: var(--text-secondary);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.bento-urgent-row__exp-tag {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 1px 5px;
+  border-radius: 5px;
+  font-size: 0.62rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+
+.bento-urgent-row__exp-tag--soon {
+  background: var(--status-warning-soft);
+  color: var(--status-warning);
+  font-weight: 700;
+}
+
+.bento-urgent-row__exp-tag--dated {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+}
+
+.bento-urgent-row__exp-tag--permanent {
+  background: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+.bento-urgent-row__exp-tag--unknown {
+  background: transparent;
+  color: var(--text-tertiary);
+  font-weight: 500;
+  padding-inline: 0;
 }
 
 .bento-urgent-row__copy {

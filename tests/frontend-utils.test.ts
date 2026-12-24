@@ -4,6 +4,7 @@ import { extractPremiumAmount, isPremiumReward, localizeReward } from '../src/da
 import { validateBackupJson } from '../src/hooks/useRedeemed';
 import type { Locale, QuestsDataset } from '../src/types';
 import { getQuestsApiStatus } from '../src/utils/apiStatus';
+import { formatMonthDay, getExpiryInfo, isCodeExpiredByClock } from '../src/utils/date';
 import { buildRouteHash, parseRouteHash } from '../src/utils/routing';
 
 const ALL_LOCALES: readonly Locale[] = [
@@ -400,5 +401,84 @@ describe('frontend utility helpers', () => {
     expect(getQuestsApiStatus(makeDataset({ discordquest: 'ok', aamiaa: 'unavailable' }))).toBe(
       'partial'
     );
+  });
+
+  it('formats month/day labels safely across locales and handles invalid inputs', () => {
+    expect(formatMonthDay(null, 'en')).toBe('');
+    expect(formatMonthDay('invalid-date', 'en')).toBe('');
+    expect(formatMonthDay('2026-12-31T12:00:00.000Z', 'en')).toBe('12/31');
+    expect(formatMonthDay('2026-12-31T12:00:00.000Z', 'zh-HK')).toBe('31/12');
+    expect(formatMonthDay('2026-12-31T12:00:00.000Z', 'zh-TW')).toBe('12/31');
+    expect(formatMonthDay('2026-12-31T12:00:00.000Z', 'ja')).toBe('12/31');
+  });
+
+  it('computes expiry urgency and clock-based expiration accurately', () => {
+    const nowMs = Date.parse('2026-12-24T12:00:00.000Z');
+
+    expect(getExpiryInfo(null, nowMs)).toEqual({ isSoon: false, hoursLeft: null, daysLeft: null });
+    expect(getExpiryInfo('not-a-date', nowMs)).toEqual({
+      isSoon: false,
+      hoursLeft: null,
+      daysLeft: null,
+    });
+    expect(getExpiryInfo('2026-12-24T12:00:00.000Z', nowMs)).toEqual({
+      isSoon: true,
+      hoursLeft: 0,
+      daysLeft: 0,
+    });
+    expect(getExpiryInfo('2026-12-24T11:00:00.000Z', nowMs)).toEqual({
+      isSoon: true,
+      hoursLeft: 0,
+      daysLeft: 0,
+    });
+    expect(getExpiryInfo('2026-12-25T00:00:00.000Z', nowMs)).toEqual({
+      isSoon: true,
+      hoursLeft: 12,
+      daysLeft: 1,
+    });
+    expect(getExpiryInfo('2026-12-26T12:00:00.000Z', nowMs)).toEqual({
+      isSoon: true,
+      hoursLeft: 48,
+      daysLeft: 2,
+    });
+    expect(getExpiryInfo('2026-12-27T12:00:00.000Z', nowMs)).toEqual({
+      isSoon: false,
+      hoursLeft: 72,
+      daysLeft: 3,
+    });
+
+    expect(
+      isCodeExpiredByClock({ status: 'expired', permanent: false, expiresAt: null }, nowMs)
+    ).toBe(true);
+    expect(
+      isCodeExpiredByClock(
+        { status: 'active', permanent: true, expiresAt: '2026-01-01T00:00:00.000Z' },
+        nowMs
+      )
+    ).toBe(false);
+    expect(
+      isCodeExpiredByClock({ status: 'active', permanent: false, expiresAt: null }, nowMs)
+    ).toBe(false);
+    expect(
+      isCodeExpiredByClock({ status: 'active', permanent: false, expiresAt: 'invalid' }, nowMs)
+    ).toBe(false);
+    expect(
+      isCodeExpiredByClock(
+        { status: 'active', permanent: false, expiresAt: '2026-12-24T12:00:00.000Z' },
+        nowMs
+      )
+    ).toBe(true);
+    expect(
+      isCodeExpiredByClock(
+        { status: 'active', permanent: false, expiresAt: '2026-12-24T11:59:59.000Z' },
+        nowMs
+      )
+    ).toBe(true);
+    expect(
+      isCodeExpiredByClock(
+        { status: 'active', permanent: false, expiresAt: '2026-12-24T12:00:01.000Z' },
+        nowMs
+      )
+    ).toBe(false);
   });
 });

@@ -8,6 +8,10 @@ import {
   parseHoyoCodesPayload,
   parseHoyoverseApiPayload,
 } from './lib/merge-codes.mjs';
+import {
+  mergeWikiExpiryMaps,
+  parseFandomCodeWikitext,
+} from './lib/parse-wiki-expiry.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -38,6 +42,22 @@ const HOYOVERSE_API_BASES = [
   'https://api.ennead.cc/mihoyo',
   'https://api.satrawi.com/hoyolab',
 ];
+
+const WIKI_EXPIRY_ENDPOINT = 'https://fandom.com/api.php';
+
+const WIKI_EXPIRY_PAGES = {
+  genshin: [
+    'https://genshin-impact.fandom.com/api.php?action=parse&page=Promotional_Code&prop=wikitext&format=json',
+    'https://genshin-impact.fandom.com/api.php?action=parse&page=Promotional_Code/History&prop=wikitext&format=json',
+  ],
+  hsr: [
+    'https://honkai-star-rail.fandom.com/api.php?action=parse&page=Redemption_Code&prop=wikitext&format=json',
+  ],
+  zzz: [
+    'https://zenless-zone-zero.fandom.com/api.php?action=parse&page=Redemption_Code&prop=wikitext&format=json',
+    'https://zenless-zone-zero.fandom.com/api.php?action=parse&page=Redemption_Code/History&prop=wikitext&format=json',
+  ],
+};
 
 async function fetchJson(url) {
   const start = performance.now();
@@ -89,6 +109,38 @@ async function fetchHoyoverseApi(gameId) {
   return null;
 }
 
+async function fetchWikiExpiryPage(gameId, url) {
+  try {
+    const { json, latencyMs } = await fetchJson(url);
+    const wikitext = json?.parse?.wikitext?.['*'];
+    if (typeof wikitext !== 'string') {
+      throw new Error('Unexpected wiki payload schema');
+    }
+    const parsed = parseFandomCodeWikitext(wikitext, gameId);
+    return { parsed, latencyMs };
+  } catch (err) {
+    console.warn(`[wiki-expiry] ${gameId} failed on ${url}: ${err.message}`);
+    return null;
+  }
+}
+
+async function fetchWikiExpiry(gameId) {
+  const urls = WIKI_EXPIRY_PAGES[gameId];
+  if (!urls || urls.length === 0) return null;
+  const pageResults = await Promise.all(urls.map((url) => fetchWikiExpiryPage(gameId, url)));
+  const okPages = pageResults.filter(Boolean);
+  if (okPages.length === 0) return null;
+
+  const merged = mergeWikiExpiryMaps(...okPages.map((page) => page.parsed));
+  const latencyMs = avgLatency(okPages.map((page) => page.latencyMs));
+  return {
+    parsed: merged,
+    latencyMs: latencyMs ?? 1,
+    okPages: okPages.length,
+    totalPages: urls.length,
+  };
+}
+
 function avgLatency(latencies) {
   if (!latencies.length) return null;
   const sum = latencies.reduce((acc, n) => acc + n, 0);
@@ -126,15 +178,19 @@ async function main() {
   const nextGames = {};
   let hoyoOkCount = 0;
   let hoyoverseOkCount = 0;
+  let wikiOkGames = 0;
+  let enrichedCount = 0;
   const hoyoLatencies = [];
   const hoyoverseLatencies = [];
+  const wikiLatencies = [];
   let hoyoverseFallbackUsed = false;
   let hoyoverseActiveEndpoint = HOYOVERSE_API_BASES[0];
 
   for (const gameId of GAME_IDS) {
-    const [hoyoResult, hoyoverseResult] = await Promise.all([
+    const [hoyoResult, hoyoverseResult, wikiResult] = await Promise.all([
       fetchHoyoCodes(gameId),
       fetchHoyoverseApi(gameId),
+      fetchWikiExpiry(gameId),
     ]);
 
     if (hoyoResult) {
@@ -148,6 +204,10 @@ async function main() {
         hoyoverseFallbackUsed = true;
         hoyoverseActiveEndpoint = hoyoverseResult.endpoint;
       }
+    }
+    if (wikiResult) {
+      wikiOkGames += 1;
+      wikiLatencies.push(wikiResult.latencyMs);
     }
 
     const existing = Array.isArray(prevDataset.games?.[gameId])
@@ -167,6 +227,7 @@ async function main() {
       existing,
       hoyoCodes: hoyoResult ? hoyoResult.parsed : null,
       hoyoverseApi: hoyoverseResult ? hoyoverseResult.parsed : null,
+      wikiExpiry: wikiResult ? wikiResult.parsed : null,
       manualAddOrOverride,
       manualForceExpire,
       nowIso,
@@ -174,19 +235,44 @@ async function main() {
 
     nextGames[gameId] = merged;
 
-    const activeCount = merged.filter((c) => c.status === 'active').length;
-    const expiredCount = merged.filter((c) => c.status === 'expired').length;
+    let datedCount = 0;
+    let permCount = 0;
+    let unknownCount = 0;
+    let activeCount = 0;
+    let expiredCount = 0;
+
+    for (const c of merged) {
+      if (c.expiresAt !== null || c.permanent === true) {
+        enrichedCount += 1;
+      }
+      if (c.status === 'active') {
+        activeCount += 1;
+        if (c.permanent) permCount += 1;
+        else if (c.expiresAt) datedCount += 1;
+        else unknownCount += 1;
+      } else {
+        expiredCount += 1;
+      }
+    }
+
+    const wikiLabel = wikiResult
+      ? `ok ${wikiResult.parsed.size} rows ${wikiResult.okPages}/${wikiResult.totalPages}p ${wikiResult.latencyMs}ms`
+      : 'skip';
+
     console.log(
-      `[${gameId}] active=${activeCount} expired=${expiredCount} ` +
+      `[${gameId}] active=${activeCount} (dated=${datedCount} perm=${permCount} unknown=${unknownCount}) expired=${expiredCount} ` +
         `(hoyo-codes=${hoyoResult ? `ok ${hoyoResult.latencyMs}ms` : 'skip'}, ` +
-        `hoyoverse-api=${hoyoverseResult ? `ok ${hoyoverseResult.latencyMs}ms` : 'skip'})`
+        `hoyoverse-api=${hoyoverseResult ? `ok ${hoyoverseResult.latencyMs}ms` : 'skip'}, ` +
+        `wiki-expiry=${wikiLabel})`
     );
   }
 
   const hoyoTotal = Object.keys(HOYO_CODES_SLUGS).length;
   const hoyoverseTotal = Object.keys(HOYOVERSE_API_SLUGS).length;
+  const wikiTotal = Object.keys(WIKI_EXPIRY_PAGES).length;
   const hoyoStatus = deriveStatus(hoyoOkCount, hoyoTotal);
   const hoyoverseStatus = deriveStatus(hoyoverseOkCount, hoyoverseTotal);
+  const wikiStatus = deriveStatus(wikiOkGames, wikiTotal);
 
   const nextDataset = {
     schemaVersion: 1,
@@ -194,6 +280,7 @@ async function main() {
     sourceStatus: {
       'hoyo-codes': hoyoStatus,
       'hoyoverse-api': hoyoverseStatus,
+      'wiki-expiry': wikiStatus,
     },
     sourceDetails: {
       'hoyo-codes': {
@@ -211,6 +298,14 @@ async function main() {
         totalGames: hoyoverseTotal,
         avgLatencyMs: avgLatency(hoyoverseLatencies),
       },
+      'wiki-expiry': {
+        status: wikiStatus,
+        endpoint: WIKI_EXPIRY_ENDPOINT,
+        okGames: wikiOkGames,
+        totalGames: wikiTotal,
+        avgLatencyMs: avgLatency(wikiLatencies),
+        enrichedCount,
+      },
       manual: {
         overrideCount: Array.isArray(manual.addOrOverride) ? manual.addOrOverride.length : 0,
         forceExpireCount: Array.isArray(manual.forceExpire) ? manual.forceExpire.length : 0,
@@ -218,6 +313,10 @@ async function main() {
     },
     games: nextGames,
   };
+
+  console.log(
+    `[wiki-expiry] status=${wikiStatus} okGames=${wikiOkGames}/${wikiTotal} enrichedCount=${enrichedCount} avgLatencyMs=${avgLatency(wikiLatencies) ?? 'n/a'}`
+  );
 
   const changed = hasSubstantialChanges(prevDataset, nextDataset);
 

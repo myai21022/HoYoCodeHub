@@ -161,6 +161,7 @@ export function HomePage({
   const overallStatus = getOverallApiStatus(dataset);
   const hoyoDetail = dataset?.sourceDetails?.['hoyo-codes'];
   const hoyoverseDetail = dataset?.sourceDetails?.['hoyoverse-api'];
+  const wikiDetail = dataset?.sourceDetails?.['wiki-expiry'];
   const manualDetail = dataset?.sourceDetails?.manual;
   const questsApiStatus = getQuestsApiStatus(questsDataset);
   const questDetail = questsDataset?.sourceDetails?.discordquest;
@@ -584,7 +585,9 @@ export function HomePage({
                   <div>
                     <h3 className="home-api-card__title">{t(locale, 'apiSourceManualTitle')}</h3>
                     <span className="home-api-card__host">
-                      data/manual-codes.json · data/manual-quests.json
+                      {wikiDetail
+                        ? 'data/manual-codes.json · fandom.com'
+                        : 'data/manual-codes.json · data/manual-quests.json'}
                     </span>
                   </div>
                 </div>
@@ -613,6 +616,16 @@ export function HomePage({
                     })}
                   </span>
                 </div>
+                {wikiDetail && (
+                  <div>
+                    <span className="home-api-metrics__label">wiki-expiry</span>
+                    <span className="home-api-metrics__val">
+                      {t(locale, 'apiWikiExpirySummary', {
+                        count: wikiDetail.enrichedCount ?? 0,
+                      })}
+                    </span>
+                  </div>
+                )}
               </div>
             </motion.div>
           </div>

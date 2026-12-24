@@ -8,6 +8,11 @@ import {
   parseHoyoverseApiPayload,
   parseRewardString,
 } from '../scripts/lib/merge-codes.mjs';
+import {
+  mergeWikiExpiryMaps,
+  parseFandomCodeWikitext,
+  parseWikiExpiryDate,
+} from '../scripts/lib/parse-wiki-expiry.mjs';
 
 describe('merge-codes helpers', () => {
   it('exposes all 7 supported game IDs in canonical order', () => {
@@ -240,5 +245,366 @@ describe('merge-codes helpers', () => {
         },
       })
     ).toBe(true);
+
+    const withSourceDetails = {
+      ...base,
+      sourceDetails: {
+        'hoyo-codes': { status: 'ok', endpoint: 'https://hoyo-codes.seria.moe', okGames: 4, totalGames: 4, avgLatencyMs: 200 },
+      },
+    };
+    const withLatencyJitterOnly = {
+      ...withSourceDetails,
+      sourceDetails: {
+        'hoyo-codes': { ...withSourceDetails.sourceDetails['hoyo-codes'], avgLatencyMs: 350 },
+      },
+    };
+    const withWikiDetailKey = {
+      ...withSourceDetails,
+      sourceDetails: {
+        ...withSourceDetails.sourceDetails,
+        'wiki-expiry': { status: 'ok', endpoint: 'https://fandom.com/api.php', okGames: 3, totalGames: 3, avgLatencyMs: 220, enrichedCount: 42 },
+      },
+    };
+    expect(hasSubstantialChanges(withSourceDetails, withLatencyJitterOnly)).toBe(false);
+    expect(hasSubstantialChanges(withSourceDetails, withWikiDetailKey)).toBe(true);
+  });
+});
+
+describe('parseWikiExpiryDate', () => {
+  it('parses permanent, unknown, and empty strings after stripping markup', () => {
+    expect(parseWikiExpiryDate('indef')).toEqual({ permanent: true, expiresAt: null, kind: 'permanent' });
+    expect(parseWikiExpiryDate('<b>Indefinite</b><!-- note -->')).toEqual({
+      permanent: true,
+      expiresAt: null,
+      kind: 'permanent',
+    });
+    expect(parseWikiExpiryDate('permanent<ref>official</ref>')).toEqual({
+      permanent: true,
+      expiresAt: null,
+      kind: 'permanent',
+    });
+    for (const raw of ['', '   ', 'unknown', 'exp', 'Expired', 'TBA', 'tbd', 'N/A', '?', '--', '<ref name="a" />']) {
+      expect(parseWikiExpiryDate(raw)).toEqual({ permanent: false, expiresAt: null, kind: 'unknown' });
+    }
+  });
+
+  it('parses date-only, slash dates, and single-digit month/day as end-of-day UTC', () => {
+    expect(parseWikiExpiryDate('2026-12-07')).toEqual({
+      permanent: false,
+      expiresAt: '2026-12-07T23:59:59.000Z',
+      kind: 'exact',
+    });
+    expect(parseWikiExpiryDate('2026/01/05')).toEqual({
+      permanent: false,
+      expiresAt: '2026-01-05T23:59:59.000Z',
+      kind: 'exact',
+    });
+    expect(parseWikiExpiryDate('2025-04-8')).toEqual({
+      permanent: false,
+      expiresAt: '2025-04-08T23:59:59.000Z',
+      kind: 'exact',
+    });
+  });
+
+  it('parses timezones (UTC±H, GMT±H, JST, KST, CST, HKT, SGT, EST, EDT, PST, PDT) and parens', () => {
+    expect(parseWikiExpiryDate('2026-11-22 23:59:59 UTC+8').expiresAt).toBe('2026-11-22T15:59:59.000Z');
+    expect(parseWikiExpiryDate('2026-03-16 23:59:59 GMT+8').expiresAt).toBe('2026-03-16T15:59:59.000Z');
+    expect(parseWikiExpiryDate('2026-11-22 23:59 UTC-5').expiresAt).toBe('2026-11-23T04:59:00.000Z');
+    expect(parseWikiExpiryDate('2026-11-22 23:59 (UTC+9)').expiresAt).toBe('2026-11-22T14:59:00.000Z');
+    expect(parseWikiExpiryDate('2026-11-22 23:59 UTC+5:30').expiresAt).toBe('2026-11-22T18:29:00.000Z');
+    expect(parseWikiExpiryDate('2026-09-08 23:59:59 JST').expiresAt).toBe('2026-09-08T14:59:59.000Z');
+    expect(parseWikiExpiryDate('2026-09-08 23:59 KST').expiresAt).toBe('2026-09-08T14:59:00.000Z');
+    expect(parseWikiExpiryDate('2026-09-08 23:59 CST').expiresAt).toBe('2026-09-08T15:59:00.000Z');
+    expect(parseWikiExpiryDate('2026-09-08 23:59 HKT').expiresAt).toBe('2026-09-08T15:59:00.000Z');
+    expect(parseWikiExpiryDate('2026-09-08 23:59 SGT').expiresAt).toBe('2026-09-08T15:59:00.000Z');
+    expect(parseWikiExpiryDate('2026-01-10 12:00 EST').expiresAt).toBe('2026-01-10T17:00:00.000Z');
+    expect(parseWikiExpiryDate('2026-07-10 12:00 EDT').expiresAt).toBe('2026-07-10T16:00:00.000Z');
+    expect(parseWikiExpiryDate('2026-01-10 12:00 PST').expiresAt).toBe('2026-01-10T20:00:00.000Z');
+    expect(parseWikiExpiryDate('2026-07-10 12:00 PDT').expiresAt).toBe('2026-07-10T19:00:00.000Z');
+    expect(parseWikiExpiryDate('2026-2-1 23:59:59 UTC+8').expiresAt).toBe('2026-02-01T15:59:59.000Z');
+  });
+
+  it('rolls 24:MM(:SS) forward one calendar day before applying timezone offset', () => {
+    expect(parseWikiExpiryDate('2026-12-02 24:59:59 JST')).toEqual({
+      permanent: false,
+      expiresAt: '2026-12-02T15:59:59.000Z',
+      kind: 'exact',
+    });
+    expect(parseWikiExpiryDate('2026-12-31 24:00 UTC')).toEqual({
+      permanent: false,
+      expiresAt: '2027-01-01T00:00:00.000Z',
+      kind: 'exact',
+    });
+  });
+
+  it('parses English month dates with optional time and timezone', () => {
+    expect(parseWikiExpiryDate('January 3, 2027')).toEqual({
+      permanent: false,
+      expiresAt: '2027-01-03T23:59:59.000Z',
+      kind: 'exact',
+    });
+    expect(parseWikiExpiryDate('Feb 24, 2027 23:59 UTC+8')).toEqual({
+      permanent: false,
+      expiresAt: '2027-02-24T15:59:00.000Z',
+      kind: 'exact',
+    });
+    expect(parseWikiExpiryDate('Dec 29th, 2026 23:59:59 (UTC+8)')).toEqual({
+      permanent: false,
+      expiresAt: '2026-12-29T15:59:59.000Z',
+      kind: 'exact',
+    });
+  });
+
+  it('rejects out-of-range years, invalid calendar dates, and garbage tokens', () => {
+    for (const raw of [
+      '2018-12-31',
+      '2036-01-01',
+      '2026-02-29',
+      '2026-04-31',
+      '2026-13-01',
+      '2026-12-02 25:00 UTC',
+      '2026-12-02 12:60 UTC',
+      '2026-12-02 12:00 XYZ',
+      '2026-12-02 foo',
+    ]) {
+      expect(parseWikiExpiryDate(raw)).toEqual({ permanent: false, expiresAt: null, kind: 'unknown' });
+    }
+  });
+});
+
+describe('parseFandomCodeWikitext', () => {
+  it('parses Genshin semicolon groups, strips HTML comments, and skips notacode rows', () => {
+    const wt = `
+      <!--
+      {{Code Row|EXAMPLECODE|G|Primogem*60|2026-01-01|2026-01-02}}
+      -->
+      {{Code Row/Header}}
+      {{Code Row<!--
+        -->|GS73XIABBB;<code>GS73XOQOTQ</code>;'''GS73XANLRT'''|G|Mora*30000;Hero's Wit*3|2026-12-09|2026-12-31|ref=<ref>X: [https://example.com|title]</ref>}}
+      {{Code Row|[https://example.com Event]|G|Primogem*20|2026-10-01|2026-10-10|notacode=yes}}
+      {{Code Row|not a code;https://example.com/x|G|Mora*1|2026-10-01|2026-10-10}}
+      {{Code Row|YuanShen|CN|Primogem*50|2020-11-10|indef}}
+      {{Code Row/Footer}}
+    `;
+    const parsed = parseFandomCodeWikitext(wt, 'genshin');
+    expect(parsed.has('EXAMPLECODE')).toBe(false);
+    expect(parsed.size).toBe(4);
+    expect(parsed.get('GS73XIABBB')).toMatchObject({
+      code: 'GS73XIABBB',
+      expiresAt: '2026-12-31T23:59:59.000Z',
+      permanent: false,
+      discoveredAt: '2026-12-09',
+      kind: 'exact',
+    });
+    expect(parsed.get('GS73XOQOTQ')?.expiresAt).toBe('2026-12-31T23:59:59.000Z');
+    expect(parsed.get('GS73XANLRT')?.expiresAt).toBe('2026-12-31T23:59:59.000Z');
+    expect(parsed.get('YUANSHEN')).toMatchObject({
+      code: 'YuanShen',
+      expiresAt: null,
+      permanent: true,
+      kind: 'permanent',
+    });
+  });
+
+  it('parses HSR indef rows with nested Item List templates and skips notacode=1', () => {
+    const wt = `
+      {{Redemption Code Row|OMEGA|ref=<ref>[[Garden|Link]]</ref>|A|{{Item List|Stellar Jade*60;Fuel*1|mode=br}}|2025-11-07|indef}}
+      {{Redemption Code Row|[https://act.hoyoverse.com/sr/event Event]|ref=|A|{{Item List|Stellar Jade*30|mode=br}}|2024-10-01|2024-11-02|notacode=1}}
+      {{Redemption Code Row|OLDHSR|ref=|A|{{Item List|Credit*10000|mode=br}}|2026-10-01|2026-10-31}}
+    `;
+    const parsed = parseFandomCodeWikitext(wt, 'hsr');
+    expect(parsed.size).toBe(2);
+    expect(parsed.get('OMEGA')).toMatchObject({
+      code: 'OMEGA',
+      permanent: true,
+      expiresAt: null,
+      discoveredAt: '2025-11-07',
+      kind: 'permanent',
+    });
+    expect(parsed.get('OLDHSR')).toMatchObject({
+      code: 'OLDHSR',
+      permanent: false,
+      expiresAt: '2026-10-31T23:59:59.000Z',
+      kind: 'exact',
+    });
+  });
+
+  it('parses ZZZ rows nested inside container templates including 24:59:59 JST', () => {
+    const wt = `
+      {{Redemption Code Container|1=
+      {{Redemption Code Row|3BRINGER1202|ref=<ref>{{Ref/YouTube|special_program=3.4}}</ref>|SEA|{{Item List|Polychrome*120|mode=br}}|2026-12-01 20:00 JST|2026-12-02 24:59:59 JST}}
+      {{Redemption Code Row|ZENLESSGIFT|ref=|A|{{Item List|Polychrome*50|mode=br}}|2024-07-04|indef}}
+      }}
+    `;
+    const parsed = parseFandomCodeWikitext(wt, 'zzz');
+    expect(parsed.get('3BRINGER1202')).toMatchObject({
+      code: '3BRINGER1202',
+      expiresAt: '2026-12-02T15:59:59.000Z',
+      permanent: false,
+      discoveredAt: '2026-12-01 20:00 JST',
+      kind: 'exact',
+    });
+    expect(parsed.get('ZENLESSGIFT')?.permanent).toBe(true);
+  });
+
+  it('prefers permanent > exact expiresAt > unknown when merging overview and history pages', () => {
+    const overview = parseFandomCodeWikitext(`
+      {{Code Row|HISTCODE|G|Primogem*60|2026-12-01|unknown}}
+      {{Code Row|PERMCODE|G|Primogem*50||indef}}
+    `, 'genshin');
+    const history = parseFandomCodeWikitext(`
+      {{Code Row|HISTCODE|G|Primogem*60||2026-12-07}}
+      {{Code Row|PERMCODE|G|Primogem*50|2024-01-01|2025-01-01}}
+    `, 'genshin');
+    const merged = mergeWikiExpiryMaps(overview, history);
+    expect(merged.get('HISTCODE')).toMatchObject({
+      expiresAt: '2026-12-07T23:59:59.000Z',
+      discoveredAt: '2026-12-01',
+      kind: 'exact',
+    });
+    expect(merged.get('PERMCODE')).toMatchObject({
+      permanent: true,
+      expiresAt: null,
+      discoveredAt: '2024-01-01',
+      kind: 'permanent',
+    });
+  });
+});
+
+describe('mergeGameCodes wiki expiry integration', () => {
+  it('enriches active and expired codes, never injects unverified codes, and honors manual precedence', () => {
+    const nowIso = '2026-12-24T12:00:00.000Z';
+    const wikiExpiry = new Map([
+      ['ACTIVEWIKI', { code: 'ACTIVEWIKI', expiresAt: '2027-01-10T23:59:59.000Z', permanent: false, kind: 'exact' }],
+      ['PERMWIKI', { code: 'PERMWIKI', expiresAt: null, permanent: true, kind: 'permanent' }],
+      ['OLDEXPIRED', { code: 'OLDEXPIRED', expiresAt: '2026-11-30T15:59:59.000Z', permanent: false, kind: 'exact' }],
+      ['MANUALWIN', { code: 'MANUALWIN', expiresAt: '2026-12-26T23:59:59.000Z', permanent: false, kind: 'exact' }],
+      ['UNVERIFIED', { code: 'UNVERIFIED', expiresAt: '2027-01-01T23:59:59.000Z', permanent: false, kind: 'exact' }],
+    ]);
+
+    const merged = mergeGameCodes({
+      existing: [
+        { code: 'ACTIVEWIKI', status: 'active', rewards: ['Primogem ×60'], sources: ['hoyoverse-api'], firstSeenAt: '2026-12-01T00:00:00.000Z' },
+        { code: 'PERMWIKI', status: 'active', rewards: ['Primogem ×50'], sources: ['hoyo-codes'], permanent: false, firstSeenAt: '2024-01-01T00:00:00.000Z' },
+        { code: 'OLDEXPIRED', status: 'expired', rewards: ['Mora ×10000'], sources: ['hoyoverse-api'], expiredAt: '2026-12-23T00:00:00.000Z', firstSeenAt: '2026-11-01T00:00:00.000Z' },
+        { code: 'MANUALWIN', status: 'active', rewards: ['Primogem ×40'], sources: ['hoyo-codes'], firstSeenAt: '2026-12-16T00:00:00.000Z' },
+      ],
+      hoyoCodes: {
+        active: [
+          { code: 'PERMWIKI', rewards: ['Primogem ×50'] },
+          { code: 'MANUALWIN', rewards: ['Primogem ×40'] },
+        ],
+      },
+      hoyoverseApi: {
+        active: [{ code: 'ACTIVEWIKI', rewards: ['Primogem ×60'] }],
+        inactive: [{ code: 'OLDEXPIRED', rewards: ['Mora ×10000'] }],
+      },
+      wikiExpiry,
+      manualAddOrOverride: [
+        { code: 'MANUALWIN', status: 'active', expiresAt: '2027-01-15T15:59:00.000Z' },
+      ],
+      nowIso,
+    });
+
+    expect(merged.find((c) => c.code === 'UNVERIFIED')).toBeUndefined();
+
+    const activeWiki = merged.find((c) => c.code === 'ACTIVEWIKI');
+    expect(activeWiki?.expiresAt).toBe('2027-01-10T23:59:59.000Z');
+    expect(activeWiki?.sources).toEqual(['fandom-wiki', 'hoyoverse-api']);
+
+    const permWiki = merged.find((c) => c.code === 'PERMWIKI');
+    expect(permWiki?.permanent).toBe(true);
+    expect(permWiki?.expiresAt).toBeNull();
+    expect(permWiki?.sources).toEqual(['fandom-wiki', 'hoyo-codes']);
+
+    const oldExpired = merged.find((c) => c.code === 'OLDEXPIRED');
+    expect(oldExpired?.status).toBe('expired');
+    expect(oldExpired?.expiresAt).toBe('2026-11-30T15:59:59.000Z');
+    expect(oldExpired?.expiredAt).toBe('2026-11-30T15:59:59.000Z');
+    expect(oldExpired?.sources).toEqual(['fandom-wiki', 'hoyoverse-api']);
+
+    const manualWin = merged.find((c) => c.code === 'MANUALWIN');
+    expect(manualWin?.expiresAt).toBe('2027-01-15T15:59:00.000Z');
+    expect(manualWin?.sources).toEqual(['fandom-wiki', 'hoyo-codes', 'manual']);
+  });
+
+  it('does not prematurely expire a code verified OK by hoyo-codes using a wiki-only expiresAt', () => {
+    const nowIso = '2026-12-24T12:00:00.000Z';
+    const merged = mergeGameCodes({
+      existing: [
+        { code: 'STILLLIVE', status: 'active', rewards: ['Polychrome ×60'], sources: ['hoyo-codes'] },
+        { code: 'NOHOYO', status: 'active', rewards: ['Polychrome ×60'], sources: ['hoyoverse-api'] },
+        { code: 'MANUALEXP', status: 'active', rewards: ['Polychrome ×60'], sources: ['hoyo-codes'] },
+      ],
+      hoyoCodes: {
+        active: [
+          { code: 'STILLLIVE', rewards: ['Polychrome ×60'] },
+          { code: 'MANUALEXP', rewards: ['Polychrome ×60'] },
+        ],
+      },
+      hoyoverseApi: {
+        active: [{ code: 'NOHOYO', rewards: ['Polychrome ×60'] }],
+        inactive: [],
+      },
+      wikiExpiry: {
+        STILLLIVE: { expiresAt: '2026-12-20T23:59:59.000Z', permanent: false, kind: 'exact' },
+        NOHOYO: { expiresAt: '2026-12-20T23:59:59.000Z', permanent: false, kind: 'exact' },
+      },
+      manualAddOrOverride: [
+        { code: 'MANUALEXP', status: 'active', expiresAt: '2026-12-20T23:59:59.000Z' },
+      ],
+      nowIso,
+    });
+
+    expect(merged.find((c) => c.code === 'STILLLIVE')?.status).toBe('active');
+    expect(merged.find((c) => c.code === 'NOHOYO')?.status).toBe('expired');
+    expect(merged.find((c) => c.code === 'MANUALEXP')?.status).toBe('expired');
+  });
+
+  it('sorts active codes soonest-expiring first, then undated newest-first, then permanent last', () => {
+    const merged = mergeGameCodes({
+      existing: [
+        { code: 'PERM_NEW', status: 'active', permanent: true, firstSeenAt: '2026-12-20T00:00:00.000Z' },
+        { code: 'UNDATED_OLD', status: 'active', permanent: false, expiresAt: null, firstSeenAt: '2026-12-01T00:00:00.000Z' },
+        { code: 'UNDATED_NEW', status: 'active', permanent: false, expiresAt: null, firstSeenAt: '2026-12-15T00:00:00.000Z' },
+        { code: 'EXP_LATER', status: 'active', permanent: false, expiresAt: '2027-02-01T00:00:00.000Z', firstSeenAt: '2026-12-22T00:00:00.000Z' },
+        { code: 'EXP_SOON', status: 'active', permanent: false, expiresAt: '2026-12-29T00:00:00.000Z', firstSeenAt: '2026-12-05T00:00:00.000Z' },
+        { code: 'PERM_OLD', status: 'active', permanent: true, firstSeenAt: '2024-01-01T00:00:00.000Z' },
+      ],
+      nowIso: '2026-12-24T12:00:00.000Z',
+    });
+
+    expect(merged.map((c) => c.code)).toEqual([
+      'EXP_SOON',
+      'EXP_LATER',
+      'UNDATED_NEW',
+      'UNDATED_OLD',
+      'PERM_NEW',
+      'PERM_OLD',
+    ]);
+  });
+
+  it('retains wiki-dated expired codes ahead of bulk undated nowIso inactive codes under maxExpired', () => {
+    const merged = mergeGameCodes({
+      hoyoverseApi: {
+        active: [],
+        inactive: [
+          { code: 'BULK_UNDATED_A', rewards: ['Mora ×1000'] },
+          { code: 'BULK_UNDATED_B', rewards: ['Mora ×1000'] },
+          { code: 'DATED_OLDER', rewards: ['Primogem ×100'] },
+          { code: 'DATED_NEWER', rewards: ['Primogem ×100'] },
+        ],
+      },
+      wikiExpiry: new Map([
+        ['DATED_OLDER', { expiresAt: '2026-11-23T23:59:59.000Z', permanent: false, kind: 'exact' }],
+        ['DATED_NEWER', { expiresAt: '2026-12-07T23:59:59.000Z', permanent: false, kind: 'exact' }],
+      ]),
+      nowIso: '2026-12-24T14:00:00.000Z',
+      maxExpired: 2,
+    });
+
+    expect(merged.map((c) => c.code)).toEqual(['DATED_NEWER', 'DATED_OLDER']);
+    expect(merged[0].expiredAt).toBe('2026-12-07T23:59:59.000Z');
+    expect(merged[1].expiredAt).toBe('2026-11-23T23:59:59.000Z');
   });
 });

@@ -5,7 +5,7 @@ import { GAME_ORDER, GAMES } from '../config/games';
 import { EASE_APPLE, SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
 import { extractPremiumAmount, isPremiumReward, localizeReward, splitReward } from '../data/rewards';
-import { formatDateShort, getExpiryInfo } from '../utils/date';
+import { formatDateShort, formatMonthDay, getExpiryInfo } from '../utils/date';
 import { DiscordIcon } from './ActiveQuestBanner';
 import type {
   CompletedQuestsMap,
@@ -314,8 +314,29 @@ export function HeroBentoDashboard({
                   entry.rewards.length > 0
                     ? localizeReward(entry.rewards[0], locale)
                     : game.shortName[locale];
-                const expiry = getExpiryInfo(entry.expiresAt);
-                const hasValidExpiry = getValidTimestamp(entry.expiresAt) !== null;
+                const hasValidExpiry = !entry.permanent && getValidTimestamp(entry.expiresAt) !== null;
+                const expiry = hasValidExpiry
+                  ? getExpiryInfo(entry.expiresAt)
+                  : { isSoon: false, hoursLeft: null, daysLeft: null };
+                const expiryTagLabel = hasValidExpiry
+                  ? expiry.isSoon && expiry.hoursLeft !== null && expiry.hoursLeft <= 48
+                    ? t(locale, 'hoursLeft', { hours: Math.max(1, expiry.hoursLeft) })
+                    : t(locale, 'expiresShort', { date: formatMonthDay(entry.expiresAt, locale) })
+                  : entry.permanent
+                    ? t(locale, 'expiryPermanent')
+                    : t(locale, 'expiryUnknownShort');
+                const expiryTagClass = hasValidExpiry
+                  ? expiry.isSoon
+                    ? 'bento-urgent-row__exp-tag bento-urgent-row__exp-tag--soon'
+                    : 'bento-urgent-row__exp-tag bento-urgent-row__exp-tag--dated'
+                  : entry.permanent
+                    ? 'bento-urgent-row__exp-tag bento-urgent-row__exp-tag--permanent'
+                    : 'bento-urgent-row__exp-tag bento-urgent-row__exp-tag--unknown';
+                const expiryTagTitle = hasValidExpiry
+                  ? formatDateShort(entry.expiresAt, locale) || undefined
+                  : entry.permanent
+                    ? undefined
+                    : t(locale, 'expiryUnknownTooltip');
 
                 return (
                   <div key={entry.key} className="bento-urgent-row" data-card-game={entry.gameId}>
@@ -337,7 +358,12 @@ export function HeroBentoDashboard({
                             />
                           )}
                         </div>
-                        <span className="bento-urgent-row__reward">{firstReward}</span>
+                        <div className="bento-urgent-row__sub">
+                          <span className="bento-urgent-row__reward">{firstReward}</span>
+                          <span className={expiryTagClass} title={expiryTagTitle}>
+                            {expiryTagLabel}
+                          </span>
+                        </div>
                       </div>
                     </button>
 

@@ -12,7 +12,7 @@ import {
 } from '../config/motion';
 import { resolveLocalizedNote, t } from '../data/i18n';
 import { isPremiumReward, localizeReward } from '../data/rewards';
-import { formatDateOnly, getExpiryInfo, isNewCode } from '../utils/date';
+import { formatDateOnly, formatDateShort, formatMonthDay, getExpiryInfo, isNewCode } from '../utils/date';
 import type { FlattenedCodeEntry, GameId, Locale } from '../types';
 
 interface CodeCardProps {
@@ -45,8 +45,15 @@ export function CodeCard({
 
   const game = GAMES[entry.gameId];
   const isExpired = entry.status === 'expired';
+  const expiredDateIso = entry.expiredAt || entry.expiresAt;
+  const formattedExpiredDate = formatDateOnly(expiredDateIso, locale);
+  const formattedExpiredMonthDay = formatMonthDay(expiredDateIso, locale);
+  const hasValidExpiry = entry.expiresAt !== null && Number.isFinite(Date.parse(entry.expiresAt));
   const fresh = !isExpired && isNewCode(entry.firstSeenAt);
-  const expiry = !isExpired ? getExpiryInfo(entry.expiresAt) : { isSoon: false, hoursLeft: null, daysLeft: null };
+  const expiry =
+    !isExpired && !entry.permanent && hasValidExpiry
+      ? getExpiryInfo(entry.expiresAt)
+      : { isSoon: false, hoursLeft: null, daysLeft: null };
   const redeemUrl = buildRedeemUrl(entry.gameId, entry.code, locale);
   const noteText = resolveLocalizedNote(entry.note, locale);
 
@@ -246,64 +253,120 @@ export function CodeCard({
               </motion.span>
             ) : fresh && !redeemed ? (
               <span className="meta-badge meta-badge--new meta-badge--inline">{t(locale, 'badgeNew')}</span>
-            ) : entry.permanent && !redeemed ? (
-              <span className="meta-badge meta-badge--permanent meta-badge--inline">{t(locale, 'badgePermanent')}</span>
             ) : null}
           </span>
         </div>
       </div>
 
-      {/* Rewards Chips (on mobile includes compact game icon dot when viewing All) */}
-      {(entry.rewards.length > 0 || showGameChip) && (
-        <div className="rewards-list">
-          {showGameChip && (
-            <span className="mobile-game-chip" aria-hidden="true">
-              <img src={game.image} alt="" />
+      {/* Rewards Chips (on mobile includes compact game icon dot when viewing All + expiry pill) */}
+      <div className={`rewards-list${entry.rewards.length === 0 ? ' rewards-list--empty-desktop' : ''}`}>
+        {showGameChip && (
+          <span className="mobile-game-chip" aria-hidden="true">
+            <img src={game.image} alt="" />
+          </span>
+        )}
+        {entry.rewards.map((reward, rIdx) => {
+          const premium = !isExpired && isPremiumReward(reward);
+          return (
+            <span
+              key={`${reward}-${rIdx}`}
+              className={`reward-chip ${premium ? 'reward-chip--premium' : ''}`}
+            >
+              {premium && <Sparkles size={11} strokeWidth={2.4} aria-hidden="true" />}
+              <span>{localizeReward(reward, locale)}</span>
             </span>
-          )}
-          {entry.rewards.map((reward, rIdx) => {
-            const premium = !isExpired && isPremiumReward(reward);
-            return (
-              <span
-                key={`${reward}-${rIdx}`}
-                className={`reward-chip ${premium ? 'reward-chip--premium' : ''}`}
-              >
-                {premium && <Sparkles size={11} strokeWidth={2.4} aria-hidden="true" />}
-                <span>{localizeReward(reward, locale)}</span>
-              </span>
-            );
-          })}
-          {!isExpired && expiry.isSoon && !redeemed && (
-            <span className="mobile-expiry-pill">
+          );
+        })}
+        {isExpired ? (
+          <span
+            className="mobile-expiry-pill mobile-expiry-pill--expired"
+            title={formatDateShort(expiredDateIso, locale) || undefined}
+          >
+            {formattedExpiredMonthDay
+              ? t(locale, 'expiredShort', { date: formattedExpiredMonthDay })
+              : t(locale, 'badgeExpired')}
+          </span>
+        ) : entry.permanent ? (
+          <span className="mobile-expiry-pill mobile-expiry-pill--permanent">
+            <InfinityIcon size={10} strokeWidth={2.4} aria-hidden="true" />
+            <span>{t(locale, 'expiryPermanent')}</span>
+          </span>
+        ) : hasValidExpiry && expiry.isSoon && !redeemed ? (
+          <span
+            className="mobile-expiry-pill mobile-expiry-pill--soon"
+            title={formatDateShort(entry.expiresAt, locale) || undefined}
+          >
+            <Clock size={10} strokeWidth={2.4} aria-hidden="true" />
+            <span>
               {expiry.hoursLeft !== null && expiry.hoursLeft <= 48
                 ? t(locale, 'hoursLeft', { hours: Math.max(1, expiry.hoursLeft) })
-                : t(locale, 'badgeExpiringSoon')}
+                : t(locale, 'expiresShort', { date: formatMonthDay(entry.expiresAt, locale) })}
             </span>
-          )}
-        </div>
-      )}
+          </span>
+        ) : hasValidExpiry ? (
+          <span
+            className="mobile-expiry-pill mobile-expiry-pill--dated"
+            title={formatDateShort(entry.expiresAt, locale) || undefined}
+          >
+            <Clock size={10} strokeWidth={2.2} aria-hidden="true" />
+            <span>{t(locale, 'expiresShort', { date: formatMonthDay(entry.expiresAt, locale) })}</span>
+          </span>
+        ) : (
+          <span
+            className="mobile-expiry-pill mobile-expiry-pill--unknown"
+            title={t(locale, 'expiryUnknownTooltip')}
+          >
+            {t(locale, 'expiryUnknownShort')}
+          </span>
+        )}
+      </div>
 
       {noteText && <p className="code-note">{noteText}</p>}
 
       {/* Footer: Date / Expiry + Action Buttons (display: contents on mobile so actions sit inline with code) */}
       <div className="code-card__footer">
-        <span className={`code-date-info ${expiry.isSoon && !redeemed ? 'code-date-info--soon' : ''}`}>
-          {isExpired
-            ? entry.expiredAt || entry.expiresAt
-              ? t(locale, 'expiredOn', {
-                  date: formatDateOnly(entry.expiredAt || entry.expiresAt, locale),
-                })
-              : ''
-            : entry.expiresAt
-              ? `${t(locale, 'expiresOn', { date: formatDateOnly(entry.expiresAt, locale) })}${
-                  expiry.daysLeft !== null && expiry.daysLeft > 2
+        {isExpired ? (
+          <span
+            className="code-date-info"
+            title={formatDateShort(expiredDateIso, locale) || undefined}
+          >
+            <Clock size={12} strokeWidth={2.1} aria-hidden="true" />
+            <span>
+              {formattedExpiredDate
+                ? t(locale, 'expiredOn', { date: formattedExpiredDate })
+                : t(locale, 'badgeExpired')}
+            </span>
+          </span>
+        ) : entry.permanent ? (
+          <span className="code-date-info code-date-info--permanent">
+            <InfinityIcon size={12} strokeWidth={2.2} aria-hidden="true" />
+            <span>{t(locale, 'expiryPermanent')}</span>
+          </span>
+        ) : hasValidExpiry ? (
+          <span
+            className={`code-date-info ${expiry.isSoon && !redeemed ? 'code-date-info--soon' : ''}`}
+            title={formatDateShort(entry.expiresAt, locale) || undefined}
+          >
+            <Clock size={12} strokeWidth={2.1} aria-hidden="true" />
+            <span>
+              {`${t(locale, 'expiresOn', { date: formatDateOnly(entry.expiresAt, locale) })}${
+                expiry.hoursLeft !== null && expiry.hoursLeft <= 48
+                  ? ` · ${t(locale, 'hoursLeft', { hours: Math.max(1, expiry.hoursLeft) })}`
+                  : expiry.daysLeft !== null && expiry.daysLeft > 0
                     ? ` · ${t(locale, 'daysLeft', { days: expiry.daysLeft })}`
                     : ''
-                }`
-              : entry.sources.includes('hoyo-codes')
-                ? 'HoYoLAB ✓'
-                : game.shortName[locale]}
-        </span>
+              }`}
+            </span>
+          </span>
+        ) : (
+          <span
+            className="code-date-info code-date-info--unknown"
+            title={t(locale, 'expiryUnknownTooltip')}
+          >
+            <Clock size={12} strokeWidth={2.1} aria-hidden="true" />
+            <span>{t(locale, 'expiryUnknown')}</span>
+          </span>
+        )}
 
         <div className="code-actions">
           <motion.button

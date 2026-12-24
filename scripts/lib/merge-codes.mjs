@@ -181,6 +181,7 @@ export function mergeGameCodes({
   existing = [],
   hoyoCodes = null,
   hoyoverseApi = null,
+  wikiExpiry = null,
   manualAddOrOverride = [],
   manualForceExpire = [],
   nowIso = new Date().toISOString(),
@@ -313,6 +314,37 @@ export function mergeGameCodes({
     }
   }
 
+  // 4.5. Enrich existing codes with Fandom wiki expiry/permanent metadata (never injects or resurrects)
+  if (wikiExpiry) {
+    const getWikiInfo = (key) => {
+      if (wikiExpiry instanceof Map) return wikiExpiry.get(key) || null;
+      if (typeof wikiExpiry === 'object' && Object.prototype.hasOwnProperty.call(wikiExpiry, key)) {
+        return wikiExpiry[key] || null;
+      }
+      return null;
+    };
+
+    for (const [key, entry] of map.entries()) {
+      const wikiInfo = getWikiInfo(key);
+      if (!wikiInfo) continue;
+
+      if (wikiInfo.permanent && entry.status === 'active') {
+        entry.permanent = true;
+        entry.expiresAt = null;
+        entry.sources = mergeSources(entry.sources, ['fandom-wiki']);
+      } else if (wikiInfo.expiresAt && !entry.permanent) {
+        if (entry.status === 'active') {
+          entry.expiresAt = wikiInfo.expiresAt;
+          entry.sources = mergeSources(entry.sources, ['fandom-wiki']);
+        } else if (entry.status === 'expired') {
+          entry.expiresAt = entry.expiresAt || wikiInfo.expiresAt;
+          entry.expiredAt = wikiInfo.expiresAt;
+          entry.sources = mergeSources(entry.sources, ['fandom-wiki']);
+        }
+      }
+    }
+  }
+
   // 5. Apply manual overrides (highest priority)
   const forceExpireSet = new Set(
     (manualForceExpire || []).map((c) => canonicalCode(c)).filter(Boolean)
@@ -365,7 +397,8 @@ export function mergeGameCodes({
     }
     if (entry.expiresAt && !Number.isNaN(nowMs)) {
       const expMs = Date.parse(entry.expiresAt);
-      if (!Number.isNaN(expMs) && expMs <= nowMs && entry.status === 'active') {
+      const canExpireByClock = !activeFromHoyo.has(key) || entry.sources.includes('manual');
+      if (!Number.isNaN(expMs) && expMs <= nowMs && entry.status === 'active' && canExpireByClock) {
         entry.status = 'expired';
         entry.expiredAt = entry.expiredAt || entry.expiresAt;
       }
@@ -385,12 +418,23 @@ export function mergeGameCodes({
 
   active.sort((a, b) => {
     if (a.permanent !== b.permanent) return a.permanent ? 1 : -1;
+    const expA = a.expiresAt ? Date.parse(a.expiresAt) : Number.NaN;
+    const expB = b.expiresAt ? Date.parse(b.expiresAt) : Number.NaN;
+    const hasExpA = Number.isFinite(expA);
+    const hasExpB = Number.isFinite(expB);
+    if (hasExpA !== hasExpB) return hasExpA ? -1 : 1;
+    if (hasExpA && hasExpB && expA !== expB) return expA - expB;
     const tDiff = Date.parse(b.firstSeenAt || 0) - Date.parse(a.firstSeenAt || 0);
     if (tDiff !== 0) return tDiff;
     return a.code.localeCompare(b.code);
   });
 
   expired.sort((a, b) => {
+    const expA = a.expiresAt ? Date.parse(a.expiresAt) : Number.NaN;
+    const expB = b.expiresAt ? Date.parse(b.expiresAt) : Number.NaN;
+    const hasExpA = Number.isFinite(expA);
+    const hasExpB = Number.isFinite(expB);
+    if (hasExpA !== hasExpB) return hasExpA ? -1 : 1;
     const tDiff =
       Date.parse(b.expiredAt || b.firstSeenAt || 0) -
       Date.parse(a.expiredAt || a.firstSeenAt || 0);
@@ -408,6 +452,9 @@ export function mergeGameCodes({
 export function hasSubstantialChanges(prevData, nextData) {
   if (!prevData || !prevData.games) return true;
   if (!prevData.sourceDetails && nextData?.sourceDetails) return true;
+  const prevDetailKeys = Object.keys(prevData.sourceDetails || {}).sort().join(',');
+  const nextDetailKeys = Object.keys(nextData?.sourceDetails || {}).sort().join(',');
+  if (prevDetailKeys !== nextDetailKeys) return true;
   const normalize = (dataset) => {
     const obj = {};
     for (const gameId of GAME_IDS) {

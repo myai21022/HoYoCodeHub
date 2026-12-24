@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { GAME_ORDER, makeCodeKey } from '../config/games';
-import type { CodesDataset, FlattenedCodeEntry } from '../types';
+import { isCodeExpiredByClock } from '../utils/date';
+import type { CodesDataset, CodeStatus, FlattenedCodeEntry } from '../types';
 
 export function useCodes() {
   const [dataset, setDataset] = useState<CodesDataset | null>(null);
+  const [nowMs, setNowMs] = useState<number>(() => Date.now());
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -17,6 +19,7 @@ export function useCodes() {
         throw new Error(`HTTP ${res.status}`);
       }
       const data = (await res.json()) as CodesDataset;
+      setNowMs(Date.now());
       setDataset(data);
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Failed to load codes');
@@ -35,6 +38,7 @@ export function useCodes() {
       })
       .then((data) => {
         if (!ignore) {
+          setNowMs(Date.now());
           setDataset(data);
           setError(null);
           setLoading(false);
@@ -57,15 +61,20 @@ export function useCodes() {
     for (const gameId of GAME_ORDER) {
       const entries = dataset.games[gameId] || [];
       for (const entry of entries) {
+        const nextStatus: CodeStatus = isCodeExpiredByClock(entry, nowMs) ? 'expired' : 'active';
         list.push({
           ...entry,
+          status: nextStatus,
+          ...(nextStatus === 'expired' && entry.status === 'active'
+            ? { expiredAt: entry.expiredAt || entry.expiresAt }
+            : {}),
           gameId,
           key: makeCodeKey(gameId, entry.code),
         });
       }
     }
     return list;
-  }, [dataset]);
+  }, [dataset, nowMs]);
 
   return {
     dataset,
