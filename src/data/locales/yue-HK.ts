@@ -18,17 +18,18 @@ export const YUE_HK = {
   themeToDarkAria: '轉做深色模式',
   themeToLightAria: '轉做淺色模式',
   allGames: '全部遊戲',
-  allGamesTagline: '一次睇晒原神、崩壞：星穹鐵道、絕區零同星布谷地嘅最新有效兌換碼',
+  allGamesTagline: '一次睇晒原神、崩壞：星穹鐵道、絕區零、星布谷地、崩壞3rd、未定事件簿同崩壞：因緣精靈嘅最新兌換碼',
   unclaimedBadge: '{count} 組未領',
   allClaimedShort: '領齊晒',
   openOfficialPortal: '官方兌換頁',
+  openOfficialSite: '官方網站',
   heroActiveSummary: '而家一共有',
   heroActiveUnit: '組有效兌換碼',
   heroUnclaimedUnit: '組未領取',
   heroClaimedUnit: '組已兌換',
   tabActive: '有效兌換碼',
   tabExpired: '已失效紀錄',
-  searchPlaceholder: '搵兌換碼、獎勵（例如 原石 / 星瓊 / 露芽）…',
+  searchPlaceholder: '搵兌換碼、獎勵（例如 原石 / 星瓊 / 水晶 / 未名晶片）…',
   searchShortcutHint: '撳 / 搜尋',
   clearSearchAria: '清除搜尋',
   hideRedeemed: '隱藏已兌換',
@@ -46,6 +47,7 @@ export const YUE_HK = {
   copy: '複製',
   copied: '已複製',
   redeem: '去兌換',
+  redeemInGame: '遊戲內兌換',
   markRedeemedAria: '標記 {code} 做已兌換',
   unmarkRedeemedAria: '取消標記 {code} 做已兌換',
   expiresOn: '截止：{date}',
@@ -54,6 +56,7 @@ export const YUE_HK = {
   daysLeft: '仲有約 {days} 日',
   toastCopied: '已複製 {code}',
   toastCopiedExpired: '已複製過期碼 {code}（可能已經用唔到）',
+  toastCopiedOpenPortal: '已複製 {code}，可以直接貼去官網兌換',
   toastRedeemed: '已標記 {code} 做已兌換',
   toastUnredeemed: '已取消標記 {code}',
   toastCopyFailed: '複製唔到，唔該手動揀返兌換碼',
@@ -84,7 +87,7 @@ export const YUE_HK = {
   homeHeroEyebrow: 'HOYOVERSE 兌換碼中心',
   homeHeroTitle: 'HoYoverse 兌換碼圖鑑',
   homeHeroSubtitle:
-    '一站式收齊《原神》、《崩壞：星穹鐵道》、《絕區零》同《星布谷地》最新官方兌換碼，支援自動填入官網同本機進度追蹤。',
+    '一站式收齊《原神》、《崩壞：星穹鐵道》、《絕區零》、《星布谷地》、《崩壞3rd》、《未定事件簿》同《崩壞：因緣精靈》嘅最新官方兌換碼，支援自動填入官網同本機進度追蹤。',
   homeHeroCtaPrimary: '睇晒全部有效碼',
   homeHeroCtaSecondary: '兌換教學',
   homeStatActive: '有效兌換碼',
@@ -97,10 +100,10 @@ export const YUE_HK = {
   homeAboutEyebrow: 'ABOUT · 網站介紹',
   homeAboutTitle: '專為 HoYoverse 玩家而設嘅零干擾工具',
   homeAboutLead:
-    '將散落喺直播、社群同各遊戲官網嘅序號一次整理晒，開網頁即抄、一撳直達官網兌換，再唔使驚漏領任何一粒原石或露芽。',
+    '將散落喺直播、社群同 7 款遊戲官網嘅序號一次整理晒，開網頁即抄、一撳直達兌換，再唔使驚漏領原石、星瓊、水晶、未名晶片或者露芽。',
   homeFeature1Title: '一撳直達官網兌換',
   homeFeature1Desc:
-    '撳「去兌換」即自動帶入 ?code= 參數跳去四款遊戲嘅官方禮包頁，仲支援 7 種語言、IP 自動偵測地區語言同埋本地化獎勵譯名。',
+    '支援自動填入 ?code= 官網連結、《未定事件簿》自動複製再貼去官網兌換同《崩壞3rd》遊戲內兌換教學，仲支援 7 種語言、IP 自動偵測地區語言同埋本地化獎勵譯名。',
   homeFeature2Title: '雙來源自動同步',
   homeFeature2Desc:
     'GitHub Actions 每 3 小時整合 hoyo-codes（HoYoLAB 驗證）同 hoyoverse-api 雙節點，仲支援 manual-codes.json 最高優先覆寫。',
@@ -149,7 +152,7 @@ export const YUE_HK = {
     'HoYoCodeHub 係個人玩家整理同技術示範工具，同 HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo 冇任何關聯、贊助或者授權關係。',
   disclaimer2Title: '商標同版權歸屬',
   disclaimer2Desc:
-    '《原神》、《崩壞：星穹鐵道》、《絕區零》、《星布谷地》嘅遊戲名、道具名同相關商標權利全部屬於官方所有。',
+    '《原神》、《崩壞：星穹鐵道》、《絕區零》、《星布谷地》、《崩壞3rd》、《未定事件簿》同《崩壞：因緣精靈》嘅遊戲名、道具名同相關商標權利全部屬於官方所有。',
   disclaimer3Title: '時效同兌換準則',
   disclaimer3Desc:
     '部分兌換碼有名額上限、伺服器或者地區限制，亦可能隨時提早失效。所有獎勵內容同兌換結果一律以遊戲官方實際派發為準。',
@@ -192,6 +195,7 @@ export const YUE_HK = {
   guideWebHeading: '網頁一撳兌換（推薦）',
   guideInGameHeading: '遊戲內手動兌換',
   guideOpenPortal: '直接去 {game} 官方兌換頁',
+  guideOpenOfficialSite: '去 {game} 官方網站',
   closeBtn: '關閉',
   // Mobile streamlined labels & sheets
   allGamesShort: '全部',
@@ -200,6 +204,7 @@ export const YUE_HK = {
   filterBtn: '篩選',
   filterSheetTitle: '篩選同選項',
   redeemShort: '兌換',
+  redeemInGameShort: '教學',
   mobileMenuTitle: '選單同設定',
   mobileSearchAria: '搵兌換碼',
   mobileMenuAria: '開更多選單',
@@ -210,6 +215,14 @@ export const YUE_HK = {
   languageCurrent: '繁體中文（香港 - 廣東話）',
   goHomeLabel: '首頁同 API 狀態',
   goCodesLabel: '兌換碼清單',
+  // Coming soon states
+  comingSoonBadge: '即將推出',
+  comingSoonShort: '2027',
+  comingSoonLaunchTag: '預定 2027 年春季全球推出',
+  comingSoonEmptyTitle: '{game} 即將推出',
+  comingSoonEmptyDesc:
+    '呢款遊戲預定喺 2027 年春季全球推出，到時開服後本站就會自動追蹤最新兌換碼。而家可以先去官方網站睇最新消息同預約。',
+  comingSoonCta: '去 {game} 官網預約',
 } as const;
 
 export type TranslationKey = keyof typeof YUE_HK;

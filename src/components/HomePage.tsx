@@ -213,7 +213,7 @@ export function HomePage({
                 </div>
                 <span className="home-stat-divider" aria-hidden="true" />
                 <div className="home-stat-pill">
-                  <span className="home-stat-pill__val">4</span>
+                  <span className="home-stat-pill__val">{GAME_ORDER.length}</span>
                   <span className="home-stat-pill__label">{t(locale, 'homeStatGames')}</span>
                 </div>
                 <span className="home-stat-divider" aria-hidden="true" />
@@ -224,24 +224,25 @@ export function HomePage({
               </div>
             </motion.div>
 
-            {/* 2x2 Quick Entry Grid */}
+            {/* 7-Game Quick Entry Grid */}
             <div className="home-games-grid">
               {GAME_ORDER.map((gameId, idx) => {
                 const game = GAMES[gameId];
                 const activeCount = activeTotals[gameId] ?? 0;
                 const unclaimedCount = unclaimedCounts[gameId] ?? 0;
+                const isComingSoon = Boolean(game.comingSoon && activeCount === 0);
                 return (
                   <motion.button
                     key={gameId}
                     id={`home-card-${gameId}`}
                     type="button"
-                    className="home-game-card"
+                    className={`home-game-card ${game.comingSoon ? 'home-game-card--coming-soon' : ''}`}
                     data-card-game={gameId}
                     onClick={() => onSelectGameCodes(gameId)}
                     initial={{ opacity: 0, y: 20, scale: 0.97 }}
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     transition={{
-                      delay: 0.08 + idx * 0.06,
+                      delay: 0.08 + idx * 0.05,
                       duration: 0.44,
                       ease: EASE_APPLE,
                     }}
@@ -251,11 +252,26 @@ export function HomePage({
                     <img src={game.image} alt={game.name[locale]} className="home-game-card__img" />
                     <div className="home-game-card__meta">
                       <span className="home-game-card__name">{game.name[locale]}</span>
-                      <span className="home-game-card__badge">
-                        {t(locale, unclaimedCount < activeCount ? 'homeCardUnclaimedCount' : 'homeCardActiveCount', {
-                          count: unclaimedCount < activeCount ? unclaimedCount : activeCount,
-                        })}
-                      </span>
+                      {isComingSoon ? (
+                        <div className="home-game-card__badges">
+                          <span className="home-game-card__badge">{t(locale, 'comingSoonBadge')}</span>
+                          <span className="home-game-card__sub">
+                            {t(locale, 'comingSoonLaunchTag')}
+                          </span>
+                        </div>
+                      ) : (
+                        <span className="home-game-card__badge">
+                          {t(
+                            locale,
+                            unclaimedCount < activeCount
+                              ? 'homeCardUnclaimedCount'
+                              : 'homeCardActiveCount',
+                            {
+                              count: unclaimedCount < activeCount ? unclaimedCount : activeCount,
+                            }
+                          )}
+                        </span>
+                      )}
                     </div>
                   </motion.button>
                 );
@@ -479,7 +495,7 @@ export function HomePage({
                   <span className="home-api-metrics__val">
                     {hoyoverseDetail
                       ? `${hoyoverseDetail.okGames} / ${hoyoverseDetail.totalGames}`
-                      : '4 / 4'}
+                      : '6 / 6'}
                   </span>
                 </div>
                 <div>
@@ -540,31 +556,42 @@ export function HomePage({
             </motion.div>
           </div>
 
-          {/* 4-Game Coverage Bar */}
+          {/* 7-Game Coverage Bar */}
           <motion.div
             className="home-coverage-grid"
             initial={false}
             animate={isRevealed(2) ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
             transition={{ delay: isRevealed(2) ? 0.26 : 0, duration: 0.4, ease: EASE_APPLE }}
           >
-            {GAME_ORDER.map((gameId) => (
-              <button
-                key={gameId}
-                type="button"
-                className="home-coverage-item"
-                onClick={() => onSelectGameCodes(gameId)}
-              >
-                <img src={GAMES[gameId].image} alt="" />
-                <div className="home-coverage-item__info">
-                  <strong>{GAMES[gameId].shortName[locale]}</strong>
-                  <span>
-                    {t(locale, 'homeCardActiveCount', { count: activeTotals[gameId] ?? 0 })} ·{' '}
-                    {t(locale, 'apiExpiredArchived', { count: expiredTotals[gameId] ?? 0 })}
-                  </span>
-                </div>
-                <ArrowRight size={14} className="home-coverage-item__arrow" />
-              </button>
-            ))}
+            {GAME_ORDER.map((gameId) => {
+              const game = GAMES[gameId];
+              const active = activeTotals[gameId] ?? 0;
+              const expired = expiredTotals[gameId] ?? 0;
+              const isComingSoon = Boolean(game.comingSoon && active === 0 && expired === 0);
+              return (
+                <button
+                  key={gameId}
+                  type="button"
+                  className={`home-coverage-item ${game.comingSoon ? 'home-coverage-item--coming-soon' : ''}`}
+                  onClick={() => onSelectGameCodes(gameId)}
+                >
+                  <img src={game.image} alt="" />
+                  <div className="home-coverage-item__info">
+                    <strong>{game.shortName[locale]}</strong>
+                    <span>
+                      {isComingSoon
+                        ? `${t(locale, 'comingSoonBadge')} · ${t(locale, 'comingSoonLaunchTag')}`
+                        : `${t(locale, 'homeCardActiveCount', { count: active })} · ${t(
+                            locale,
+                            'apiExpiredArchived',
+                            { count: expired }
+                          )}`}
+                    </span>
+                  </div>
+                  <ArrowRight size={14} className="home-coverage-item__arrow" />
+                </button>
+              );
+            })}
           </motion.div>
         </div>
       </section>

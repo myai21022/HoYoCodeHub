@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
-import { Inbox, RotateCcw, WifiOff } from 'lucide-react';
-import { GAME_ORDER } from './config/games';
+import { ArrowUpRight, Inbox, RotateCcw, WifiOff } from 'lucide-react';
+import { GAME_ORDER, GAMES } from './config/games';
 import { LOCALE_META } from './config/locales';
 import { EASE_APPLE, SPRING_GENTLE, STATUS_PANEL_VARIANTS } from './config/motion';
 import { t } from './data/i18n';
@@ -72,6 +72,7 @@ export default function App() {
   const homeScrollerRef = useRef<HTMLDivElement | null>(null);
 
   const [guideOpen, setGuideOpen] = useState(false);
+  const [guideGameOverride, setGuideGameOverride] = useState<GameId | null>(null);
   const [backupOpen, setBackupOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
@@ -240,26 +241,14 @@ export default function App() {
 
   // Counts per game for tabs, Home hero cards, API coverage, & context banner
   const { activeTotals, unclaimedCounts, expiredTotals } = useMemo(() => {
-    const totals: Record<GameFilter, number> = {
-      all: 0,
-      genshin: 0,
-      hsr: 0,
-      zzz: 0,
-      'petit-planet': 0,
-    };
-    const unclaimed: Record<GameFilter, number> = {
-      all: 0,
-      genshin: 0,
-      hsr: 0,
-      zzz: 0,
-      'petit-planet': 0,
-    };
-    const expired: Record<GameId, number> = {
-      genshin: 0,
-      hsr: 0,
-      zzz: 0,
-      'petit-planet': 0,
-    };
+    const totals = { all: 0 } as Record<GameFilter, number>;
+    const unclaimed = { all: 0 } as Record<GameFilter, number>;
+    const expired = {} as Record<GameId, number>;
+    for (const gameId of GAME_ORDER) {
+      totals[gameId] = 0;
+      unclaimed[gameId] = 0;
+      expired[gameId] = 0;
+    }
     for (const entry of allCodes) {
       if (entry.status === 'expired') {
         expired[entry.gameId] += 1;
@@ -359,11 +348,27 @@ export default function App() {
 
   const handleOpenRedeem = useCallback(
     (entry: FlattenedCodeEntry) => {
+      if (GAMES[entry.gameId].redeemMode === 'web-paste') {
+        navigator.clipboard?.writeText(entry.code).then(
+          () => notify('success', t(locale, 'toastCopiedOpenPortal', { code: entry.code })),
+          () => notify('warning', t(locale, 'toastCopyFailed'))
+        );
+      }
       if (entry.status !== 'active' || isRedeemed(entry.gameId, entry.code)) return;
       setPrompt({ gameId: entry.gameId, code: entry.code, key: entry.key });
     },
-    [isRedeemed]
+    [isRedeemed, locale, notify]
   );
+
+  const handleOpenGuide = useCallback(() => {
+    setGuideGameOverride(null);
+    setGuideOpen(true);
+  }, []);
+
+  const handleOpenGuideForGame = useCallback((gameId: GameId) => {
+    setGuideGameOverride(gameId);
+    setGuideOpen(true);
+  }, []);
 
   const handleConfirmPrompt = useCallback(
     (pending: PendingRedeemPrompt) => {
@@ -397,7 +402,8 @@ export default function App() {
     setMobileSearchOpen(false);
   };
 
-  const guideInitialGame: GameId = selectedGame === 'all' ? GAME_ORDER[0] : selectedGame;
+  const guideInitialGame: GameId =
+    guideGameOverride ?? (selectedGame === 'all' ? GAME_ORDER[0] : selectedGame);
   const hasActiveFilters = Boolean(searchQuery || hideRedeemed || premiumOnly);
   const allClaimedInView =
     statusTab === 'active' &&
@@ -430,7 +436,7 @@ export default function App() {
             onSelectLocale={handleSelectLocale}
             onSelectAutoLocale={() => void handleSelectAutoLocale()}
             onToggleTheme={toggleTheme}
-            onOpenGuide={() => setGuideOpen(true)}
+            onOpenGuide={handleOpenGuide}
             onOpenBackup={() => setBackupOpen(true)}
             onToggleMobileSearch={handleToggleMobileSearch}
             onOpenMobileMenu={() => setMobileMenuOpen(true)}
@@ -458,7 +464,7 @@ export default function App() {
                   onScrollerReady={handleScrollerReady}
                   onSelectGameCodes={handleSelectGameCodes}
                   onNavigateHome={handleNavigateHome}
-                  onOpenGuide={() => setGuideOpen(true)}
+                  onOpenGuide={handleOpenGuide}
                   onOpenBackup={() => setBackupOpen(true)}
                 />
               </motion.div>
@@ -534,7 +540,45 @@ export default function App() {
                         animate="center"
                         exit="exit"
                       >
-                        {visibleCodes.length === 0 ? (
+                        {selectedGame !== 'all' &&
+                        GAMES[selectedGame].comingSoon &&
+                        statusTab === 'active' &&
+                        visibleCodes.length === 0 &&
+                        !hasActiveFilters ? (
+                          <div
+                            className="state-card state-card--coming-soon"
+                            data-card-game={selectedGame}
+                          >
+                            <img
+                              src={GAMES[selectedGame].image}
+                              alt=""
+                              className="state-card__emblem"
+                            />
+                            <span className="meta-badge meta-badge--soon coming-soon-pill">
+                              {t(locale, 'comingSoonLaunchTag')}
+                            </span>
+                            <h3 className="state-card__title">
+                              {t(locale, 'comingSoonEmptyTitle', {
+                                game: GAMES[selectedGame].name[locale],
+                              })}
+                            </h3>
+                            <p className="state-card__desc">{t(locale, 'comingSoonEmptyDesc')}</p>
+                            <a
+                              href={GAMES[selectedGame].portalUrl(locale)}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="sheet-btn sheet-btn--primary"
+                              style={{ textDecoration: 'none', marginTop: 4 }}
+                            >
+                              <span>
+                                {t(locale, 'comingSoonCta', {
+                                  game: GAMES[selectedGame].shortName[locale],
+                                })}
+                              </span>
+                              <ArrowUpRight size={15} />
+                            </a>
+                          </div>
+                        ) : visibleCodes.length === 0 ? (
                           <div className="state-card">
                             <div className="state-card__icon">
                               <Inbox size={24} />
@@ -568,6 +612,7 @@ export default function App() {
                                   onToggleRedeemed={handleToggleRedeemed}
                                   onCopy={handleCopyCode}
                                   onOpenRedeem={handleOpenRedeem}
+                                  onOpenGuide={handleOpenGuideForGame}
                                 />
                               ))}
                             </AnimatePresence>
@@ -583,7 +628,7 @@ export default function App() {
                   dataset={dataset}
                   onNavigateHome={handleNavigateHome}
                   onSelectGameCodes={handleSelectGameCodes}
-                  onOpenGuide={() => setGuideOpen(true)}
+                  onOpenGuide={handleOpenGuide}
                   onOpenBackup={() => setBackupOpen(true)}
                 />
               </motion.div>
@@ -623,7 +668,7 @@ export default function App() {
           onSelectLocale={handleSelectLocale}
           onSelectAutoLocale={() => void handleSelectAutoLocale()}
           onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage('codes'))}
-          onOpenGuide={() => setGuideOpen(true)}
+          onOpenGuide={handleOpenGuide}
           onOpenBackup={() => setBackupOpen(true)}
         />
 

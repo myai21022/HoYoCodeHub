@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
-import { makeCodeKey } from '../config/games';
+import { GAME_ORDER, makeCodeKey } from '../config/games';
 import type { BackupPayload, GameId, RedeemedMap } from '../types';
 
 const STORAGE_KEY = 'hoyocodehub:redeemed:v1';
+const VALID_GAME_IDS = new Set<string>(GAME_ORDER);
 
 function loadRedeemed(): RedeemedMap {
   try {
@@ -37,14 +38,15 @@ export function validateBackupJson(jsonText: string): BackupPayload | null {
 
     const redeemed: RedeemedMap = {};
     for (const [key, value] of Object.entries(rawMap)) {
-      if (
-        typeof key === 'string' &&
-        /^(genshin|hsr|zzz|petit-planet):.+$/i.test(key) &&
-        typeof value === 'string'
-      ) {
-        const [game, ...rest] = key.split(':');
-        const normalizedKey = `${game.toLowerCase()}:${rest.join(':').trim().toUpperCase()}`;
-        redeemed[normalizedKey] = value;
+      if (typeof key === 'string' && typeof value === 'string') {
+        const colonIdx = key.indexOf(':');
+        if (colonIdx <= 0) continue;
+        const game = key.slice(0, colonIdx).toLowerCase();
+        const codePart = key.slice(colonIdx + 1).trim();
+        if (VALID_GAME_IDS.has(game) && codePart.length > 0) {
+          const normalizedKey = `${game}:${codePart.toUpperCase()}`;
+          redeemed[normalizedKey] = value;
+        }
       }
     }
 

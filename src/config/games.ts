@@ -1,4 +1,4 @@
-import type { GameId, Locale } from '../types';
+import type { GameId, Locale, RedeemMode } from '../types';
 
 export interface GameMeta {
   id: GameId;
@@ -9,11 +9,21 @@ export interface GameMeta {
   image: string;
   accentLabel: Record<Locale, string>;
   premiumCurrency: Record<Locale, string>;
+  redeemMode: RedeemMode;
+  comingSoon?: boolean;
   portalUrl: (locale: Locale) => string;
   guideSteps: Record<Locale, { web: string[]; inGame: string[] }>;
 }
 
-export const GAME_ORDER: GameId[] = ['genshin', 'hsr', 'zzz', 'petit-planet'];
+export const GAME_ORDER: GameId[] = [
+  'genshin',
+  'hsr',
+  'zzz',
+  'petit-planet',
+  'hi3',
+  'tot',
+  'hna',
+];
 
 const GENSHIN_PORTAL_URLS: Record<Locale, string> = {
   'yue-HK': 'https://genshin.hoyoverse.com/zh-tw/gift',
@@ -26,6 +36,8 @@ const GENSHIN_PORTAL_URLS: Record<Locale, string> = {
 };
 
 const HSR_PORTAL_URL = 'https://hsr.hoyoverse.com/gift';
+
+const TOT_PORTAL_URL = 'https://tot.hoyoverse.com/gift/';
 
 const ZZZ_LANG_MAP: Record<Locale, string> = {
   'yue-HK': 'zh-tw',
@@ -47,6 +59,26 @@ const PETIT_PLANET_LANG_MAP: Record<Locale, string> = {
   ko: 'ko-kr',
 };
 
+const HI3_PORTAL_URLS: Record<Locale, string> = {
+  'yue-HK': 'https://honkaiimpact3.hoyoverse.com/tw/zh-tw/home',
+  'zh-HK': 'https://honkaiimpact3.hoyoverse.com/tw/zh-tw/home',
+  'zh-TW': 'https://honkaiimpact3.hoyoverse.com/tw/zh-tw/home',
+  'zh-CN': 'https://honkaiimpact3.hoyoverse.com/global/zh-cn/home',
+  en: 'https://honkaiimpact3.hoyoverse.com/global/en-us/home',
+  ja: 'https://honkaiimpact3.hoyoverse.com/jp/ja-jp/home',
+  ko: 'https://honkaiimpact3.hoyoverse.com/kr/ko-kr/home',
+};
+
+const HNA_PORTAL_URLS: Record<Locale, string> = {
+  'yue-HK': 'https://hna.hoyoverse.com/zh-tw',
+  'zh-HK': 'https://hna.hoyoverse.com/zh-tw',
+  'zh-TW': 'https://hna.hoyoverse.com/zh-tw',
+  'zh-CN': 'https://hna.hoyoverse.com/zh-cn',
+  en: 'https://hna.hoyoverse.com/en-us',
+  ja: 'https://hna.hoyoverse.com/ja-jp',
+  ko: 'https://hna.hoyoverse.com/ko-kr',
+};
+
 function getPortalUrl(gameId: GameId, locale: Locale): string {
   switch (gameId) {
     case 'genshin':
@@ -57,6 +89,12 @@ function getPortalUrl(gameId: GameId, locale: Locale): string {
       return `https://zenless.hoyoverse.com/redemption/gift?lang=${ZZZ_LANG_MAP[locale]}`;
     case 'petit-planet':
       return `https://planet.hoyoverse.com/${PETIT_PLANET_LANG_MAP[locale]}/redeem`;
+    case 'hi3':
+      return HI3_PORTAL_URLS[locale];
+    case 'tot':
+      return TOT_PORTAL_URL;
+    case 'hna':
+      return HNA_PORTAL_URLS[locale];
   }
 }
 
@@ -118,6 +156,7 @@ export const GAMES: Record<GameId, GameMeta> = {
       ja: '原石',
       ko: '원석',
     },
+    redeemMode: 'web-prefill',
     portalUrl: (locale) => getPortalUrl('genshin', locale),
     guideSteps: {
       'yue-HK': {
@@ -263,6 +302,7 @@ export const GAMES: Record<GameId, GameMeta> = {
       ja: '星玉',
       ko: '성옥',
     },
+    redeemMode: 'web-prefill',
     portalUrl: (locale) => getPortalUrl('hsr', locale),
     guideSteps: {
       'yue-HK': {
@@ -408,6 +448,7 @@ export const GAMES: Record<GameId, GameMeta> = {
       ja: 'ポリクローム',
       ko: '폴리크롬',
     },
+    redeemMode: 'web-prefill',
     portalUrl: (locale) => getPortalUrl('zzz', locale),
     guideSteps: {
       'yue-HK': {
@@ -553,6 +594,7 @@ export const GAMES: Record<GameId, GameMeta> = {
       ja: 'ルカの芽 / 海笛',
       ko: '루아 / 바다 휘슬',
     },
+    redeemMode: 'web-prefill',
     portalUrl: (locale) => getPortalUrl('petit-planet', locale),
     guideSteps: {
       'yue-HK': {
@@ -641,11 +683,369 @@ export const GAMES: Record<GameId, GameMeta> = {
       },
     },
   },
+  hi3: {
+    id: 'hi3',
+    name: {
+      'yue-HK': '崩壞3rd',
+      'zh-HK': '崩壞3rd',
+      'zh-TW': '崩壞3rd',
+      'zh-CN': '崩坏3',
+      en: 'Honkai Impact 3rd',
+      ja: '崩壊3rd',
+      ko: '붕괴3rd',
+    },
+    shortName: {
+      'yue-HK': '崩壞3rd',
+      'zh-HK': '崩壞3rd',
+      'zh-TW': '崩壞3rd',
+      'zh-CN': '崩坏3',
+      en: 'HI3',
+      ja: '崩壊3rd',
+      ko: '붕괴3rd',
+    },
+    mobileLabel: {
+      'yue-HK': '崩壞3rd',
+      'zh-HK': '崩壞3rd',
+      'zh-TW': '崩壞3rd',
+      'zh-CN': '崩坏3',
+      en: 'HI3',
+      ja: '崩壊3rd',
+      ko: '붕괴3rd',
+    },
+    tagline: {
+      'yue-HK': '休伯利安艦橋水晶、星石同女武神補給兌換碼（需喺遊戲內兌換）',
+      'zh-HK': '休伯利安艦橋水晶、星石與女武神補給兌換碼（須於遊戲內兌換）',
+      'zh-TW': '休伯利安艦橋水晶、星石與女武神補給兌換碼（需於遊戲內兌換）',
+      'zh-CN': '休伯利安舰桥水晶、星石与女武神补给兑换码（需在游戏内兑换）',
+      en: 'Crystals, Asterite, and Valkyrie supply codes (redeem in-game)',
+      ja: '水晶・星石・戦乙女補給の交換コード（ゲーム内引き換え専用）',
+      ko: '수정, 성석 및 발키리 보급 리딤코드 (게임 내 교환 전용)',
+    },
+    image: './assets/images/game-hi3.png',
+    accentLabel: {
+      'yue-HK': '休伯利安緋紅',
+      'zh-HK': '休伯利安緋紅',
+      'zh-TW': '休伯利安緋紅',
+      'zh-CN': '休伯利安绯红',
+      en: 'Hyperion Crimson',
+      ja: 'ハイペリオンクリムゾン',
+      ko: '히페리온 크림슨',
+    },
+    premiumCurrency: {
+      'yue-HK': '水晶',
+      'zh-HK': '水晶',
+      'zh-TW': '水晶',
+      'zh-CN': '水晶',
+      en: 'Crystals',
+      ja: '水晶',
+      ko: '수정',
+    },
+    redeemMode: 'in-game',
+    portalUrl: (locale) => getPortalUrl('hi3', locale),
+    guideSteps: {
+      'yue-HK': {
+        web: [],
+        inGame: [
+          '喺艦橋主畫面撳左上角艦長個人資料 / ID。',
+          '切換去「帳戶」分頁，喺「兌換獎勵」欄貼上剛才複製嘅兌換碼。',
+          '撳「領取」/「兌換」，獎勵會直接入袋或者經遊戲內信件寄畀你。',
+        ],
+      },
+      'zh-HK': {
+        web: [],
+        inGame: [
+          '在艦橋主畫面點擊左上角艦長個人資料／ID。',
+          '切換至「帳戶」分頁，於「兌換獎勵」欄貼上已複製的兌換碼。',
+          '點擊「領取」或「兌換」，獎勵將直接發放或透過遊戲內信件寄送。',
+        ],
+      },
+      'zh-TW': {
+        web: [],
+        inGame: [
+          '在艦橋主畫面點選左上角艦長個人資料／ID。',
+          '切換到「帳號」分頁，於「獎勵兌換」欄位貼上已複製的兌換碼。',
+          '點選「領取」或「兌換」，獎勵會直接發放或寄送至遊戲內信箱。',
+        ],
+      },
+      'zh-CN': {
+        web: [],
+        inGame: [
+          '在舰桥主界面点击左上角舰长个人资料／ID。',
+          '切换到“账号”标签，在“奖励兑换”栏粘贴已复制的兑换码。',
+          '点击“领取”或“兑换”，奖励将直接发放或通过游戏内邮件送达。',
+        ],
+      },
+      en: {
+        web: [],
+        inGame: [
+          'On the Bridge, tap your Captain profile / ID in the top-left corner.',
+          'Open the Account tab and paste the copied code into Exchange Rewards.',
+          'Tap Get / Exchange — rewards are added directly or delivered via in-game Mail.',
+        ],
+      },
+      ja: {
+        web: [],
+        inGame: [
+          '艦橋画面の左上にある艦長プロフィール／IDをタップします。',
+          '「アカウント」タブを開き、「報酬交換」欄にコピーしたコードを貼り付けます。',
+          '「交換」をタップすると、報酬が直接付与されるかゲーム内メールに届きます。',
+        ],
+      },
+      ko: {
+        web: [],
+        inGame: [
+          '함교 화면 왼쪽 상단의 함장 프로필 / ID를 누르세요.',
+          '"계정" 탭으로 이동해 "보상 교환" 입력란에 복사한 코드를 붙여 넣으세요.',
+          '"수령" 또는 "교환"을 누르면 보상이 즉시 지급되거나 게임 내 우편함으로 발송됩니다.',
+        ],
+      },
+    },
+  },
+  tot: {
+    id: 'tot',
+    name: {
+      'yue-HK': '未定事件簿',
+      'zh-HK': '未定事件簿',
+      'zh-TW': '未定事件簿',
+      'zh-CN': '未定事件簿',
+      en: 'Tears of Themis',
+      ja: '未定事件簿',
+      ko: '미해결사건부',
+    },
+    shortName: {
+      'yue-HK': '未定事件簿',
+      'zh-HK': '未定事件簿',
+      'zh-TW': '未定事件簿',
+      'zh-CN': '未定事件簿',
+      en: 'Tears of Themis',
+      ja: '未定事件簿',
+      ko: '미해결사건부',
+    },
+    mobileLabel: {
+      'yue-HK': '未定',
+      'zh-HK': '未定',
+      'zh-TW': '未定',
+      'zh-CN': '未定',
+      en: 'ToT',
+      ja: '未定',
+      ko: '미해결',
+    },
+    tagline: {
+      'yue-HK': '未名市未名晶片、未名幣同律師調查物資兌換碼',
+      'zh-HK': '未名市未名晶片、未名幣與律師調查物資兌換碼',
+      'zh-TW': '未名市未名晶片、未名幣與律師調查物資兌換碼',
+      'zh-CN': '未名市未名晶片、未名币与律师调查物资兑换码',
+      en: 'S-Chips, Stellin, and Stellis City investigation gift codes',
+      ja: 'ステラ市ステラウェハ・ステラコイン・調査物資の交換コード',
+      ko: '미림시 미림 칩, 미림 달러 및 변호사 조사 물자 리딤코드',
+    },
+    image: './assets/images/game-tot.png',
+    accentLabel: {
+      'yue-HK': '律政玫瑰紅',
+      'zh-HK': '律政玫瑰紅',
+      'zh-TW': '律政玫瑰紅',
+      'zh-CN': '律政玫瑰红',
+      en: 'Themis Rose',
+      ja: 'テミスローズ',
+      ko: '테미스 로즈',
+    },
+    premiumCurrency: {
+      'yue-HK': '未名晶片',
+      'zh-HK': '未名晶片',
+      'zh-TW': '未名晶片',
+      'zh-CN': '未名晶片',
+      en: 'S-Chips',
+      ja: 'ステラウェハ',
+      ko: '미림 칩',
+    },
+    redeemMode: 'web-paste',
+    portalUrl: (locale) => getPortalUrl('tot', locale),
+    guideSteps: {
+      'yue-HK': {
+        web: [
+          '撳「前往兌換」，系統會自動幫你複製兌換碼並打開 tot.hoyoverse.com/gift/。',
+          '登入綁定咗角色嘅 HoYoverse 帳戶，揀啱伺服器同律師角色。',
+          '喺兌換碼欄貼上序號並送出，再去遊戲內信件領取獎勵。',
+        ],
+        inGame: [],
+      },
+      'zh-HK': {
+        web: [
+          '點擊「前往兌換」，系統將自動複製兌換碼並開啟 tot.hoyoverse.com/gift/。',
+          '登入已綁定角色的 HoYoverse 帳戶，選擇正確的伺服器與角色。',
+          '於兌換碼欄貼上序號並提交，再前往遊戲內信件領取獎勵。',
+        ],
+        inGame: [],
+      },
+      'zh-TW': {
+        web: [
+          '點選「前往兌換」，系統會自動複製兌換碼並開啟 tot.hoyoverse.com/gift/。',
+          '登入已綁定角色的 HoYoverse 帳號，選擇正確的伺服器與角色。',
+          '在兌換碼欄位貼上序號並送出，再前往遊戲內信箱領取獎勵。',
+        ],
+        inGame: [],
+      },
+      'zh-CN': {
+        web: [
+          '点击“前往兑换”，系统将自动复制兑换码并打开 tot.hoyoverse.com/gift/。',
+          '登录已绑定角色的 HoYoverse 账号，选择正确的服务器与角色。',
+          '在兑换码栏粘贴序号并提交，随后前往游戏内邮件领取奖励。',
+        ],
+        inGame: [],
+      },
+      en: {
+        web: [
+          'Click "Redeem" — the code auto-copies to your clipboard and opens tot.hoyoverse.com/gift/.',
+          'Log in with your linked HoYoverse Account and select your server and character.',
+          'Paste the code, submit, and claim your rewards from in-game Mail.',
+        ],
+        inGame: [],
+      },
+      ja: {
+        web: [
+          '「交換へ」をクリックするとコードが自動コピーされ、tot.hoyoverse.com/gift/ が開きます。',
+          '連携済みの HoYoverseアカウントにログインし、サーバーとキャラクターを選択します。',
+          'コードを貼り付けて送信し、ゲーム内「メール」から報酬を受け取ります。',
+        ],
+        inGame: [],
+      },
+      ko: {
+        web: [
+          '"교환하기"를 누르면 코드가 자동으로 복사되고 tot.hoyoverse.com/gift/ 페이지가 열립니다.',
+          '연동된 HoYoverse 계정으로 로그인하여 서버와 캐릭터를 선택하세요.',
+          '코드를 붙여 넣어 제출한 뒤 게임 내 우편함에서 보상을 수령하세요.',
+        ],
+        inGame: [],
+      },
+    },
+  },
+  hna: {
+    id: 'hna',
+    name: {
+      'yue-HK': '崩壞：因緣精靈',
+      'zh-HK': '崩壞：因緣精靈',
+      'zh-TW': '崩壞：因緣精靈',
+      'zh-CN': '崩坏：因缘精灵',
+      en: 'Honkai: Nexus Anima',
+      ja: '崩壊：ネクサスアニマ',
+      ko: '붕괴: 넥서스 아니마',
+    },
+    shortName: {
+      'yue-HK': '因緣精靈',
+      'zh-HK': '因緣精靈',
+      'zh-TW': '因緣精靈',
+      'zh-CN': '因缘精灵',
+      en: 'Nexus Anima',
+      ja: 'ネクサスアニマ',
+      ko: '넥서스 아니마',
+    },
+    mobileLabel: {
+      'yue-HK': '因緣精靈',
+      'zh-HK': '因緣精靈',
+      'zh-TW': '因緣精靈',
+      'zh-CN': '因缘精灵',
+      en: 'HNA',
+      ja: 'アニマ',
+      ko: '아니마',
+    },
+    tagline: {
+      'yue-HK': '預定 2027 年春季全球推出，開服後自動追蹤最新兌換碼',
+      'zh-HK': '預定 2027 年春季全球推出，開服後將自動追蹤最新兌換碼',
+      'zh-TW': '預定 2027 年春季全球推出，開服後將自動追蹤最新兌換碼',
+      'zh-CN': '预定 2027 年春季全球推出，开服后将自动追踪最新兑换码',
+      en: 'Launching globally in Spring 2027 — automatic code tracking begins at launch',
+      ja: '2027年春にグローバル配信予定。配信開始後に交換コードを自動追跡します',
+      ko: '2027년 봄 글로벌 출시 예정 — 정식 출시 후 리딤코드를 자동 추적합니다',
+    },
+    image: './assets/images/game-hna.png',
+    accentLabel: {
+      'yue-HK': '因緣星藍',
+      'zh-HK': '因緣星藍',
+      'zh-TW': '因緣星藍',
+      'zh-CN': '因缘星蓝',
+      en: 'Nexus Indigo',
+      ja: 'ネクサスインディゴ',
+      ko: '넥서스 인디고',
+    },
+    premiumCurrency: {
+      'yue-HK': '預定 2027 春季推出',
+      'zh-HK': '預定 2027 春季推出',
+      'zh-TW': '預定 2027 春季推出',
+      'zh-CN': '预定 2027 春季推出',
+      en: 'Coming Spring 2027',
+      ja: '2027年春予定',
+      ko: '2027년 봄 예정',
+    },
+    redeemMode: 'coming-soon',
+    comingSoon: true,
+    portalUrl: (locale) => getPortalUrl('hna', locale),
+    guideSteps: {
+      'yue-HK': {
+        web: [
+          '《崩壞：因緣精靈》預定 2027 年春季全球推出，暫時仲未開放兌換碼系統。',
+          '開服之後，呢度會自動同步並追蹤所有有效兌換碼同官方兌換教學。',
+          '你可以先撳去官方網站預約，唔使錯過最新消息同開服獎勵。',
+        ],
+        inGame: [],
+      },
+      'zh-HK': {
+        web: [
+          '《崩壞：因緣精靈》預定 2027 年春季全球推出，目前尚未開放兌換碼系統。',
+          '正式推出後，本站將自動追蹤所有有效兌換碼並更新兌換教學。',
+          '歡迎先前往官方事前預約網站，留意最新消息與開服資訊。',
+        ],
+        inGame: [],
+      },
+      'zh-TW': {
+        web: [
+          '《崩壞：因緣精靈》預定 2027 年春季全球推出，目前尚未開放兌換碼系統。',
+          '正式推出後，本站將自動追蹤所有有效兌換碼並更新兌換教學。',
+          '歡迎先前往官方事前預約網站，掌握最新消息與開服資訊。',
+        ],
+        inGame: [],
+      },
+      'zh-CN': {
+        web: [
+          '《崩坏：因缘精灵》预定 2027 年春季全球推出，目前尚未开放兑换码系统。',
+          '正式上线后，本站将自动追踪所有有效兑换码并更新兑换教程。',
+          '欢迎先前往官方预约网站，关注最新消息与开服动态。',
+        ],
+        inGame: [],
+      },
+      en: {
+        web: [
+          'Honkai: Nexus Anima is scheduled for a global launch in Spring 2027; code redemption is not yet live.',
+          'Automatic redemption code tracking and official step-by-step guides will activate at launch.',
+          'Visit the official pre-registration website for the latest updates and launch news.',
+        ],
+        inGame: [],
+      },
+      ja: {
+        web: [
+          '『崩壊：ネクサスアニマ』は2027年春グローバル配信予定のため、交換コード機能はまだ開始していません。',
+          '配信開始後、有効な交換コードの自動追跡と交換ガイドが有効になります。',
+          '最新情報や事前登録の詳細は公式サイトをご覧ください。',
+        ],
+        inGame: [],
+      },
+      ko: {
+        web: [
+          '《붕괴: 넥서스 아니마》는 2027년 봄 글로벌 출시 예정으로, 아직 리딤코드 기능이 열리지 않았습니다.',
+          '정식 출시와 함께 유효한 리딤코드 자동 추적 및 교환 안내가 활성화됩니다.',
+          '공식 사전예약 사이트를 방문해 최신 소식과 출시 일정을 확인해 보세요.',
+        ],
+        inGame: [],
+      },
+    },
+  },
 };
 
 export function buildRedeemUrl(gameId: GameId, code: string, locale: Locale): string {
-  const encoded = encodeURIComponent(code.trim());
   const baseUrl = getPortalUrl(gameId, locale);
+  if (GAMES[gameId].redeemMode !== 'web-prefill') {
+    return baseUrl;
+  }
+  const encoded = encodeURIComponent(code.trim());
   const separator = baseUrl.includes('?') ? '&' : '?';
   return `${baseUrl}${separator}code=${encoded}`;
 }

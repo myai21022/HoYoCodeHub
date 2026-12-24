@@ -12,17 +12,18 @@ export const EN: TranslationDict = {
   themeToLightAria: 'Switch to light mode',
   allGames: 'All Games',
   allGamesTagline:
-    'Latest active & expired codes for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet',
+    'Latest active & expired codes for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Petit Planet, Honkai Impact 3rd, Tears of Themis, and Honkai: Nexus Anima',
   unclaimedBadge: '{count} left',
   allClaimedShort: 'All done',
   openOfficialPortal: 'Official Portal',
+  openOfficialSite: 'Official Site',
   heroActiveSummary: 'Tracking',
   heroActiveUnit: 'active codes',
   heroUnclaimedUnit: 'unclaimed',
   heroClaimedUnit: 'redeemed',
   tabActive: 'Active Codes',
   tabExpired: 'Expired Archive',
-  searchPlaceholder: 'Search code or reward (e.g. Primogem, Jade, Lucasprout)…',
+  searchPlaceholder: 'Search code or reward (e.g. Primogem, Jade, Crystals, S-Chip)…',
   searchShortcutHint: 'Press /',
   clearSearchAria: 'Clear search',
   hideRedeemed: 'Hide redeemed',
@@ -40,6 +41,7 @@ export const EN: TranslationDict = {
   copy: 'Copy',
   copied: 'Copied',
   redeem: 'Redeem',
+  redeemInGame: 'In-Game',
   markRedeemedAria: 'Mark {code} as redeemed',
   unmarkRedeemedAria: 'Unmark {code} as redeemed',
   expiresOn: 'Ends: {date}',
@@ -47,6 +49,7 @@ export const EN: TranslationDict = {
   hoursLeft: '~{hours}h left',
   daysLeft: '~{days}d left',
   toastCopied: 'Copied {code}',
+  toastCopiedOpenPortal: 'Copied {code} — paste it on the official portal',
   toastCopiedExpired: 'Copied expired code {code} (may no longer work)',
   toastRedeemed: 'Marked {code} as redeemed',
   toastUnredeemed: 'Unmarked {code}',
@@ -81,7 +84,7 @@ export const EN: TranslationDict = {
   homeHeroEyebrow: 'HOYOVERSE CODE HUB',
   homeHeroTitle: 'HoYoverse Code Compendium',
   homeHeroSubtitle:
-    'One clean hub for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet redemption codes — pre-filled official links and local progress tracking.',
+    'One clean hub for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Petit Planet, Honkai Impact 3rd, Tears of Themis, and Honkai: Nexus Anima redemption codes — pre-filled official links and local progress tracking.',
   homeHeroCtaPrimary: 'Browse Active Codes',
   homeHeroCtaSecondary: 'Redeem Guide',
   homeStatActive: 'Active Codes',
@@ -94,10 +97,10 @@ export const EN: TranslationDict = {
   homeAboutEyebrow: 'ABOUT',
   homeAboutTitle: 'A calm, zero-clutter tool built for players',
   homeAboutLead:
-    'Stop chasing livestream screenshots and forum threads. Copy, jump straight to the official portal, and track what you have claimed across all four games.',
+    'Stop chasing livestream screenshots and forum threads. Copy, jump straight to the official portal, and track what you have claimed across all 7 HoYoverse titles — Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Petit Planet, Honkai Impact 3rd, Tears of Themis, and Honkai: Nexus Anima.',
   homeFeature1Title: 'One-Click Official Redeem',
   homeFeature1Desc:
-    'Opens each game’s official HoYoverse redemption page with ?code= pre-filled, featuring 7 interface languages, automatic IP-based detection, and localized reward names.',
+    'Opens supported games’ official HoYoverse pages with ?code= pre-filled, auto-copies codes for web pasting on Tears of Themis, and provides an in-game guide for Honkai Impact 3rd — complete with 7 interface languages, automatic IP-based detection, and localized reward names.',
   homeFeature2Title: 'Dual-Source Auto Sync',
   homeFeature2Desc:
     'GitHub Actions merges hoyo-codes (HoYoLAB-verified) and hoyoverse-api (with fallback) every 3 hours, keeping manual-codes.json overrides highest priority.',
@@ -146,7 +149,7 @@ export const EN: TranslationDict = {
     'HoYoCodeHub is an independent fan-made utility and is not affiliated with, endorsed by, or sponsored by HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo.',
   disclaimer2Title: 'Trademarks & Assets',
   disclaimer2Desc:
-    'Game titles, item names, and trademarks for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, and Petit Planet belong to their respective owners.',
+    'Game titles, item names, and trademarks for Genshin Impact, Honkai: Star Rail, Zenless Zone Zero, Petit Planet, Honkai Impact 3rd, Tears of Themis, and Honkai: Nexus Anima belong to their respective owners.',
   disclaimer3Title: 'Validity & Limits',
   disclaimer3Desc:
     'Codes may be capped, server/region restricted, or expire without notice. Official in-game redemption results always take precedence.',
@@ -190,6 +193,7 @@ export const EN: TranslationDict = {
   guideWebHeading: 'Web Redemption (Fastest)',
   guideInGameHeading: 'In-Game Redemption',
   guideOpenPortal: 'Open {game} official redeem page',
+  guideOpenOfficialSite: 'Open {game} official website',
   closeBtn: 'Close',
 
   // Mobile streamlined labels & sheets
@@ -199,6 +203,7 @@ export const EN: TranslationDict = {
   filterBtn: 'Filter',
   filterSheetTitle: 'Filter & Options',
   redeemShort: 'Redeem',
+  redeemInGameShort: 'Guide',
   mobileMenuTitle: 'Menu & Settings',
   mobileSearchAria: 'Search codes',
   mobileMenuAria: 'Open menu',
@@ -216,4 +221,13 @@ export const EN: TranslationDict = {
   langBackAria: 'Back to menu',
   goHomeLabel: 'Home & API Status',
   goCodesLabel: 'Redemption Codes',
+
+  // Coming Soon games
+  comingSoonBadge: 'Coming Soon',
+  comingSoonShort: '2027',
+  comingSoonLaunchTag: 'Scheduled for Spring 2027',
+  comingSoonEmptyTitle: '{game} is Coming Soon',
+  comingSoonEmptyDesc:
+    'Scheduled to launch in Spring 2027. Redemption codes will be tracked automatically once released — visit the official website to pre-register in the meantime.',
+  comingSoonCta: 'Visit {game} Official Site',
 };

@@ -1,4 +1,6 @@
-export type GameId = 'genshin' | 'hsr' | 'zzz' | 'petit-planet';
+export type GameId = 'genshin' | 'hsr' | 'zzz' | 'petit-planet' | 'hi3' | 'tot' | 'hna';
+
+export type RedeemMode = 'web-prefill' | 'web-paste' | 'in-game' | 'coming-soon';
 
 export type GameFilter = 'all' | GameId;
 

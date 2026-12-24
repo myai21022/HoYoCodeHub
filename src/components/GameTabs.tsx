@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, Check, Layers } from 'lucide-react';
 import { GAME_ORDER, GAMES } from '../config/games';
@@ -21,15 +22,28 @@ export function GameTabs({
   activeTotals,
   onSelect,
 }: GameTabsProps) {
+  const tabRefs = useRef<Partial<Record<GameFilter, HTMLButtonElement | null>>>({});
+
+  useEffect(() => {
+    const activeTab = tabRefs.current[selected];
+    if (activeTab && typeof activeTab.scrollIntoView === 'function') {
+      activeTab.scrollIntoView({ inline: 'nearest', block: 'nearest', behavior: 'smooth' });
+    }
+  }, [selected]);
+
   const currentMeta = selected === 'all' ? null : GAMES[selected];
   const currentTotal = activeTotals[selected] ?? 0;
   const currentUnclaimed = unclaimedCounts[selected] ?? 0;
   const currentClaimed = Math.max(0, currentTotal - currentUnclaimed);
+  const currentComingSoon = Boolean(currentMeta?.comingSoon && currentTotal === 0);
 
   return (
     <section className="game-tabs-wrapper" aria-label={t(locale, 'allGames')}>
       <nav className="game-tabs" role="tablist">
         <button
+          ref={(el) => {
+            tabRefs.current.all = el;
+          }}
           id="tab-game-all"
           type="button"
           role="tab"
@@ -83,10 +97,14 @@ export function GameTabs({
           const left = unclaimedCounts[gameId] ?? 0;
           const total = activeTotals[gameId] ?? 0;
           const allDone = left === 0 && total > 0;
+          const isComingSoon = Boolean(game.comingSoon && total === 0);
 
           return (
             <button
               key={gameId}
+              ref={(el) => {
+                tabRefs.current[gameId] = el;
+              }}
               id={`tab-game-${gameId}`}
               type="button"
               role="tab"
@@ -111,18 +129,34 @@ export function GameTabs({
                 />
                 <span
                   className={`game-tab__badge game-tab__badge--corner ${
-                    allDone ? 'game-tab__badge--done' : ''
+                    allDone ? 'game-tab__badge--done' : isComingSoon ? 'game-tab__badge--soon' : ''
                   }`}
                 >
-                  {allDone ? <Check size={10} strokeWidth={3} /> : <AnimatedNumber value={left} />}
+                  {allDone ? (
+                    <Check size={10} strokeWidth={3} />
+                  ) : isComingSoon ? (
+                    t(locale, 'comingSoonShort')
+                  ) : (
+                    <AnimatedNumber value={left} />
+                  )}
                 </span>
               </span>
               <span className="game-tab__label">
                 <span className="label-desktop">{game.shortName[locale]}</span>
                 <span className="label-mobile">{game.mobileLabel[locale]}</span>
               </span>
-              <span className={`game-tab__badge game-tab__badge--inline ${allDone ? 'game-tab__badge--done' : ''}`}>
-                {allDone ? <Check size={12} strokeWidth={2.8} /> : <AnimatedNumber value={left} />}
+              <span
+                className={`game-tab__badge game-tab__badge--inline ${
+                  allDone ? 'game-tab__badge--done' : isComingSoon ? 'game-tab__badge--soon' : ''
+                }`}
+              >
+                {allDone ? (
+                  <Check size={12} strokeWidth={2.8} />
+                ) : isComingSoon ? (
+                  t(locale, 'comingSoonShort')
+                ) : (
+                  <AnimatedNumber value={left} />
+                )}
               </span>
             </button>
           );
@@ -166,26 +200,30 @@ export function GameTabs({
         </AnimatePresence>
 
         <div className="context-strip__right">
-          <div className="context-stats">
-            <div className="stat-item">
-              <span className="stat-item__value stat-item__value--accent">
-                <AnimatedNumber value={currentUnclaimed} />
-              </span>
-              <span className="stat-item__label">{t(locale, 'heroUnclaimedUnit')}</span>
+          {currentComingSoon ? (
+            <span className="context-soon-pill">{t(locale, 'comingSoonLaunchTag')}</span>
+          ) : (
+            <div className="context-stats">
+              <div className="stat-item">
+                <span className="stat-item__value stat-item__value--accent">
+                  <AnimatedNumber value={currentUnclaimed} />
+                </span>
+                <span className="stat-item__label">{t(locale, 'heroUnclaimedUnit')}</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-item__value">
+                  <AnimatedNumber value={currentClaimed} />
+                </span>
+                <span className="stat-item__label">{t(locale, 'heroClaimedUnit')}</span>
+              </div>
+              <div className="stat-item">
+                <span className="stat-item__value">
+                  <AnimatedNumber value={currentTotal} />
+                </span>
+                <span className="stat-item__label">{t(locale, 'heroActiveUnit')}</span>
+              </div>
             </div>
-            <div className="stat-item">
-              <span className="stat-item__value">
-                <AnimatedNumber value={currentClaimed} />
-              </span>
-              <span className="stat-item__label">{t(locale, 'heroClaimedUnit')}</span>
-            </div>
-            <div className="stat-item">
-              <span className="stat-item__value">
-                <AnimatedNumber value={currentTotal} />
-              </span>
-              <span className="stat-item__label">{t(locale, 'heroActiveUnit')}</span>
-            </div>
-          </div>
+          )}
 
           {currentMeta && (
             <motion.a
@@ -198,7 +236,14 @@ export function GameTabs({
               whileTap={{ scale: 0.96 }}
               transition={SPRING_SNAPPY}
             >
-              <span>{t(locale, 'openOfficialPortal')}</span>
+              <span>
+                {t(
+                  locale,
+                  currentMeta.redeemMode === 'in-game' || currentMeta.comingSoon
+                    ? 'openOfficialSite'
+                    : 'openOfficialPortal'
+                )}
+              </span>
               <ArrowUpRight size={15} strokeWidth={2.2} />
             </motion.a>
           )}

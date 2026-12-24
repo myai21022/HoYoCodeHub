@@ -30,6 +30,8 @@ const HOYOVERSE_API_SLUGS = {
   hsr: 'starrail',
   zzz: 'zenless',
   'petit-planet': 'petitplanet',
+  hi3: 'honkai',
+  tot: 'themis',
 };
 
 const HOYOVERSE_API_BASES = [
@@ -56,6 +58,7 @@ async function fetchJson(url) {
 
 async function fetchHoyoCodes(gameId) {
   const slug = HOYO_CODES_SLUGS[gameId];
+  if (!slug) return null;
   const url = `${HOYO_CODES_ORIGIN}/codes?game=${encodeURIComponent(slug)}`;
   try {
     const { json, latencyMs } = await fetchJson(url);
@@ -70,6 +73,7 @@ async function fetchHoyoCodes(gameId) {
 
 async function fetchHoyoverseApi(gameId) {
   const slug = HOYOVERSE_API_SLUGS[gameId];
+  if (!slug) return null;
   for (let i = 0; i < HOYOVERSE_API_BASES.length; i += 1) {
     const base = HOYOVERSE_API_BASES[i];
     const url = `${base}/${encodeURIComponent(slug)}/codes`;
@@ -179,8 +183,10 @@ async function main() {
     );
   }
 
-  const hoyoStatus = deriveStatus(hoyoOkCount, GAME_IDS.length);
-  const hoyoverseStatus = deriveStatus(hoyoverseOkCount, GAME_IDS.length);
+  const hoyoTotal = Object.keys(HOYO_CODES_SLUGS).length;
+  const hoyoverseTotal = Object.keys(HOYOVERSE_API_SLUGS).length;
+  const hoyoStatus = deriveStatus(hoyoOkCount, hoyoTotal);
+  const hoyoverseStatus = deriveStatus(hoyoverseOkCount, hoyoverseTotal);
 
   const nextDataset = {
     schemaVersion: 1,
@@ -194,7 +200,7 @@ async function main() {
         status: hoyoStatus,
         endpoint: HOYO_CODES_ORIGIN,
         okGames: hoyoOkCount,
-        totalGames: GAME_IDS.length,
+        totalGames: hoyoTotal,
         avgLatencyMs: avgLatency(hoyoLatencies),
       },
       'hoyoverse-api': {
@@ -202,7 +208,7 @@ async function main() {
         endpoint: hoyoverseActiveEndpoint,
         fallbackUsed: hoyoverseFallbackUsed,
         okGames: hoyoverseOkCount,
-        totalGames: GAME_IDS.length,
+        totalGames: hoyoverseTotal,
         avgLatencyMs: avgLatency(hoyoverseLatencies),
       },
       manual: {

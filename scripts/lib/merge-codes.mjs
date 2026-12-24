@@ -4,7 +4,7 @@
  * Zero external dependencies so GitHub Actions can run directly on Node 22.
  */
 
-export const GAME_IDS = ['genshin', 'hsr', 'zzz', 'petit-planet'];
+export const GAME_IDS = ['genshin', 'hsr', 'zzz', 'petit-planet', 'hi3', 'tot', 'hna'];
 
 /**
  * Normalize a reward string so formatting stays consistent across sources.
@@ -30,15 +30,19 @@ export function normalizeRewardItem(raw) {
   let text = raw.replace(/\s+/g, ' ').trim();
   if (!text) return '';
 
+  // Strip boilerplate text emitted by hoyo-codes when rewards are unspecified
+  if (/^Redeem code for free\b/i.test(text)) return '';
+
   // Strip leading conjunction from prose reward lists (e.g. "and 100 dough")
   text = text.replace(/^and\s+/i, '');
 
-  // Normalize "x60 Item", "60x Item", or "Item x60" patterns into "Item ×60"
+  // Normalize "x60 Item", "60x Item", "Item x60", or "Item 60" patterns into "Item ×60"
   const leadingX = text.match(/^[x×]\s*(\d[\d,]*)\s+(.+)$/i);
   const prefixQty = text.match(/^(\d[\d,]*)\s*[x×]\s+(.+)$/i);
   const suffixQty = text.match(/^(.+?)\s*[x×]\s*(\d[\d,]*)$/i);
   const plainPrefixNum = text.match(/^(\d[\d,]*)\s+([a-zA-Z].+)$/);
   const wordPrefixNum = text.match(/^(one|two|three|four|five|six|seven|eight|nine|ten)\s+(.+)$/i);
+  const plainSuffixNum = text.match(/^([a-zA-Z][a-zA-Z0-9\s'’-]+?)\s+(\d[\d,]*)$/);
 
   if (leadingX) {
     text = `${leadingX[2].trim()} ×${leadingX[1]}`;
@@ -54,6 +58,12 @@ export function normalizeRewardItem(raw) {
     if (qty) {
       text = `${wordPrefixNum[2].trim()} ×${qty}`;
     }
+  } else if (
+    plainSuffixNum &&
+    !/\b(?:Type|Version|Part|Tier|Chapter|Level|Lv|Day|Rank)$/i.test(plainSuffixNum[1].trim()) &&
+    !/^20\d{2}$/.test(plainSuffixNum[2])
+  ) {
+    text = `${plainSuffixNum[1].trim()} ×${plainSuffixNum[2]}`;
   }
   return text;
 }

@@ -272,12 +272,13 @@ a {
 
 .game-tabs {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 8px;
+  gap: 4px;
   width: fit-content;
   max-width: 100%;
   overflow-x: auto;
-  padding: 6px;
+  padding: 5px;
   border-radius: var(--radius-xl);
   background: var(--bg-segment-track);
   border: 1px solid var(--border-hairline);
@@ -293,13 +294,13 @@ a {
   position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 8px 14px 8px 9px;
+  gap: 6px;
+  padding: 6px 10px 6px 7px;
   border-radius: var(--radius-pill);
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-size: 0.88rem;
+  font-size: 0.82rem;
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
@@ -316,7 +317,7 @@ a {
 }
 
 .game-tab--all {
-  padding-left: 14px;
+  padding-left: 11px;
 }
 
 .game-tab__pill {
@@ -330,8 +331,8 @@ a {
 }
 
 .game-tab__avatar {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-icon);
   object-fit: cover;
   flex-shrink: 0;
@@ -339,8 +340,8 @@ a {
 }
 
 .game-tab__icon {
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   border-radius: var(--radius-icon);
   display: grid;
   place-items: center;
@@ -354,11 +355,11 @@ a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  min-width: 22px;
-  height: 20px;
-  padding: 0 7px;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
   border-radius: var(--radius-pill);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   background: var(--accent-soft);
@@ -369,6 +370,15 @@ a {
 .game-tab__badge--done {
   background: var(--status-success-soft);
   color: var(--status-success);
+}
+
+.game-tab__badge--soon {
+  background: var(--bg-surface-muted);
+  color: var(--text-tertiary);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.64rem;
+  padding: 0 6px;
+  letter-spacing: 0.01em;
 }
 
 /* ==========================================================================
@@ -474,6 +484,19 @@ a {
   font-weight: 600;
   color: var(--text-tertiary);
   margin-top: 2px;
+  white-space: nowrap;
+}
+
+.context-soon-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  font-size: 0.82rem;
+  font-weight: 700;
   white-space: nowrap;
 }
 
@@ -1073,6 +1096,18 @@ a {
   background: var(--accent-strong);
 }
 
+.btn-redeem--guide {
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  box-shadow: none;
+}
+
+.btn-redeem--guide:hover {
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
 .code-card--redeemed .btn-redeem {
   background: var(--bg-surface);
   color: var(--text-secondary);
@@ -1113,6 +1148,35 @@ a {
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-card);
+}
+
+.state-card--coming-soon {
+  padding: 52px 24px;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: radial-gradient(
+      520px 240px at 50% 0%,
+      var(--accent-wash),
+      transparent 70%
+    ),
+    var(--bg-surface);
+}
+
+.state-card__emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  margin-bottom: 6px;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.28);
+}
+
+.coming-soon-pill {
+  animation: none;
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+  padding: 4px 12px;
+  font-size: 0.75rem;
 }
 
 .state-card__icon {
@@ -1472,8 +1536,12 @@ a {
 
 .guide-tabs {
   display: flex;
+  flex-wrap: nowrap;
   gap: 6px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
   padding-bottom: 2px;
 }
 
@@ -1490,6 +1558,7 @@ a {
   font-size: 0.81rem;
   font-weight: 600;
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .guide-tab--active {
@@ -1965,14 +2034,14 @@ a {
 .home-games-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 16px;
+  gap: 12px;
 }
 
 .home-game-card {
   display: flex;
   align-items: center;
-  gap: 14px;
-  padding: 18px;
+  gap: 12px;
+  padding: 13px 15px;
   border-radius: var(--radius-lg);
   background: var(--bg-surface);
   border: 1px solid var(--border-hairline);
@@ -1989,9 +2058,21 @@ a {
   box-shadow: var(--shadow-card-hover);
 }
 
+.home-game-card--coming-soon {
+  grid-column: 1 / -1;
+  border-style: dashed;
+  border-color: var(--border-strong);
+  background: radial-gradient(
+      420px 140px at 0% 50%,
+      var(--accent-wash),
+      transparent 72%
+    ),
+    var(--bg-surface);
+}
+
 .home-game-card__img {
-  width: 60px;
-  height: 60px;
+  width: 48px;
+  height: 48px;
   border-radius: var(--radius-icon);
   object-fit: cover;
   flex-shrink: 0;
@@ -2002,15 +2083,31 @@ a {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: 5px;
   min-width: 0;
 }
 
+.home-game-card--coming-soon .home-game-card__meta {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: 6px 12px;
+}
+
 .home-game-card__name {
-  font-size: 0.98rem;
+  font-size: 0.94rem;
   font-weight: 700;
   color: var(--text-primary);
   line-height: 1.25;
+}
+
+.home-game-card__badges {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
 }
 
 .home-game-card__badge {
@@ -2023,6 +2120,12 @@ a {
   background: var(--chip-accent-soft, var(--accent-soft));
   color: var(--chip-accent, var(--accent-strong));
   font-variant-numeric: tabular-nums;
+}
+
+.home-game-card__sub {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: var(--text-tertiary);
 }
 
 .home-scroll-hint {
@@ -2320,6 +2423,11 @@ a {
 .home-coverage-item:hover {
   border-color: var(--accent);
   transform: translateY(-2px);
+}
+
+.home-coverage-item--coming-soon {
+  grid-column: span 2;
+  border-style: dashed;
 }
 
 .home-coverage-item img {
@@ -2673,6 +2781,15 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .home-coverage-item--coming-soon {
+    grid-column: span 1;
+  }
+
+  .home-game-card--coming-soon .home-game-card__meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
   .home-flow-arrow {
     display: none;
   }
@@ -2921,25 +3038,39 @@ a {
     padding-bottom: 92px;
   }
 
-  /* 2. Five-column equal Game Icon Dock (zero horizontal scroll) */
+  /* 2. Single-row horizontally scrollable Apple Icon Dock */
   .game-tabs-wrapper {
     margin-bottom: 12px;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
   }
 
   .game-tabs {
-    display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: stretch;
     gap: 4px;
     width: 100%;
-    padding: 4px;
+    max-width: 100%;
+    padding: 4px 18px 4px 4px;
     border-radius: 18px;
     background: transparent;
     border: none;
-    overflow: visible;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to right, #000 0%, #000 88%, transparent 100%);
   }
 
   .game-tab,
   .game-tab--all {
+    flex: 0 0 68px;
+    scroll-snap-align: start;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -3014,6 +3145,18 @@ a {
   .game-tab__badge--corner.game-tab__badge--done {
     background: var(--status-success);
     color: #ffffff;
+  }
+
+  .game-tab__badge--corner.game-tab__badge--soon {
+    background: var(--bg-surface-muted);
+    color: var(--text-secondary);
+    border: 2px solid var(--bg-canvas);
+    font-size: 0.56rem;
+    padding: 0 4px;
+    min-width: 28px;
+    height: 16px;
+    top: -3px;
+    right: -10px;
   }
 
   /* Hide bulky repetitive banner on mobile so codes appear above the fold */

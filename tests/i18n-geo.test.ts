@@ -45,11 +45,34 @@ function makeJsonResponse(
 
 describe('locale dictionaries', () => {
   const baselineKeys = Object.keys(YUE_HK).sort();
+  const requiredNewKeys: Array<keyof TranslationDict> = [
+    'redeemInGame',
+    'redeemInGameShort',
+    'toastCopiedOpenPortal',
+    'openOfficialSite',
+    'guideOpenOfficialSite',
+    'comingSoonBadge',
+    'comingSoonShort',
+    'comingSoonLaunchTag',
+    'comingSoonEmptyTitle',
+    'comingSoonEmptyDesc',
+    'comingSoonCta',
+  ];
 
-  it('keeps identical key sets, non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
+  it('keeps identical key sets (200 keys), non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
+    expect(baselineKeys).toHaveLength(200);
+    for (const requiredKey of requiredNewKeys) {
+      expect(baselineKeys, `missing key ${requiredKey}`).toContain(requiredKey);
+    }
+
     for (const locale of LOCALE_ORDER) {
       const dict = LOCALE_DICTS[locale];
       expect(Object.keys(dict).sort(), `keys for ${locale}`).toEqual(baselineKeys);
+      expect(dict.comingSoonShort, `${locale}.comingSoonShort`).toBe('2027');
+      expect(extractPlaceholders(dict.toastCopiedOpenPortal), `${locale}.toastCopiedOpenPortal`).toEqual(['{code}']);
+      expect(extractPlaceholders(dict.guideOpenOfficialSite), `${locale}.guideOpenOfficialSite`).toEqual(['{game}']);
+      expect(extractPlaceholders(dict.comingSoonEmptyTitle), `${locale}.comingSoonEmptyTitle`).toEqual(['{game}']);
+      expect(extractPlaceholders(dict.comingSoonCta), `${locale}.comingSoonCta`).toEqual(['{game}']);
 
       for (const key of baselineKeys as Array<keyof TranslationDict>) {
         const value = dict[key];

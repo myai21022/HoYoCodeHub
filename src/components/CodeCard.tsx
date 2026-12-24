@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, Check, Clock, Copy, Globe, Infinity as InfinityIcon, Sparkles } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Check, Clock, Copy, Globe, Infinity as InfinityIcon, Sparkles } from 'lucide-react';
 import { buildRedeemUrl, GAMES } from '../config/games';
 import {
   ACTIVE_CARD_VARIANTS,
@@ -13,7 +13,7 @@ import {
 import { resolveLocalizedNote, t } from '../data/i18n';
 import { isPremiumReward, localizeReward } from '../data/rewards';
 import { formatDateOnly, getExpiryInfo, isNewCode } from '../utils/date';
-import type { FlattenedCodeEntry, Locale } from '../types';
+import type { FlattenedCodeEntry, GameId, Locale } from '../types';
 
 interface CodeCardProps {
   entry: FlattenedCodeEntry;
@@ -24,6 +24,7 @@ interface CodeCardProps {
   onToggleRedeemed: (entry: FlattenedCodeEntry) => void;
   onCopy: (entry: FlattenedCodeEntry) => Promise<boolean>;
   onOpenRedeem: (entry: FlattenedCodeEntry) => void;
+  onOpenGuide: (gameId: GameId) => void;
 }
 
 const SPARKLE_ANGLES = [0, 60, 120, 180, 240, 300];
@@ -37,6 +38,7 @@ export function CodeCard({
   onToggleRedeemed,
   onCopy,
   onOpenRedeem,
+  onOpenGuide,
 }: CodeCardProps) {
   const [copied, setCopied] = useState(false);
   const [burstKey, setBurstKey] = useState(0);
@@ -327,22 +329,36 @@ export function CodeCard({
             <span className="label-desktop">{t(locale, copied ? 'copied' : 'copy')}</span>
           </motion.button>
 
-          {!isExpired && (
-            <motion.a
-              href={redeemUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn-redeem"
-              onClick={() => onOpenRedeem(entry)}
-              whileHover={{ y: -1 }}
-              whileTap={{ scale: 0.94 }}
-              transition={SPRING_SNAPPY}
-            >
-              <span className="label-desktop">{t(locale, 'redeem')}</span>
-              <span className="label-mobile">{t(locale, 'redeemShort')}</span>
-              <ArrowUpRight size={14} strokeWidth={2.4} />
-            </motion.a>
-          )}
+          {!isExpired &&
+            (game.redeemMode === 'in-game' ? (
+              <motion.button
+                type="button"
+                className="btn-redeem btn-redeem--guide"
+                onClick={() => onOpenGuide(entry.gameId)}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.94 }}
+                transition={SPRING_SNAPPY}
+              >
+                <BookOpen size={13} strokeWidth={2.2} />
+                <span className="label-desktop">{t(locale, 'redeemInGame')}</span>
+                <span className="label-mobile">{t(locale, 'redeemInGameShort')}</span>
+              </motion.button>
+            ) : (
+              <motion.a
+                href={redeemUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-redeem"
+                onClick={() => onOpenRedeem(entry)}
+                whileHover={{ y: -1 }}
+                whileTap={{ scale: 0.94 }}
+                transition={SPRING_SNAPPY}
+              >
+                <span className="label-desktop">{t(locale, 'redeem')}</span>
+                <span className="label-mobile">{t(locale, 'redeemShort')}</span>
+                <ArrowUpRight size={14} strokeWidth={2.4} />
+              </motion.a>
+            ))}
         </div>
       </div>
     </motion.article>

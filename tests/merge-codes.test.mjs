@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  GAME_IDS,
   hasSubstantialChanges,
   mergeGameCodes,
   normalizeRewardItem,
@@ -9,12 +10,20 @@ import {
 } from '../scripts/lib/merge-codes.mjs';
 
 describe('merge-codes helpers', () => {
+  it('exposes all 7 supported game IDs in canonical order', () => {
+    expect(GAME_IDS).toEqual(['genshin', 'hsr', 'zzz', 'petit-planet', 'hi3', 'tot', 'hna']);
+  });
+
   it('normalizes reward strings and splits comma lists without breaking thousands', () => {
     expect(normalizeRewardItem('Primogems x60')).toBe('Primogems ×60');
     expect(normalizeRewardItem('x60 Stellar Jade')).toBe('Stellar Jade ×60');
     expect(normalizeRewardItem('10,000 x Mora')).toBe('Mora ×10,000');
     expect(normalizeRewardItem('and 100 dough')).toBe('dough ×100');
     expect(normalizeRewardItem('ten curio sea whistles')).toBe('curio sea whistles ×10');
+    expect(normalizeRewardItem('S-Chip 60')).toBe('S-Chip ×60');
+    expect(normalizeRewardItem('Crystals 60')).toBe('Crystals ×60');
+    expect(normalizeRewardItem('Stellin 10,000')).toBe('Stellin ×10,000');
+    expect(normalizeRewardItem('Redeem code for free Rewards [Expires January 21st]')).toBe('');
     expect(parseRewardString('Primogem x60, Mora x10,000, Hero\'s Wit x5')).toEqual([
       'Primogem ×60',
       'Mora ×10,000',
@@ -170,7 +179,7 @@ describe('merge-codes helpers', () => {
     expect(merged.find((c) => c.code === 'LIVEBONUS')?.sources).toContain('manual');
   });
 
-  it('detects no-op dataset updates ignoring updatedAt and sourceStatus', () => {
+  it('detects no-op dataset updates ignoring updatedAt and sourceStatus across all 7 games', () => {
     const base = {
       schemaVersion: 1,
       updatedAt: '2026-12-23T12:00:00.000Z',
@@ -180,6 +189,9 @@ describe('merge-codes helpers', () => {
         hsr: [],
         zzz: [],
         'petit-planet': [],
+        hi3: [{ code: 'HI3A', status: 'active', rewards: ['Crystals ×60'], sources: ['hoyoverse-api'] }],
+        tot: [{ code: 'TOTA', status: 'active', rewards: ['S-Chip ×60'], sources: ['hoyoverse-api'] }],
+        hna: [],
       },
     };
     const sameContent = {
@@ -194,8 +206,32 @@ describe('merge-codes helpers', () => {
         genshin: [{ code: 'B', status: 'active', rewards: ['Mora ×1'], sources: ['hoyo-codes'] }],
       },
     };
+    const changedHi3 = {
+      ...base,
+      games: {
+        ...base.games,
+        hi3: [{ code: 'HI3B', status: 'active', rewards: ['Crystals ×60'], sources: ['hoyoverse-api'] }],
+      },
+    };
+    const changedTot = {
+      ...base,
+      games: {
+        ...base.games,
+        tot: [{ code: 'TOTB', status: 'active', rewards: ['S-Chip ×240'], sources: ['hoyoverse-api'] }],
+      },
+    };
+    const changedHna = {
+      ...base,
+      games: {
+        ...base.games,
+        hna: [{ code: 'HNAA', status: 'active', rewards: ['Test ×1'], sources: ['manual'] }],
+      },
+    };
     expect(hasSubstantialChanges(base, sameContent)).toBe(false);
     expect(hasSubstantialChanges(base, changedContent)).toBe(true);
+    expect(hasSubstantialChanges(base, changedHi3)).toBe(true);
+    expect(hasSubstantialChanges(base, changedTot)).toBe(true);
+    expect(hasSubstantialChanges(base, changedHna)).toBe(true);
     expect(
       hasSubstantialChanges(base, {
         ...base,

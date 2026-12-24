@@ -106,23 +106,27 @@ export function GuideModal({ open, locale, initialGame, onClose }: GuideModalPro
                   transition={{ duration: 0.2, ease: EASE_APPLE }}
                   style={{ display: 'flex', flexDirection: 'column', gap: 12 }}
                 >
-                  <div className="guide-card">
-                    <h4>{t(locale, 'guideWebHeading')}</h4>
-                    <ol>
-                      {steps.web.map((step, idx) => (
-                        <li key={idx}>{step}</li>
-                      ))}
-                    </ol>
-                  </div>
+                  {steps.web.length > 0 && (
+                    <div className="guide-card">
+                      <h4>{t(locale, 'guideWebHeading')}</h4>
+                      <ol>
+                        {steps.web.map((step, idx) => (
+                          <li key={idx}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
 
-                  <div className="guide-card">
-                    <h4>{t(locale, 'guideInGameHeading')}</h4>
-                    <ol>
-                      {steps.inGame.map((step, idx) => (
-                        <li key={idx}>{step}</li>
-                      ))}
-                    </ol>
-                  </div>
+                  {steps.inGame.length > 0 && (
+                    <div className="guide-card">
+                      <h4>{t(locale, 'guideInGameHeading')}</h4>
+                      <ol>
+                        {steps.inGame.map((step, idx) => (
+                          <li key={idx}>{step}</li>
+                        ))}
+                      </ol>
+                    </div>
+                  )}
 
                   <a
                     href={game.portalUrl(locale)}
@@ -131,7 +135,15 @@ export function GuideModal({ open, locale, initialGame, onClose }: GuideModalPro
                     className="sheet-btn sheet-btn--primary"
                     style={{ alignSelf: 'flex-start', textDecoration: 'none' }}
                   >
-                    <span>{t(locale, 'guideOpenPortal', { game: game.shortName[locale] })}</span>
+                    <span>
+                      {t(
+                        locale,
+                        game.redeemMode === 'in-game' || game.comingSoon
+                          ? 'guideOpenOfficialSite'
+                          : 'guideOpenPortal',
+                        { game: game.shortName[locale] }
+                      )}
+                    </span>
                     <ArrowUpRight size={15} />
                   </a>
                 </motion.div>

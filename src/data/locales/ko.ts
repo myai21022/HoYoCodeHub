@@ -12,17 +12,18 @@ export const KO: TranslationDict = {
   themeToLightAria: '라이트 모드로 전환',
   allGames: '전체 게임',
   allGamesTagline:
-    '원신, 붕괴: 스타레일, 젠레스 존 제로, 쁘띠플래닛의 최신 리딤코드를 한곳에서 확인하세요',
+    '원신, 붕괴: 스타레일, 젠레스 존 제로, 쁘띠플래닛, 붕괴3rd, 미해결사건부, 붕괴: 넥서스 아니마의 최신 리딤코드를 한곳에서 확인하세요',
   unclaimedBadge: '{count}개 남음',
   allClaimedShort: '완료',
   openOfficialPortal: '공식 교환 페이지',
+  openOfficialSite: '공식 사이트',
   heroActiveSummary: '현재',
   heroActiveUnit: '개의 유효 코드',
   heroUnclaimedUnit: '개 미교환',
   heroClaimedUnit: '개 교환 완료',
   tabActive: '유효 코드',
   tabExpired: '만료됨',
-  searchPlaceholder: '코드 또는 보상 검색 (예: 원석, 성옥, 루아)…',
+  searchPlaceholder: '코드 또는 보상 검색 (예: 원석, 성옥, 수정, 미림 칩)…',
   searchShortcutHint: '/ 키로 검색',
   clearSearchAria: '검색어 지우기',
   hideRedeemed: '교환 완료 숨기기',
@@ -40,6 +41,7 @@ export const KO: TranslationDict = {
   copy: '복사',
   copied: '복사됨',
   redeem: '교환하기',
+  redeemInGame: '인게임',
   markRedeemedAria: '{code} 교환 완료로 표시',
   unmarkRedeemedAria: '{code} 교환 완료 해제',
   expiresOn: '만료: {date}',
@@ -47,6 +49,7 @@ export const KO: TranslationDict = {
   hoursLeft: '약 {hours}시간 남음',
   daysLeft: '약 {days}일 남음',
   toastCopied: '{code} 복사 완료',
+  toastCopiedOpenPortal: '{code} 복사 완료 — 공식 페이지에 붙여넣어 교환하세요',
   toastCopiedExpired: '만료된 코드 {code} 복사됨 (사용할 수 없을 수 있음)',
   toastRedeemed: '{code} 교환 완료로 표시했습니다',
   toastUnredeemed: '{code} 교환 완료 표시를 해제했습니다',
@@ -81,7 +84,7 @@ export const KO: TranslationDict = {
   homeHeroEyebrow: 'HOYOVERSE CODE HUB',
   homeHeroTitle: 'HoYoverse 리딤코드 도감',
   homeHeroSubtitle:
-    '원신, 붕괴: 스타레일, 젠레스 존 제로, 쁘띠플래닛의 최신 공식 리딤코드를 한곳에 모았습니다. 공식 페이지 자동 입력과 로컬 진행도 추적을 지원합니다.',
+    '원신, 붕괴: 스타레일, 젠레스 존 제로, 쁘띠플래닛, 붕괴3rd, 미해결사건부, 붕괴: 넥서스 아니마의 최신 공식 리딤코드를 한곳에 모았습니다. 공식 페이지 자동 입력과 로컬 진행도 추적을 지원합니다.',
   homeHeroCtaPrimary: '유효 코드 보기',
   homeHeroCtaSecondary: '사용 가이드',
   homeStatActive: '유효 코드',
@@ -94,10 +97,10 @@ export const KO: TranslationDict = {
   homeAboutEyebrow: 'ABOUT · 소개',
   homeAboutTitle: 'HoYoverse 유저를 위한 깔끔한 리딤코드 도구',
   homeAboutLead:
-    '방송 화면이나 커뮤니티 글을 일일이 찾지 마세요. 한 번에 복사하고 공식 페이지로 바로 이동해 원석과 루아를 놓치지 않고 챙길 수 있습니다.',
+    '방송 화면이나 커뮤니티 글을 일일이 찾지 마세요. 원신, 붕괴: 스타레일, 젠레스 존 제로, 쁘띠플래닛, 붕괴3rd, 미해결사건부, 붕괴: 넥서스 아니마 등 전체 7개 타이틀의 코드를 한 번에 복사하고 공식 페이지로 바로 이동해 보상을 놓치지 않고 챙길 수 있습니다.',
   homeFeature1Title: '원클릭 공식 교환',
   homeFeature1Desc:
-    '교환하기를 누르면 ?code=가 자동 입력된 공식 페이지로 이동합니다. 7개 언어 인터페이스, IP 기반 자동 언어 감지, 현지화된 보상 이름까지 지원합니다.',
+    '지원 게임은 ?code=가 자동 입력된 공식 페이지로 바로 이동하며, 미해결사건부는 자동 복사 후 웹 붙여넣기, 붕괴3rd는 인게임 교환 안내를 제공합니다. 7개 언어 인터페이스, IP 기반 자동 언어 감지, 현지화된 보상 이름까지 지원합니다.',
   homeFeature2Title: '이중 소스 자동 동기화',
   homeFeature2Desc:
     'GitHub Actions가 3시간마다 hoyo-codes(HoYoLAB 검증)와 hoyoverse-api(예비 노드 지원)를 통합하고 manual-codes.json 규칙을 최우선으로 반영합니다.',
@@ -146,7 +149,7 @@ export const KO: TranslationDict = {
     'HoYoCodeHub는 개인 팬이 제작한 비공식 도구이며 HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo와 제휴, 보증 또는 후원 관계가 없습니다.',
   disclaimer2Title: '상표 및 저작권',
   disclaimer2Desc:
-    '원신, 붕괴: 스타레일, 젠레스 존 제로, 쁘띠플래닛의 게임명, 아이템명 및 상표권은 각 원저작권자에게 있습니다.',
+    '원신, 붕괴: 스타레일, 젠레스 존 제로, 쁘띠플래닛, 붕괴3rd, 미해결사건부, 붕괴: 넥서스 아니마의 게임명, 아이템명 및 상표권은 각 원저작권자에게 있습니다.',
   disclaimer3Title: '유효 기간 및 제한',
   disclaimer3Desc:
     '일부 코드는 수량 제한이나 서버/지역 제한이 있으며 예고 없이 만료될 수 있습니다. 실제 보상과 사용 가능 여부는 공식 게임 내 결과가 우선합니다.',
@@ -190,6 +193,7 @@ export const KO: TranslationDict = {
   guideWebHeading: '웹 교환 (추천)',
   guideInGameHeading: '게임 내 직접 교환',
   guideOpenPortal: '{game} 공식 교환 페이지 열기',
+  guideOpenOfficialSite: '{game} 공식 사이트 열기',
   closeBtn: '닫기',
 
   // Mobile streamlined labels & sheets
@@ -199,6 +203,7 @@ export const KO: TranslationDict = {
   filterBtn: '필터',
   filterSheetTitle: '필터 및 옵션',
   redeemShort: '교환',
+  redeemInGameShort: '안내',
   mobileMenuTitle: '메뉴 및 설정',
   mobileSearchAria: '리딤코드 검색',
   mobileMenuAria: '메뉴 열기',
@@ -216,4 +221,13 @@ export const KO: TranslationDict = {
   langBackAria: '메뉴로 돌아가기',
   goHomeLabel: '홈 및 API 상태',
   goCodesLabel: '리딤코드 목록',
+
+  // Coming Soon games
+  comingSoonBadge: '출시 예정',
+  comingSoonShort: '2027',
+  comingSoonLaunchTag: '2027년 봄 정식 출시 예정',
+  comingSoonEmptyTitle: '{game} 출시 예정',
+  comingSoonEmptyDesc:
+    '2027년 봄 정식 출시 예정입니다. 출시 후 리딤코드를 자동으로 추적해 안내할 예정이니, 그전까지 공식 사이트에서 사전예약을 확인해 보세요.',
+  comingSoonCta: '{game} 공식 사이트 사전예약',
 };

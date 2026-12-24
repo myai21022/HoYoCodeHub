@@ -137,7 +137,7 @@ html[data-theme='dark'] {
 }
 
 /* ==========================================================================
-   Dynamic 4-Game Palettes
+   Dynamic 7-Game Palettes
    ========================================================================== */
 
 /* All Games: Slate Ink + Warm Brass Gold */
@@ -220,6 +220,54 @@ html[data-theme='dark'][data-game='petit-planet'] {
   --text-on-accent: #0d1712;
 }
 
+/* Honkai Impact 3rd: Hyperion Crimson */
+html[data-game='hi3'] {
+  --accent: hsl(350, 68%, 44%);
+  --accent-strong: hsl(350, 74%, 37%);
+  --accent-soft: hsla(350, 68%, 46%, 0.12);
+  --accent-wash: hsla(350, 68%, 48%, 0.065);
+  --accent-secondary: hsl(212, 24%, 30%);
+}
+html[data-theme='dark'][data-game='hi3'] {
+  --accent: hsl(350, 82%, 64%);
+  --accent-strong: hsl(350, 86%, 70%);
+  --accent-soft: hsla(350, 82%, 64%, 0.16);
+  --accent-wash: hsla(350, 82%, 64%, 0.08);
+  --text-on-accent: #1b0d10;
+}
+
+/* Tears of Themis: Themis Rose-Burgundy */
+html[data-game='tot'] {
+  --accent: hsl(332, 54%, 42%);
+  --accent-strong: hsl(332, 60%, 35%);
+  --accent-soft: hsla(332, 54%, 44%, 0.12);
+  --accent-wash: hsla(332, 54%, 46%, 0.065);
+  --accent-secondary: hsl(36, 56%, 50%);
+}
+html[data-theme='dark'][data-game='tot'] {
+  --accent: hsl(332, 72%, 66%);
+  --accent-strong: hsl(332, 78%, 72%);
+  --accent-soft: hsla(332, 72%, 66%, 0.16);
+  --accent-wash: hsla(332, 72%, 66%, 0.08);
+  --text-on-accent: #1b0e15;
+}
+
+/* Honkai: Nexus Anima: Nexus Iris-Indigo */
+html[data-game='hna'] {
+  --accent: hsl(245, 58%, 48%);
+  --accent-strong: hsl(245, 64%, 40%);
+  --accent-soft: hsla(245, 58%, 50%, 0.12);
+  --accent-wash: hsla(245, 58%, 52%, 0.065);
+  --accent-secondary: hsl(192, 64%, 44%);
+}
+html[data-theme='dark'][data-game='hna'] {
+  --accent: hsl(245, 80%, 70%);
+  --accent-strong: hsl(245, 84%, 76%);
+  --accent-soft: hsla(245, 80%, 70%, 0.16);
+  --accent-wash: hsla(245, 80%, 70%, 0.08);
+  --text-on-accent: #10101f;
+}
+
 /* Per-game chip accent variables when viewing "All Games" */
 [data-card-game='genshin'] {
   --chip-accent: hsl(188, 52%, 34%);
@@ -237,6 +285,18 @@ html[data-theme='dark'][data-game='petit-planet'] {
   --chip-accent: hsl(146, 42%, 34%);
   --chip-accent-soft: hsla(146, 42%, 36%, 0.12);
 }
+[data-card-game='hi3'] {
+  --chip-accent: hsl(350, 68%, 44%);
+  --chip-accent-soft: hsla(350, 68%, 46%, 0.11);
+}
+[data-card-game='tot'] {
+  --chip-accent: hsl(332, 54%, 42%);
+  --chip-accent-soft: hsla(332, 54%, 44%, 0.11);
+}
+[data-card-game='hna'] {
+  --chip-accent: hsl(245, 58%, 48%);
+  --chip-accent-soft: hsla(245, 58%, 50%, 0.11);
+}
 html[data-theme='dark'] [data-card-game='genshin'] {
   --chip-accent: hsl(186, 56%, 58%);
   --chip-accent-soft: hsla(186, 56%, 58%, 0.15);
@@ -252,4 +312,16 @@ html[data-theme='dark'] [data-card-game='zzz'] {
 html[data-theme='dark'] [data-card-game='petit-planet'] {
   --chip-accent: hsl(146, 50%, 60%);
   --chip-accent-soft: hsla(146, 50%, 60%, 0.15);
+}
+html[data-theme='dark'] [data-card-game='hi3'] {
+  --chip-accent: hsl(350, 82%, 68%);
+  --chip-accent-soft: hsla(350, 82%, 68%, 0.15);
+}
+html[data-theme='dark'] [data-card-game='tot'] {
+  --chip-accent: hsl(332, 74%, 70%);
+  --chip-accent-soft: hsla(332, 74%, 70%, 0.15);
+}
+html[data-theme='dark'] [data-card-game='hna'] {
+  --chip-accent: hsl(245, 82%, 74%);
+  --chip-accent-soft: hsla(245, 82%, 74%, 0.15);
 }

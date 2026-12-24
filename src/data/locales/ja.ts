@@ -12,17 +12,18 @@ export const JA: TranslationDict = {
   themeToLightAria: 'ライトモードに切り替え',
   allGames: 'すべてのゲーム',
   allGamesTagline:
-    '原神・崩壊：スターレイル・ゼンレスゾーンゼロ・プチプラネットの最新交換コードを一括チェック',
+    '原神・崩壊：スターレイル・ゼンレスゾーンゼロ・プチプラネット・崩壊3rd・未定事件簿・崩壊：ネクサスアニマの最新交換コードを一括チェック',
   unclaimedBadge: '残り{count}件',
   allClaimedShort: '完了',
   openOfficialPortal: '公式交換ページ',
+  openOfficialSite: '公式サイト',
   heroActiveSummary: '現在',
   heroActiveUnit: '件の有効なコード',
   heroUnclaimedUnit: '件未交換',
   heroClaimedUnit: '件交換済み',
   tabActive: '有効なコード',
   tabExpired: '期限切れ',
-  searchPlaceholder: 'コードや報酬を検索（例：原石・星玉・ルカの芽）…',
+  searchPlaceholder: 'コードや報酬を検索（例：原石・星玉・水晶・ステラウェハ）…',
   searchShortcutHint: '/ キーで検索',
   clearSearchAria: '検索をクリア',
   hideRedeemed: '交換済みを非表示',
@@ -40,6 +41,7 @@ export const JA: TranslationDict = {
   copy: 'コピー',
   copied: 'コピー済',
   redeem: '交換へ',
+  redeemInGame: 'ゲーム内',
   markRedeemedAria: '{code} を交換済みにする',
   unmarkRedeemedAria: '{code} の交換済みを解除する',
   expiresOn: '期限：{date}',
@@ -47,6 +49,7 @@ export const JA: TranslationDict = {
   hoursLeft: '残り約{hours}時間',
   daysLeft: '残り約{days}日',
   toastCopied: '{code} をコピーしました',
+  toastCopiedOpenPortal: '{code} をコピーしました。公式サイトで貼り付けて交換してください',
   toastCopiedExpired: '期限切れコード {code} をコピーしました（利用できない場合があります）',
   toastRedeemed: '{code} を交換済みにしました',
   toastUnredeemed: '{code} の交換済みを解除しました',
@@ -81,7 +84,7 @@ export const JA: TranslationDict = {
   homeHeroEyebrow: 'HOYOVERSE CODE HUB',
   homeHeroTitle: 'HoYoverse 交換コード図鑑',
   homeHeroSubtitle:
-    '『原神』『崩壊：スターレイル』『ゼンレスゾーンゼロ』『プチプラネット』の最新交換コードを集約。公式ページへの自動入力とローカル進捗管理に対応しています。',
+    '『原神』『崩壊：スターレイル』『ゼンレスゾーンゼロ』『プチプラネット』『崩壊3rd』『未定事件簿』『崩壊：ネクサスアニマ』の最新交換コードを集約。公式ページへの自動入力とローカル進捗管理に対応しています。',
   homeHeroCtaPrimary: '有効コード一覧を見る',
   homeHeroCtaSecondary: '引き換えガイド',
   homeStatActive: '有効コード',
@@ -94,10 +97,10 @@ export const JA: TranslationDict = {
   homeAboutEyebrow: 'ABOUT · サイト紹介',
   homeAboutTitle: 'HoYoverse プレイヤーのためのシンプルなツール',
   homeAboutLead:
-    '生放送や SNS に散らばるコードをひとつに整理。開いてすぐコピー、そのまま公式ページへ移動して、原石やルカの芽の取り逃しを防ぎます。',
+    '生放送や SNS に散らばるコードをひとつに整理。原神・崩壊：スターレイル・ゼンレスゾーンゼロ・プチプラネット・崩壊3rd・未定事件簿・崩壊：ネクサスアニマの全7タイトルで、開いてすぐコピー＆公式ページへ移動し、報酬の取り逃しを防ぎます。',
   homeFeature1Title: 'ワンクリック公式交換',
   homeFeature1Desc:
-    '「交換へ」を押すと ?code= を自動入力した各ゲームの公式ページへ移動。7言語対応・IP による自動言語判定・各言語の報酬名ローカライズも備えています。',
+    '対応ゲームの公式交換ページへ ?code= を自動入力して移動できるほか、未定事件簿では自動コピー＆Web貼り付け、崩壊3rdではゲーム内交換手順に対応。7言語表示・IP による自動言語判定・報酬名ローカライズも備えています。',
   homeFeature2Title: '2ソース自動同期',
   homeFeature2Desc:
     'GitHub Actions が3時間ごとに hoyo-codes（HoYoLAB 検証済み）と hoyoverse-api（予備ノード付き）を統合し、manual-codes.json を最優先で反映します。',
@@ -146,7 +149,7 @@ export const JA: TranslationDict = {
     'HoYoCodeHub は個人のファンが運営する非公式ツールであり、HoYoverse / COGNOSPHERE PTE. LTD. / miHoYo との提携・承認・協賛関係はありません。',
   disclaimer2Title: '商標・著作権',
   disclaimer2Desc:
-    '『原神』『崩壊：スターレイル』『ゼンレスゾーンゼロ』『プチプラネット』のタイトル名・アイテム名・商標は各権利者に帰属します。',
+    '『原神』『崩壊：スターレイル』『ゼンレスゾーンゼロ』『プチプラネット』『崩壊3rd』『未定事件簿』『崩壊：ネクサスアニマ』のタイトル名・アイテム名・商標は各権利者に帰属します。',
   disclaimer3Title: '有効期限と制限',
   disclaimer3Desc:
     '交換コードには回数上限やサーバー・地域制限があり、予告なく終了する場合があります。報酬内容と有効性は公式の交換結果が優先されます。',
@@ -190,6 +193,7 @@ export const JA: TranslationDict = {
   guideWebHeading: 'Web で交換（おすすめ）',
   guideInGameHeading: 'ゲーム内で交換',
   guideOpenPortal: '{game} の公式交換ページを開く',
+  guideOpenOfficialSite: '{game} 公式サイトを開く',
   closeBtn: '閉じる',
 
   // Mobile streamlined labels & sheets
@@ -199,6 +203,7 @@ export const JA: TranslationDict = {
   filterBtn: '絞り込み',
   filterSheetTitle: '絞り込み・表示設定',
   redeemShort: '交換',
+  redeemInGameShort: '手順',
   mobileMenuTitle: 'メニューと設定',
   mobileSearchAria: '交換コードを検索',
   mobileMenuAria: 'メニューを開く',
@@ -216,4 +221,13 @@ export const JA: TranslationDict = {
   langBackAria: 'メニューに戻る',
   goHomeLabel: 'ホーム・API 状態',
   goCodesLabel: '交換コード一覧',
+
+  // Coming Soon games
+  comingSoonBadge: '近日公開',
+  comingSoonShort: '2027',
+  comingSoonLaunchTag: '2027年春 正式リリース予定',
+  comingSoonEmptyTitle: '{game} は近日公開予定',
+  comingSoonEmptyDesc:
+    '2027年春の正式リリースを予定しています。リリース後は交換コードを自動で追跡・掲載します。まずは公式サイトで事前登録をチェックしてみてください。',
+  comingSoonCta: '{game} 公式サイトで事前登録',
 };

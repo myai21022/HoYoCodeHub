@@ -404,6 +404,150 @@ const REWARD_TRANSLATIONS: RewardTranslation[] = [
     ja: 'フレイムウッドの木材',
     ko: '화염나무',
   },
+
+  // Honkai Impact 3rd (崩壞3rd)
+  {
+    pattern: /^Crystals?$/i,
+    'zh-Hant': '水晶',
+    'zh-CN': '水晶',
+    ja: '水晶',
+    ko: '수정',
+  },
+  {
+    pattern: /^Asterite$/i,
+    'zh-Hant': '星石',
+    'zh-CN': '星石',
+    ja: '星石',
+    ko: '성석',
+  },
+  {
+    pattern: /^Coins?$/i,
+    'zh-Hant': '金幣',
+    'zh-CN': '金币',
+    ja: 'コイン',
+    ko: '코인',
+  },
+  {
+    pattern: /^Stamina Potions?$/i,
+    'zh-Hant': '體力藥水',
+    'zh-CN': '体力药水',
+    ja: 'スタミナ回復薬',
+    ko: '체력 물약',
+  },
+  {
+    pattern: /^HOHO Vacation Tickets?$/i,
+    'zh-Hant': '吼吼休假券',
+    'zh-CN': '吼吼休假券',
+    ja: 'ホホバカンスチケット',
+    ko: '호호 휴가 티켓',
+  },
+  {
+    pattern: /^Sodas?$/i,
+    'zh-Hant': '汽水',
+    'zh-CN': '汽水',
+    ja: 'ソーダ',
+    ko: '소다',
+  },
+  {
+    pattern: /^Starless Rifts?$/i,
+    'zh-Hant': '無星裂隙',
+    'zh-CN': '无星裂隙',
+    ja: '星なき裂け目',
+    ko: '별 없는 틈',
+  },
+  {
+    pattern: /^Battlesuit Trial Card Options?$/i,
+    'zh-Hant': '角色體驗卡自選箱',
+    'zh-CN': '角色体验卡自选箱',
+    ja: '戦乙女お試しカード選択箱',
+    ko: '발키리 체험 카드 선택 상자',
+  },
+  {
+    pattern: /^SSS Trial Card Options?$/i,
+    'zh-Hant': 'SSS 試用卡自選箱',
+    'zh-CN': 'SSS 试用卡自选箱',
+    ja: 'SSSお試しカード選択箱',
+    ko: 'SSS 체험 카드 선택 상자',
+  },
+
+  // Tears of Themis (未定事件簿)
+  {
+    pattern: /^S-?Chips?$/i,
+    'zh-Hant': '未名晶片',
+    'zh-CN': '未名晶片',
+    ja: 'ステラウェハ',
+    ko: '미림 칩',
+  },
+  {
+    pattern: /^Stellin$/i,
+    'zh-Hant': '未名幣',
+    'zh-CN': '未名币',
+    ja: 'ステラコイン',
+    ko: '미림 달러',
+  },
+  {
+    pattern: /^Energy Drink Basic Packs?$/i,
+    'zh-Hant': '能量飲料普通裝',
+    'zh-CN': '能量饮料普通装',
+    ja: 'エナジードリンク・小',
+    ko: '에너지드링크 기본 패키지',
+  },
+  {
+    pattern: /^Energy Drink Family Packs?$/i,
+    'zh-Hant': '能量飲料分享裝',
+    'zh-CN': '能量饮料分享装',
+    ja: 'エナジードリンク・大',
+    ko: '에너지드링크 패밀리 패키지',
+  },
+  {
+    pattern: /^Oracle of Justice III$/i,
+    'zh-Hant': '法理之諭 III',
+    'zh-CN': '法理之谕 III',
+    ja: '法理の訓えIII',
+    ko: '법리적 훈계 III',
+  },
+  {
+    pattern: /^Potential Chips? III$/i,
+    'zh-Hant': '思維晶片 III',
+    'zh-CN': '思维晶片 III',
+    ja: '潜在チップIII',
+    ko: '잠재 칩 III',
+  },
+  {
+    pattern: /^Selection Chips? III$/i,
+    'zh-Hant': '印象晶片 III',
+    'zh-CN': '印象晶片 III',
+    ja: '選択チップIII',
+    ko: '선택 칩 III',
+  },
+  {
+    pattern: /^Skill Selection Bundles? I$/i,
+    'zh-Hant': '技能升級素材自選 I',
+    'zh-CN': '技能升级素材自选 I',
+    ja: 'スキル育成素材選択I',
+    ko: '스킬 육성 소재 선택 I',
+  },
+  {
+    pattern: /^Friendship Badges?$/i,
+    'zh-Hant': '友情徽章',
+    'zh-CN': '友情徽章',
+    ja: '友情バッジ',
+    ko: '우정 배지',
+  },
+  {
+    pattern: /^Tears of Themis\s*[-–—·]\s*Limited$/i,
+    'zh-Hant': '女神之淚·限時',
+    'zh-CN': '女神之泪·限时',
+    ja: '女神の涙・限定',
+    ko: '여신의 눈물·한정',
+  },
+  {
+    pattern: /^Tears of Themis$/i,
+    'zh-Hant': '女神之淚',
+    'zh-CN': '女神之泪',
+    ja: '女神の涙',
+    ko: '여신의 눈물',
+  },
 ];
 
 const PREMIUM_PATTERNS = [
@@ -442,7 +586,21 @@ const PREMIUM_PATTERNS = [
   /加密母带/,
   /暗号化マスターテープ/,
   /암호화된\s*마스터\s*테이프/,
+  /\bcrystals?\b/i,
+  /水晶/,
+  /수정/,
+  /\bs-?chips?\b/i,
+  /未名晶片/,
+  /ステラウェハ/,
+  /미림\s*칩/,
+  /tears\s*of\s*themis/i,
+  /女神之[淚泪]/,
+  /女神の涙/,
+  /여신의\s*눈물/,
 ];
+
+const NON_QTY_SUFFIX_RE = /\b(?:Type|Version|Part|Tier|Chapter|Level|Lv|Day|Rank)$/i;
+const YEAR_QTY_RE = /^20\d{2}$/;
 
 function resolveRewardScript(locale: Locale): RewardScript | null {
   switch (locale) {
@@ -462,7 +620,7 @@ function resolveRewardScript(locale: Locale): RewardScript | null {
 }
 
 /**
- * Split a normalized reward string like "Primogem ×60" into item name and qty.
+ * Split a normalized reward string like "Primogem ×60" or "S-Chip 60" into item name and qty.
  */
 export function splitReward(raw: string): { name: string; qty: string | null } {
   const cleaned = raw.trim().replace(/^and\s+/i, '');
@@ -477,6 +635,14 @@ export function splitReward(raw: string): { name: string; qty: string | null } {
   const reverse = cleaned.match(/^([\d,]+)\s*[×x]\s+(.+)$/i);
   if (reverse) {
     return { name: reverse[2].trim(), qty: reverse[1] };
+  }
+  const trailingNum = cleaned.match(/^([a-zA-Z][a-zA-Z0-9\s'’-]+?)\s+(\d[\d,]*)$/);
+  if (trailingNum) {
+    const candidateName = trailingNum[1].trim();
+    const candidateQty = trailingNum[2];
+    if (!NON_QTY_SUFFIX_RE.test(candidateName) && !YEAR_QTY_RE.test(candidateQty)) {
+      return { name: candidateName, qty: candidateQty };
+    }
   }
   return { name: cleaned, qty: null };
 }
@@ -502,10 +668,13 @@ export function localizeReward(raw: string, locale: Locale): string {
   return qty ? `${translated} ×${qty}` : translated;
 }
 
+const NON_PREMIUM_PATTERNS = [/lost\s*crystals?/i, /遺失晶塊/, /遗失晶块/, /유실된\s*수정/];
+
 /**
- * Return true if the reward represents a core pull/gacha currency across the 4 games.
+ * Return true if the reward represents a core pull/gacha currency across HoYoverse games.
  */
 export function isPremiumReward(raw: string): boolean {
+  if (NON_PREMIUM_PATTERNS.some((pattern) => pattern.test(raw))) return false;
   return PREMIUM_PATTERNS.some((pattern) => pattern.test(raw));
 }
 

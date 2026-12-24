@@ -138,7 +138,13 @@ export function MobileFilterSheet({
                     <span className="ios-list-row__left">
                       <img src={currentMeta.image} alt="" className="ios-list-row__game-img" />
                       <span className="ios-list-row__label">
-                        {t(locale, 'guideOpenPortal', { game: currentMeta.shortName[locale] })}
+                        {t(
+                          locale,
+                          currentMeta.redeemMode === 'in-game' || currentMeta.comingSoon
+                            ? 'guideOpenOfficialSite'
+                            : 'guideOpenPortal',
+                          { game: currentMeta.shortName[locale] }
+                        )}
                       </span>
                     </span>
                     <ArrowUpRight size={16} className="ios-list-row__chevron" />
