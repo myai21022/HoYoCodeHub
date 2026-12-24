@@ -2,6 +2,7 @@
 
 [繁體中文（香港・廣東話）](README.md) · [繁體中文（香港・書面語）](docs/README.zh-HK.md) · [繁體中文（台灣）](docs/README.zh-TW.md) · [简体中文](docs/README.zh-CN.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-hoyocodehub.flareup.cc.cd-c59b38?style=flat-square&logo=cloudflarepages&logoColor=white)](https://hoyocodehub.flareup.cc.cd/#/home)
 ![Version](https://img.shields.io/badge/version-v1.1.0-0071e3?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)
@@ -14,6 +15,7 @@
 一個參考 Apple 原生 App 質感打造嘅 **React 19 + Vite 8 + TypeScript + Motion v15** 靜態網站，幫你一站式睇晒 **7 款 HoYoverse 遊戲**嘅最新兌換碼同 **Discord 任務**獎勵！唔使開帳戶、唔使裝任何插件，內建 **GitHub Actions 每 3 小時自動同步管線**同 **Cloudflare Pages 邊緣地區偵測**，一開即用，搵碼、複製、打剔樣樣都咁順手。
 
 > [!TIP]
+> **線上 Demo**：[https://hoyocodehub.flareup.cc.cd/#/home](https://hoyocodehub.flareup.cc.cd/#/home) — 即開即用！
 > 呢份係主說明文件（香港廣東話版）。想睇書面語或者其他語言，直接撳頂部嗰條 7 語系切換列就得！
 
 ---

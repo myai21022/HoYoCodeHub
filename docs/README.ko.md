@@ -2,6 +2,7 @@
 
 # HoYoCodeHub — HoYoverse 리딤코드 & Discord 퀘스트 허브
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-hoyocodehub.flareup.cc.cd-c59b38?style=flat-square&logo=cloudflarepages&logoColor=white)](https://hoyocodehub.flareup.cc.cd/#/home)
 ![Version](https://img.shields.io/badge/Version-v1.1.0-17181c?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=17181c)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -13,6 +14,8 @@
 
 Apple 네이티브 앱의 인터랙션 감성을 참고해 설계한 **React 19 + Vite 8 + TypeScript + Motion v15** 정적 웹 앱입니다. HoYoverse의 **7개 게임** 공식 **리딤코드**와 **Discord 퀘스트**를 한곳에 모아 제공하며, **GitHub Actions 3시간 주기 자동 동기화 파이프라인**과 수동 덮어쓰기 규칙을 지원해 별도 서버나 CORS 문제 없이 **Cloudflare Pages**(엣지 IP 지역 감지 포함)에 손쉽게 배포할 수 있습니다.
 
+> **라이브 데모 (Live Demo)**: [https://hoyocodehub.flareup.cc.cd/#/home](https://hoyocodehub.flareup.cc.cd/#/home)
+>
 > 배포용 릴리스 번들(`v1.0.0`, `v1.1.0`)은 [GitHub Releases](https://github.com/myai21022/HoYoCodeHub/releases) 페이지에서 확인할 수 있습니다.
 
 ---

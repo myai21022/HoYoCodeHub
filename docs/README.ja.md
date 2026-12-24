@@ -2,6 +2,7 @@
 
 # HoYoCodeHub — HoYoverse 交換コード & Discord クエスト総合ハブ
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-hoyocodehub.flareup.cc.cd-c59b38?style=flat-square&logo=cloudflarepages&logoColor=white)](https://hoyocodehub.flareup.cc.cd/#/home)
 ![Version](https://img.shields.io/badge/Version-v1.1.0-17181c?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=17181c)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -13,6 +14,8 @@
 
 Apple ネイティブアプリに着想を得た操作感で設計された、**React 19 + Vite 8 + TypeScript + Motion v15** 製の静的 Web アプリです。HoYoverse の全 **7 タイトル** における公式**交換コード**と **Discord クエスト**を一元管理します。**GitHub Actions による 3 時間ごとの自動同期パイプライン**と手動オーバーライド機構を備えており、バックエンド不要・CORS 問題なしで **Cloudflare Pages**（エッジ IP 地域判定対応）へすぐにデプロイできます。
 
+> **ライブデモ（Live Demo）**: [https://hoyocodehub.flareup.cc.cd/#/home](https://hoyocodehub.flareup.cc.cd/#/home)
+>
 > リリースビルド（`v1.0.0` および `v1.1.0`）は [GitHub Releases](https://github.com/myai21022/HoYoCodeHub/releases) ページで公開されています。
 
 ---

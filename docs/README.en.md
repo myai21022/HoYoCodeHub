@@ -2,6 +2,7 @@
 
 # HoYoCodeHub — HoYoverse Redemption Codes & Discord Quests Hub
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-hoyocodehub.flareup.cc.cd-c59b38?style=flat-square&logo=cloudflarepages&logoColor=white)](https://hoyocodehub.flareup.cc.cd/#/home)
 ![Version](https://img.shields.io/badge/Version-v1.1.0-17181c?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react&logoColor=17181c)
 ![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)
@@ -13,6 +14,8 @@
 
 A static **React 19 + Vite 8 + TypeScript + Motion v15** web app crafted with Apple-inspired interaction polish. It aggregates official **redemption codes** and **Discord Quests** across all **7 HoYoverse titles**, powered by a **zero-server GitHub Actions pipeline** that syncs every 3 hours with manual override rules—no backend required, no CORS issues, and ready for instant deployment on **Cloudflare Pages** (with Edge IP geo-detection).
 
+> **Live Demo**: [https://hoyocodehub.flareup.cc.cd/#/home](https://hoyocodehub.flareup.cc.cd/#/home)
+>
 > Latest release builds are published on the [GitHub Releases](https://github.com/myai21022/HoYoCodeHub/releases) page (covering `v1.0.0` and `v1.1.0`).
 
 ---
