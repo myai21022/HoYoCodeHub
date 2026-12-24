@@ -3,7 +3,7 @@
 [繁體中文（香港・廣東話）](README.md) · [繁體中文（香港・書面語）](docs/README.zh-HK.md) · [繁體中文（台灣）](docs/README.zh-TW.md) · [简体中文](docs/README.zh-CN.md) · [English](docs/README.en.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-hoyocodehub.flareup.cc.cd-c59b38?style=flat-square&logo=cloudflarepages&logoColor=white)](https://hoyocodehub.flareup.cc.cd/#/home)
-![Version](https://img.shields.io/badge/version-v1.1.0-0071e3?style=flat-square)
+![Version](https://img.shields.io/badge/version-v1.1.1-0071e3?style=flat-square)
 ![React](https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?style=flat-square&logo=vite&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-7.1-3178c6?style=flat-square&logo=typescript&logoColor=white)
