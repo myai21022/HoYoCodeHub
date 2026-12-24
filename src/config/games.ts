@@ -721,7 +721,7 @@ export const GAMES: Record<GameId, GameMeta> = {
       ja: '水晶・星石・戦乙女補給の交換コード（ゲーム内引き換え専用）',
       ko: '수정, 성석 및 발키리 보급 리딤코드 (게임 내 교환 전용)',
     },
-    image: './assets/images/game-hi3.png',
+    image: './assets/images/game-hi3.png?v=2',
     accentLabel: {
       'yue-HK': '休伯利安緋紅',
       'zh-HK': '休伯利安緋紅',
@@ -839,7 +839,7 @@ export const GAMES: Record<GameId, GameMeta> = {
       ja: 'ステラ市ステラウェハ・ステラコイン・調査物資の交換コード',
       ko: '미림시 미림 칩, 미림 달러 및 변호사 조사 물자 리딤코드',
     },
-    image: './assets/images/game-tot.png',
+    image: './assets/images/game-tot.png?v=2',
     accentLabel: {
       'yue-HK': '律政玫瑰紅',
       'zh-HK': '律政玫瑰紅',
@@ -957,7 +957,7 @@ export const GAMES: Record<GameId, GameMeta> = {
       ja: '2027年春にグローバル配信予定。配信開始後に交換コードを自動追跡します',
       ko: '2027년 봄 글로벌 출시 예정 — 정식 출시 후 리딤코드를 자동 추적합니다',
     },
-    image: './assets/images/game-hna.png',
+    image: './assets/images/game-hna.png?v=2',
     accentLabel: {
       'yue-HK': '因緣星藍',
       'zh-HK': '因緣星藍',
