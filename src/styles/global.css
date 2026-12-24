@@ -122,21 +122,59 @@ a {
 }
 
 /* ==========================================================================
-   Header (Translucent Frosted Glass Bar)
+   Header (Progressive Feathered Glass Fade — Borderless)
    ========================================================================== */
 
 .site-header {
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--bg-glass);
-  backdrop-filter: blur(18px) saturate(165%);
-  -webkit-backdrop-filter: blur(18px) saturate(165%);
-  border-bottom: 1px solid var(--border-hairline);
-  transition: background-color var(--transition-theme), border-color var(--transition-theme);
+  background: transparent;
+  border-bottom: none;
+}
+
+.site-header::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -24px 0;
+  z-index: -2;
+  pointer-events: none;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.44) 80%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 56%,
+    rgba(0, 0, 0, 0.44) 80%,
+    transparent 100%
+  );
+}
+
+.site-header::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 -24px 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    var(--header-fade-top) 0%,
+    var(--header-fade-mid) 58%,
+    transparent 100%
+  );
+  transition: background var(--transition-theme);
 }
 
 .header-inner {
+  position: relative;
+  z-index: 1;
   min-height: 64px;
   display: flex;
   align-items: center;
@@ -1601,14 +1639,6 @@ a {
    Footer
    ========================================================================== */
 
-.site-footer {
-  border-top: 1px solid var(--border-hairline);
-  padding: 24px 0 36px;
-  color: var(--text-tertiary);
-  font-size: 0.79rem;
-  line-height: 1.55;
-}
-
 .footer-inner {
   display: flex;
   flex-wrap: wrap;
@@ -1872,6 +1902,23 @@ a {
   flex-direction: column;
 }
 
+.home-slide {
+  position: relative;
+  width: 100%;
+  padding: 56px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: background-color var(--transition-theme), border-color var(--transition-theme);
+}
+
+#home-disclaimer {
+  border-bottom: none;
+}
+
+.home-footer-snap {
+  background-color: var(--bg-section-alt);
+  transition: background-color var(--transition-theme);
+}
+
 @media (min-width: 860px) {
   html[data-page='home'],
   html[data-page='home'] body {
@@ -1884,7 +1931,8 @@ a {
   }
 
   .home-snap-scroller {
-    height: calc(100dvh - 64px);
+    height: 100dvh;
+    margin-top: -64px;
     overflow-y: auto;
     scroll-snap-type: y mandatory;
     scroll-behavior: smooth;
@@ -1895,6 +1943,7 @@ a {
 
   .home-slide {
     min-height: 100%;
+    padding: 88px 0 48px;
     scroll-snap-align: start;
     scroll-snap-stop: always;
     display: flex;
@@ -1904,14 +1953,6 @@ a {
   .home-footer-snap {
     scroll-snap-align: end;
   }
-}
-
-.home-slide {
-  position: relative;
-  width: 100%;
-  padding: 56px 0;
-  border-bottom: 1px solid var(--border-hairline);
-  transition: background-color var(--transition-theme), border-color var(--transition-theme);
 }
 
 .home-slide--hero {
@@ -2613,21 +2654,30 @@ a {
    ========================================================================== */
 
 .site-footer {
-  background-color: var(--bg-surface);
-  border-top: 1px solid var(--border-hairline);
-  padding: 40px 0 28px;
+  position: relative;
+  border-top: none;
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 68% 92% at 50% 100%, var(--accent-wash), transparent 72%),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--footer-grad-mid) 36%,
+      var(--footer-grad-end) 100%
+    );
+  padding: 76px 0 32px;
   color: var(--text-secondary);
   font-size: 0.84rem;
   line-height: 1.5;
-  transition: background-color var(--transition-theme), border-color var(--transition-theme);
+  transition: background var(--transition-theme), color var(--transition-theme);
 }
 
 .footer-grid {
   display: grid;
   grid-template-columns: minmax(220px, 1.4fr) repeat(3, minmax(120px, 1fr));
   gap: 28px 36px;
-  padding-bottom: 28px;
-  border-bottom: 1px solid var(--border-hairline);
+  padding-bottom: 24px;
+  border-bottom: none;
 }
 
 .footer-brand-col {
@@ -2735,7 +2785,7 @@ a {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 8px 24px;
-  padding-top: 20px;
+  padding-top: 16px;
   font-size: 0.76rem;
   color: var(--text-tertiary);
 }
@@ -3024,6 +3074,11 @@ a {
   }
 
   /* 1. Ultra-clean 52px Mobile Header */
+  .site-header::before,
+  .site-header::after {
+    inset: 0 0 -16px 0;
+  }
+
   .header-inner {
     min-height: 52px;
     padding-top: 2px;
@@ -3435,13 +3490,13 @@ a {
 
   /* 5. Compact 2-column Mobile Footer */
   .site-footer {
-    padding: 28px 0 22px;
+    padding: 52px 0 24px;
   }
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 20px 16px;
-    padding-bottom: 20px;
+    padding-bottom: 16px;
   }
 
   .footer-brand-col {

@@ -56,6 +56,10 @@ html[data-theme='light'] {
   --bg-surface-muted: #eeece5;
   --bg-surface-elevated: rgba(255, 255, 255, 0.88);
   --bg-glass: rgba(246, 245, 240, 0.78);
+  --header-fade-top: rgba(246, 245, 240, 0.94);
+  --header-fade-mid: rgba(246, 245, 240, 0.72);
+  --footer-grad-mid: rgba(235, 232, 223, 0.62);
+  --footer-grad-end: #e9e6dc;
   --bg-segment-track: rgba(24, 24, 27, 0.06);
   --bg-segment-thumb: #ffffff;
   --bg-code-box: #f4f2ec;
@@ -107,6 +111,10 @@ html[data-theme='dark'] {
   --bg-surface-muted: #222832;
   --bg-surface-elevated: rgba(26, 31, 39, 0.88);
   --bg-glass: rgba(18, 21, 26, 0.78);
+  --header-fade-top: rgba(18, 21, 26, 0.94);
+  --header-fade-mid: rgba(18, 21, 26, 0.72);
+  --footer-grad-mid: rgba(11, 13, 17, 0.68);
+  --footer-grad-end: #080a0d;
   --bg-segment-track: rgba(255, 255, 255, 0.07);
   --bg-segment-thumb: #2b323f;
   --bg-code-box: #14181f;
