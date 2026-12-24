@@ -24,13 +24,29 @@ import { formatDateShort } from '../utils/date';
 import { AnimatedNumber } from './AnimatedNumber';
 import { DiscordIcon } from './ActiveQuestBanner';
 import { Footer } from './Footer';
+import { HeroBentoDashboard } from './HeroBentoDashboard';
+import { HeroAmbientIcons, HeroIconMarquee } from './HeroIconShowcase';
 import { getOverallApiStatus, getQuestsApiStatus } from '../utils/apiStatus';
-import type { CodesDataset, GameFilter, GameId, Locale, QuestsDataset } from '../types';
+import type {
+  CodesDataset,
+  CompletedQuestsMap,
+  DiscordQuestEntry,
+  FlattenedCodeEntry,
+  GameFilter,
+  GameId,
+  Locale,
+  QuestsDataset,
+  RedeemedMap,
+} from '../types';
 
 interface HomePageProps {
   locale: Locale;
   dataset: CodesDataset | null;
   questsDataset: QuestsDataset | null;
+  allCodes: FlattenedCodeEntry[];
+  redeemed: RedeemedMap;
+  activeQuests: DiscordQuestEntry[];
+  completedQuests: CompletedQuestsMap;
   activeQuestsCount: number;
   expiredQuestsCount: number;
   activeTotals: Record<GameFilter, number>;
@@ -42,6 +58,7 @@ interface HomePageProps {
   onScrollerReady: (el: HTMLDivElement | null) => void;
   onSelectGameCodes: (game: GameFilter) => void;
   onOpenQuests: (game?: GameFilter) => void;
+  onCopyCode: (entry: FlattenedCodeEntry) => Promise<boolean>;
   onNavigateHome: (sectionId?: string) => void;
   onOpenGuide: () => void;
   onOpenBackup: () => void;
@@ -53,6 +70,10 @@ export function HomePage({
   locale,
   dataset,
   questsDataset,
+  allCodes,
+  redeemed,
+  activeQuests,
+  completedQuests,
   activeQuestsCount,
   expiredQuestsCount,
   activeTotals,
@@ -64,6 +85,7 @@ export function HomePage({
   onScrollerReady,
   onSelectGameCodes,
   onOpenQuests,
+  onCopyCode,
   onNavigateHome,
   onOpenGuide,
   onOpenBackup,
@@ -174,10 +196,11 @@ export function HomePage({
   return (
     <div ref={scrollerRef} className="home-snap-scroller">
       {/* ====================================================================
-          Slide 1: Full-Viewport Editorial Hero + 2x2 Four-Game Entry Grid
+          Slide 1: Full-Viewport Editorial Hero + Live Bento Dashboard + Marquee
           ==================================================================== */}
       <section id="home-hero" className="home-slide home-slide--hero">
-        <div className="container home-slide__inner">
+        <HeroAmbientIcons />
+        <div className="container home-slide__inner home-slide__inner--hero">
           <div className="home-hero-grid">
             <motion.div
               className="home-hero-copy"
@@ -249,60 +272,27 @@ export function HomePage({
               </div>
             </motion.div>
 
-            {/* 7-Game Quick Entry Grid */}
-            <div className="home-games-grid">
-              {GAME_ORDER.map((gameId, idx) => {
-                const game = GAMES[gameId];
-                const activeCount = activeTotals[gameId] ?? 0;
-                const unclaimedCount = unclaimedCounts[gameId] ?? 0;
-                const isComingSoon = Boolean(game.comingSoon && activeCount === 0);
-                return (
-                  <motion.button
-                    key={gameId}
-                    id={`home-card-${gameId}`}
-                    type="button"
-                    className={`home-game-card ${game.comingSoon ? 'home-game-card--coming-soon' : ''}`}
-                    data-card-game={gameId}
-                    onClick={() => onSelectGameCodes(gameId)}
-                    initial={{ opacity: 0, y: 20, scale: 0.97 }}
-                    animate={{ opacity: 1, y: 0, scale: 1 }}
-                    transition={{
-                      delay: 0.08 + idx * 0.05,
-                      duration: 0.44,
-                      ease: EASE_APPLE,
-                    }}
-                    whileHover={{ y: -4, scale: 1.015 }}
-                    whileTap={{ scale: 0.97 }}
-                  >
-                    <img src={game.image} alt={game.name[locale]} className="home-game-card__img" />
-                    <div className="home-game-card__meta">
-                      <span className="home-game-card__name">{game.name[locale]}</span>
-                      {isComingSoon ? (
-                        <div className="home-game-card__badges">
-                          <span className="home-game-card__badge">{t(locale, 'comingSoonBadge')}</span>
-                          <span className="home-game-card__sub">
-                            {t(locale, 'comingSoonLaunchTag')}
-                          </span>
-                        </div>
-                      ) : (
-                        <span className="home-game-card__badge">
-                          {t(
-                            locale,
-                            unclaimedCount < activeCount
-                              ? 'homeCardUnclaimedCount'
-                              : 'homeCardActiveCount',
-                            {
-                              count: unclaimedCount < activeCount ? unclaimedCount : activeCount,
-                            }
-                          )}
-                        </span>
-                      )}
-                    </div>
-                  </motion.button>
-                );
-              })}
-            </div>
+            {/* Interactive 3-Card Live Bento Dashboard */}
+            <HeroBentoDashboard
+              locale={locale}
+              allCodes={allCodes}
+              redeemed={redeemed}
+              activeTotals={activeTotals}
+              unclaimedCounts={unclaimedCounts}
+              activeQuests={activeQuests}
+              completedQuests={completedQuests}
+              onSelectGameCodes={onSelectGameCodes}
+              onOpenQuests={onOpenQuests}
+              onCopyCode={onCopyCode}
+            />
           </div>
+
+          <HeroIconMarquee
+            locale={locale}
+            activeTotals={activeTotals}
+            unclaimedCounts={unclaimedCounts}
+            onSelectGameCodes={onSelectGameCodes}
+          />
 
           <motion.button
             type="button"

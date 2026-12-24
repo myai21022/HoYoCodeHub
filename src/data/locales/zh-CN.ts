@@ -291,4 +291,17 @@ export const ZH_CN: TranslationDict = {
   questsErrorTitle: '暂时无法加载 Discord 任务数据',
   backupQuestsSummary: '已完成 Discord 任务',
   backupQuestsCount: '{count} 个任务',
+  // Codes Bento Dashboard
+  bentoProgressTitle: '领取进度与未领抽卡资源',
+  bentoClaimedProgress: '{claimed} / {total} 已领',
+  bentoAllClaimedTitle: '全部有效码已领齐！',
+  bentoAllClaimedDesc: '也可顺道完成进行中的 Discord 任务',
+  bentoUrgentTitle: '最新 / 即将到期',
+  bentoUrgentEmpty: '暂无未领取的有效码',
+  bentoQuestsTitle: '进行中 Discord 任务',
+  bentoQuestsActiveBadge: '{count} 进行中',
+  bentoQuestsCta: '前往任务',
+  bentoQuestsEmpty: '暂无进行中任务，可查看过往记录',
+  bentoCopyAria: '复制 {code}',
+  bentoQuestsAllDone: '进行中任务已全部完成',
 };

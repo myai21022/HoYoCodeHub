@@ -311,9 +311,10 @@ export default function App() {
     return { activeTotals: totals, unclaimedCounts: unclaimed, expiredTotals: expired };
   }, [allCodes, redeemed]);
 
-  const { activeQuestsCount, expiredQuestsCount, bannerQuests } = useMemo(() => {
+  const { activeQuests, activeQuestsCount, expiredQuestsCount, bannerQuests } = useMemo(() => {
     let active = 0;
     let expired = 0;
+    const activeList: DiscordQuestEntry[] = [];
     const banner: DiscordQuestEntry[] = [];
     for (const quest of allQuests) {
       if (quest.status === 'expired') {
@@ -321,11 +322,17 @@ export default function App() {
         continue;
       }
       active += 1;
+      activeList.push(quest);
       if (!completedQuests[quest.id] && (selectedGame === 'all' || quest.gameId === selectedGame)) {
         banner.push(quest);
       }
     }
-    return { activeQuestsCount: active, expiredQuestsCount: expired, bannerQuests: banner };
+    return {
+      activeQuests: activeList,
+      activeQuestsCount: active,
+      expiredQuestsCount: expired,
+      bannerQuests: banner,
+    };
   }, [allQuests, completedQuests, selectedGame]);
 
   const completedQuestsCount = useMemo(
@@ -559,6 +566,10 @@ export default function App() {
                   locale={locale}
                   dataset={dataset}
                   questsDataset={questsDataset}
+                  allCodes={allCodes}
+                  redeemed={redeemed}
+                  activeQuests={activeQuests}
+                  completedQuests={completedQuests}
                   activeQuestsCount={activeQuestsCount}
                   expiredQuestsCount={expiredQuestsCount}
                   activeTotals={activeTotals}
@@ -570,6 +581,7 @@ export default function App() {
                   onScrollerReady={handleScrollerReady}
                   onSelectGameCodes={handleSelectGameCodes}
                   onOpenQuests={handleOpenQuests}
+                  onCopyCode={handleCopyCode}
                   onNavigateHome={handleNavigateHome}
                   onOpenGuide={handleOpenGuide}
                   onOpenBackup={() => setBackupOpen(true)}

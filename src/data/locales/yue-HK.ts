@@ -289,6 +289,19 @@ export const YUE_HK = {
   questsErrorTitle: '暫時載入唔到 Discord 任務資料',
   backupQuestsSummary: '已完成 Discord 任務',
   backupQuestsCount: '{count} 個任務',
+  // Codes Bento Dashboard
+  bentoProgressTitle: '領取進度同未領抽卡資源',
+  bentoClaimedProgress: '{claimed} / {total} 已領',
+  bentoAllClaimedTitle: '全部有效碼領齊晒！',
+  bentoAllClaimedDesc: '仲可以順手解埋進行中 Discord 任務',
+  bentoUrgentTitle: '最新 / 就快過期',
+  bentoUrgentEmpty: '暫時冇未領取嘅有效碼',
+  bentoQuestsTitle: '進行中 Discord 任務',
+  bentoQuestsActiveBadge: '{count} 進行中',
+  bentoQuestsCta: '前往任務',
+  bentoQuestsEmpty: '暫時冇進行中任務，可睇過往紀錄',
+  bentoCopyAria: '複製 {code}',
+  bentoQuestsAllDone: '進行中任務全部做晒啦',
 } as const;
 
 export type TranslationKey = keyof typeof YUE_HK;

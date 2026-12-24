@@ -291,4 +291,17 @@ export const ZH_HK: TranslationDict = {
   questsErrorTitle: '暫時未能載入 Discord 任務資料',
   backupQuestsSummary: '已完成 Discord 任務',
   backupQuestsCount: '{count} 個任務',
+  // Codes Bento Dashboard
+  bentoProgressTitle: '領取進度與未領抽卡資源',
+  bentoClaimedProgress: '{claimed} / {total} 已領',
+  bentoAllClaimedTitle: '全部有效碼已領齊！',
+  bentoAllClaimedDesc: '可順道完成進行中的 Discord 任務',
+  bentoUrgentTitle: '最新 / 即將到期',
+  bentoUrgentEmpty: '暫無未領取的有效碼',
+  bentoQuestsTitle: '進行中 Discord 任務',
+  bentoQuestsActiveBadge: '{count} 進行中',
+  bentoQuestsCta: '前往任務',
+  bentoQuestsEmpty: '暫無進行中任務，可查閱過往紀錄',
+  bentoCopyAria: '複製 {code}',
+  bentoQuestsAllDone: '進行中任務已全部完成',
 };

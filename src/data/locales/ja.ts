@@ -298,4 +298,18 @@ export const JA: TranslationDict = {
   questsErrorTitle: 'クエストデータの読み込みに失敗しました',
   backupQuestsSummary: '完了済み Discord クエスト',
   backupQuestsCount: '{count}件',
+
+  // Home Bento Live Dashboard
+  bentoProgressTitle: '進捗と未受取のガチャ石',
+  bentoClaimedProgress: '{claimed} / {total}件 交換済み',
+  bentoAllClaimedTitle: 'すべての有効コードを交換済み！',
+  bentoAllClaimedDesc: '開催中の Discord クエストで追加報酬をチェック',
+  bentoUrgentTitle: '新着・まもなく終了',
+  bentoUrgentEmpty: '未交換の有効コードはありません',
+  bentoQuestsTitle: '開催中の Discord クエスト',
+  bentoQuestsActiveBadge: '{count}件開催中',
+  bentoQuestsCta: 'クエストを見る',
+  bentoQuestsEmpty: '現在開催中のクエストはありません。終了済みを確認',
+  bentoCopyAria: '{code} をコピー',
+  bentoQuestsAllDone: '開催中のクエストはすべて完了済み',
 };

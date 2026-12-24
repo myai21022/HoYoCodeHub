@@ -70,10 +70,15 @@ describe('locale dictionaries', () => {
     'questMarkDoneAria',
     'toastQuestCompleted',
     'backupQuestsCount',
+    'bentoProgressTitle',
+    'bentoClaimedProgress',
+    'bentoUrgentTitle',
+    'bentoQuestsTitle',
+    'bentoCopyAria',
   ];
 
-  it('keeps identical key sets (265 keys), non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
-    expect(baselineKeys).toHaveLength(265);
+  it('keeps identical key sets (277 keys), non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
+    expect(baselineKeys).toHaveLength(277);
     for (const requiredKey of requiredNewKeys) {
       expect(baselineKeys, `missing key ${requiredKey}`).toContain(requiredKey);
     }
@@ -96,6 +101,9 @@ describe('locale dictionaries', () => {
       expect(extractPlaceholders(dict.questMarkDoneAria), `${locale}.questMarkDoneAria`).toEqual(['{title}']);
       expect(extractPlaceholders(dict.toastQuestCompleted), `${locale}.toastQuestCompleted`).toEqual(['{title}']);
       expect(extractPlaceholders(dict.backupQuestsCount), `${locale}.backupQuestsCount`).toEqual(['{count}']);
+      expect(extractPlaceholders(dict.bentoClaimedProgress), `${locale}.bentoClaimedProgress`).toEqual(['{claimed}', '{total}']);
+      expect(extractPlaceholders(dict.bentoQuestsActiveBadge), `${locale}.bentoQuestsActiveBadge`).toEqual(['{count}']);
+      expect(extractPlaceholders(dict.bentoCopyAria), `${locale}.bentoCopyAria`).toEqual(['{code}']);
 
       for (const key of baselineKeys as Array<keyof TranslationDict>) {
         const value = dict[key];

@@ -298,4 +298,18 @@ export const KO: TranslationDict = {
   questsErrorTitle: '퀘스트 데이터를 불러올 수 없습니다',
   backupQuestsSummary: '완료한 Discord 퀘스트',
   backupQuestsCount: '{count}건',
+
+  // Home Bento Live Dashboard
+  bentoProgressTitle: '진행도 및 미수령 뽑기 재화',
+  bentoClaimedProgress: '{claimed} / {total}개 교환 완료',
+  bentoAllClaimedTitle: '모든 유효 코드 교환 완료!',
+  bentoAllClaimedDesc: '진행 중인 Discord 퀘스트에서 추가 보상을 확인하세요',
+  bentoUrgentTitle: '최신 및 마감 임박',
+  bentoUrgentEmpty: '남은 미교환 유효 코드가 없습니다',
+  bentoQuestsTitle: '진행 중인 Discord 퀘스트',
+  bentoQuestsActiveBadge: '{count}건 진행 중',
+  bentoQuestsCta: '퀘스트 보기',
+  bentoQuestsEmpty: '현재 진행 중인 퀘스트가 없습니다 — 종료된 목록 보기',
+  bentoCopyAria: '{code} 복사',
+  bentoQuestsAllDone: '진행 중인 모든 퀘스트 완료',
 };

@@ -1950,12 +1950,17 @@ a {
     align-items: center;
   }
 
+  .home-slide--hero {
+    padding: 78px 0 22px;
+  }
+
   .home-footer-snap {
     scroll-snap-align: end;
   }
 }
 
 .home-slide--hero {
+  overflow: hidden;
   background: radial-gradient(
       960px 540px at 14% 20%,
       var(--accent-soft),
@@ -1981,6 +1986,11 @@ a {
   gap: 36px;
 }
 
+.home-slide__inner--hero {
+  z-index: 1;
+  gap: 18px;
+}
+
 .home-eyebrow {
   display: inline-block;
   font-size: 0.75rem;
@@ -1994,9 +2004,9 @@ a {
 /* Slide 1: Hero */
 .home-hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.08fr);
   align-items: center;
-  gap: 52px;
+  gap: 40px;
 }
 
 .home-hero-title {
@@ -2195,7 +2205,7 @@ a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 8px;
+  margin-top: 0;
   padding: 8px 16px;
   border-radius: var(--radius-pill);
   border: 1px solid var(--border-hairline);
@@ -4713,5 +4723,812 @@ html[data-theme='dark'] .quest-card__stamp {
     animation: none;
   }
 }
+
+/* ==========================================================================
+   Hero Live Bento Dashboard & Floating Icon Showcase (v1.1.0)
+   ========================================================================== */
+
+.hero-bento {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+}
+
+.hero-bento__bottom {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  align-items: stretch;
+}
+
+.bento-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 17px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  min-width: 0;
+  overflow: hidden;
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.bento-card:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.bento-card__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.bento-card__title {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-secondary);
+  min-width: 0;
+}
+
+.bento-card__title--truncate span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bento-card__head-icon {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.bento-card__discord-icon {
+  color: var(--discord-accent);
+  flex-shrink: 0;
+}
+
+/* Card 1: Progress Ring & Live Currency Totals */
+.bento-progress-body {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.bento-ring-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+  min-width: 82px;
+}
+
+.bento-ring {
+  position: relative;
+  width: 72px;
+  height: 72px;
+  display: grid;
+  place-items: center;
+}
+
+.bento-ring__svg {
+  width: 72px;
+  height: 72px;
+  display: block;
+  transform: rotate(-90deg);
+}
+
+.bento-ring__track {
+  stroke: var(--bg-segment-track);
+}
+
+.bento-ring__arc {
+  stroke: var(--accent);
+  transition: stroke var(--transition-theme);
+}
+
+.bento-ring__arc--complete {
+  stroke: var(--status-success);
+}
+
+.bento-ring__pct {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.96rem;
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+}
+
+.bento-ring-col__caption {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  text-align: center;
+}
+
+.bento-currencies {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.bento-currency-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  background: var(--chip-accent-soft, var(--accent-soft));
+  color: var(--chip-accent, var(--accent-strong));
+  font-size: 0.78rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  min-width: 0;
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.bento-currency-chip:hover {
+  border-color: var(--chip-accent, var(--accent));
+  box-shadow: 0 6px 16px -8px var(--chip-accent, var(--accent));
+}
+
+.bento-currency-chip__icon {
+  width: 20px;
+  height: 20px;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+}
+
+.bento-currency-chip__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bento-all-claimed {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  background: var(--status-success-soft);
+  border: 1px solid color-mix(in srgb, var(--status-success) 24%, transparent);
+}
+
+.bento-all-claimed__icon {
+  color: var(--status-success);
+  flex-shrink: 0;
+}
+
+.bento-all-claimed__copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.bento-all-claimed__copy strong {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--status-success);
+  line-height: 1.25;
+}
+
+.bento-all-claimed__copy span {
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+/* Card 2: Urgent / Latest Quick-Copy Codes */
+.bento-urgent-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  min-width: 0;
+}
+
+.bento-urgent-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+  min-width: 0;
+  transition:
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.bento-urgent-row:hover {
+  border-color: var(--border-strong);
+  background: var(--bg-surface);
+}
+
+.bento-urgent-row__main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  min-width: 0;
+}
+
+.bento-urgent-row__icon {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 3px 8px -3px rgba(0, 0, 0, 0.24);
+}
+
+.bento-urgent-row__meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.bento-urgent-row__code-wrap {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.bento-urgent-row__code {
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bento-urgent-row__exp-icon {
+  color: var(--status-warning);
+  flex-shrink: 0;
+}
+
+.bento-urgent-row__reward {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bento-urgent-row__copy {
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    background-color var(--transition-fast);
+}
+
+.bento-urgent-row__copy:hover {
+  border-color: var(--accent);
+  color: var(--accent-strong);
+  background: var(--accent-soft);
+}
+
+.bento-urgent-row__copy--copied {
+  border-color: transparent;
+  background: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+.bento-copy-glyph {
+  display: grid;
+  place-items: center;
+}
+
+.bento-empty-state {
+  flex: 1;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 14px 8px;
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+  line-height: 1.45;
+}
+
+/* Card 3: Active Discord Quests Spotlight */
+.bento-quests-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--discord-accent-soft);
+  border: 1px solid var(--discord-border);
+  color: var(--discord-accent-strong);
+  font-size: 0.67rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.bento-quest-thumb {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 92px;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.bento-quest-thumb--fallback {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--chip-accent-soft, var(--discord-accent-soft)) 0%,
+    var(--bg-surface-muted) 100%
+  );
+}
+
+.bento-quest-thumb__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.bento-quest-thumb__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  box-shadow: 0 6px 14px -4px rgba(0, 0, 0, 0.28);
+}
+
+.bento-quest-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  margin-bottom: 9px;
+}
+
+.bento-quest-title {
+  font-size: 0.81rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.25;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bento-quest-sub {
+  font-size: 0.71rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.bento-quest-done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  width: fit-content;
+  margin-top: 3px;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--status-success-soft);
+  color: var(--status-success);
+  font-size: 0.65rem;
+  font-weight: 700;
+}
+
+.bento-quest-cta {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--discord-border);
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent-strong);
+  font-size: 0.76rem;
+  font-weight: 700;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.bento-quest-cta:hover {
+  background: var(--discord-accent);
+  border-color: var(--discord-accent);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Ambient Floating Game Icons Layer (Outer Edges / Corners Only)
+   ========================================================================== */
+
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.hero-ambient__item {
+  position: absolute;
+  will-change: transform;
+}
+
+.hero-ambient__float {
+  opacity: 0.12;
+  will-change: transform;
+  animation-name: hero-ambient-drift;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+html[data-theme='dark'] .hero-ambient__float {
+  opacity: 0.14;
+}
+
+.hero-ambient__img {
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  display: block;
+  user-select: none;
+}
+
+.hero-ambient__pos--tl { top: 9%; left: 1.5%; }
+.hero-ambient__pos--ml { top: 46%; left: -1%; }
+.hero-ambient__pos--bl { bottom: 13%; left: 2.2%; }
+.hero-ambient__pos--tr { top: 10%; right: 1.8%; }
+.hero-ambient__pos--mr { top: 48%; right: -1.2%; }
+.hero-ambient__pos--br { bottom: 15%; right: 2.6%; }
+.hero-ambient__pos--tc { top: 4%; left: 50%; }
+
+@keyframes hero-ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, -6px, 0) rotate(calc(var(--ambient-rot, 0deg) - 2deg));
+  }
+  50% {
+    transform: translate3d(0, 8px, 0) rotate(calc(var(--ambient-rot, 0deg) + 2.5deg));
+  }
+}
+
+/* ==========================================================================
+   Feathered Infinite Game Icon Marquee
+   ========================================================================== */
+
+.hero-marquee {
+  position: relative;
+  width: 100%;
+  padding: 50px 0 22px;
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+}
+
+.hero-marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: hero-marquee-scroll 36s linear infinite;
+}
+
+.hero-marquee__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.hero-marquee__slot {
+  flex-shrink: 0;
+  padding-right: 26px;
+}
+
+.hero-marquee__wave {
+  will-change: transform;
+  animation-duration: 4.8s;
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+}
+
+.hero-marquee__wave--even {
+  animation-name: hero-marquee-wave-even;
+}
+
+.hero-marquee__wave--odd {
+  animation-name: hero-marquee-wave-odd;
+}
+
+.hero-marquee:hover .hero-marquee__track,
+.hero-marquee:focus-within .hero-marquee__track,
+.hero-marquee:hover .hero-marquee__wave,
+.hero-marquee:focus-within .hero-marquee__wave {
+  animation-play-state: paused;
+}
+
+.hero-marquee__item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-marquee__slot:hover,
+.hero-marquee__slot:focus-within {
+  position: relative;
+  z-index: 4;
+}
+
+.hero-marquee__btn {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--radius-icon);
+  background: var(--bg-surface);
+  box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.25);
+  overflow: hidden;
+  display: block;
+  transition:
+    box-shadow var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.hero-marquee__item:hover .hero-marquee__btn,
+.hero-marquee__item:focus-within .hero-marquee__btn,
+.hero-marquee__item--active .hero-marquee__btn {
+  border-color: var(--chip-accent, var(--accent));
+  box-shadow:
+    0 14px 28px -8px color-mix(in srgb, var(--chip-accent, var(--accent)) 55%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--chip-accent, var(--accent)) 28%, transparent);
+}
+
+.hero-marquee__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  user-select: none;
+}
+
+.hero-marquee__tooltip {
+  position: absolute;
+  bottom: calc(100% + 16px);
+  left: 50%;
+  transform: translate(-50%, 6px) scale(0.95);
+  padding: 5px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-elevated);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.22);
+  color: var(--text-primary);
+  font-size: 0.72rem;
+  font-weight: 700;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 5;
+  transition:
+    opacity var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.hero-marquee__item:hover .hero-marquee__tooltip,
+.hero-marquee__item:focus-within .hero-marquee__tooltip,
+.hero-marquee__item--active .hero-marquee__tooltip {
+  opacity: 1;
+  transform: translate(-50%, 0) scale(1);
+}
+
+@keyframes hero-marquee-scroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes hero-marquee-wave-even {
+  0%,
+  100% {
+    transform: translate3d(0, -4px, 0);
+  }
+  50% {
+    transform: translate3d(0, 4px, 0);
+  }
+}
+
+@keyframes hero-marquee-wave-odd {
+  0%,
+  100% {
+    transform: translate3d(0, 4px, 0);
+  }
+  50% {
+    transform: translate3d(0, -4px, 0);
+  }
+}
+
+/* Responsive Hero Bento & Showcase */
+@media (max-width: 1020px) {
+  .hero-ambient__pos--ml,
+  .hero-ambient__pos--mr,
+  .hero-ambient__pos--tc {
+    display: none;
+  }
+
+  .hero-ambient__float {
+    opacity: 0.1;
+  }
+
+  html[data-theme='dark'] .hero-ambient__float {
+    opacity: 0.11;
+  }
+
+  .home-hero-grid {
+    gap: 28px;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-ambient__pos--bl,
+  .hero-ambient__pos--br {
+    display: none;
+  }
+
+  .hero-ambient__img {
+    transform: scale(0.75);
+  }
+
+  .bento-card {
+    padding: 14px;
+  }
+
+  .bento-progress-body {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .bento-ring-col {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero-bento__bottom {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-marquee {
+    padding: 46px 0 18px;
+  }
+
+  .hero-marquee__slot {
+    padding-right: 16px;
+  }
+
+  .hero-marquee__btn {
+    width: 46px;
+    height: 46px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-ambient__float {
+    animation: none;
+    transform: rotate(var(--ambient-rot, 0deg));
+  }
+
+  .hero-marquee {
+    mask-image: none;
+    -webkit-mask-image: none;
+    overflow: visible;
+    padding: 44px 0 16px;
+  }
+
+  .hero-marquee__track {
+    animation: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .hero-marquee__group {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .hero-marquee__group--dup,
+  .hero-marquee__slot--dup {
+    display: none;
+  }
+
+  .hero-marquee__slot {
+    padding-right: 0;
+  }
+
+  .hero-marquee__wave {
+    animation: none;
+  }
+}
+
 
 

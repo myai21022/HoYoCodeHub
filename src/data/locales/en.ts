@@ -299,4 +299,18 @@ export const EN: TranslationDict = {
   questsErrorTitle: 'Unable to load quest data',
   backupQuestsSummary: 'Completed Discord Quests',
   backupQuestsCount: '{count} quests',
+
+  // Home Bento Live Dashboard
+  bentoProgressTitle: 'Progress & Unclaimed Pulls',
+  bentoClaimedProgress: '{claimed} / {total} claimed',
+  bentoAllClaimedTitle: 'All Active Codes Claimed!',
+  bentoAllClaimedDesc: 'Check active Discord Quests for bonus rewards',
+  bentoUrgentTitle: 'Latest & Expiring Soon',
+  bentoUrgentEmpty: 'No unclaimed active codes left',
+  bentoQuestsTitle: 'Active Discord Quests',
+  bentoQuestsActiveBadge: '{count} live',
+  bentoQuestsCta: 'View Quests',
+  bentoQuestsEmpty: 'No live quests right now — browse archive',
+  bentoCopyAria: 'Copy {code}',
+  bentoQuestsAllDone: 'All live quests completed',
 };
