@@ -1805,16 +1805,37 @@ a {
 
 .header-nav__btn {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  padding: 6px 18px;
+  padding: 6px 15px;
   border-radius: var(--radius-pill);
   font-size: 0.84rem;
   font-weight: 600;
   white-space: nowrap;
   z-index: 1;
   transition: color var(--transition-fast);
+}
+
+.header-nav__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: var(--radius-pill);
+  font-size: 0.66rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent-strong);
+  border: 1px solid var(--discord-border);
 }
 
 .header-nav__btn:hover {
@@ -2319,7 +2340,7 @@ a {
 
 .home-api-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
@@ -2729,8 +2750,7 @@ a {
     gap: 32px;
   }
 
-  .home-features-grid,
-  .home-api-grid {
+  .home-features-grid {
     grid-template-columns: 1fr;
   }
 
@@ -2745,6 +2765,12 @@ a {
 
   .home-api-overall {
     align-items: flex-start;
+  }
+}
+
+@media (max-width: 780px) {
+  .home-api-grid {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -3700,8 +3726,16 @@ html[data-theme='dark'] .lang-popover {
   }
 
   .header-nav__btn {
-    padding: 6px 14px;
-    font-size: 0.82rem;
+    padding: 6px 11px;
+    font-size: 0.8rem;
+    gap: 4px;
+  }
+
+  .header-nav__badge {
+    min-width: 16px;
+    height: 15px;
+    padding: 0 4px;
+    font-size: 0.62rem;
   }
 
   .header-actions--desktop {
@@ -3724,4 +3758,905 @@ html[data-theme='dark'] .lang-popover {
     font-size: 0.78rem;
   }
 }
+
+/* ==========================================================================
+   Discord Quests Secondary Accent Integrations
+   ========================================================================== */
+
+/* Home Hero Clickable Quests Stat Pill */
+.home-stat-pill--link {
+  border: 1px solid var(--discord-border);
+  background: var(--discord-accent-soft);
+  padding: 4px 11px 4px 9px;
+  border-radius: var(--radius-pill);
+  color: var(--discord-accent-strong);
+  transition:
+    transform var(--transition-fast),
+    background-color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.home-stat-pill--link:hover {
+  border-color: var(--discord-accent);
+  transform: translateY(-1px);
+}
+
+.home-stat-pill--discord .home-stat-pill__val {
+  color: var(--discord-accent-strong);
+  font-size: 0.94rem;
+}
+
+.home-stat-pill--discord .home-stat-pill__label {
+  font-weight: 700;
+  color: var(--discord-accent-strong);
+}
+
+.home-stat-pill__discord-icon {
+  color: var(--discord-accent);
+  flex-shrink: 0;
+}
+
+.home-api-card--discord {
+  border-color: var(--discord-border);
+}
+
+.home-api-card__icon--discord {
+  color: var(--discord-accent);
+}
+
+/* Mobile Menu Sheet Discord Row Icon & Badge */
+.ios-list-row__icon--discord {
+  color: var(--discord-accent);
+  background: var(--discord-accent-soft);
+  border-color: var(--discord-border);
+}
+
+.ios-badge-discord {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 20px;
+  height: 19px;
+  padding: 0 6px;
+  border-radius: var(--radius-pill);
+  font-size: 0.68rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent-strong);
+  border: 1px solid var(--discord-border);
+}
+
+/* Backup Modal Completed Quests Summary Row */
+.backup-quests-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--discord-accent-soft);
+  border: 1px solid var(--discord-border);
+}
+
+.backup-quests-row__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.backup-quests-row__icon {
+  width: 22px;
+  height: 22px;
+  border-radius: var(--radius-icon);
+  display: grid;
+  place-items: center;
+  background: var(--discord-accent);
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.backup-quests-row__count {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--discord-accent-strong);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   Mobile 2-Segment Page Switcher (<= 640px only)
+   ========================================================================== */
+
+.mobile-page-switch {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .mobile-page-switch {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    margin-bottom: 10px;
+    border-radius: var(--radius-pill);
+    background: var(--bg-segment-track);
+    border: 1px solid var(--border-hairline);
+  }
+
+  .mobile-page-switch__btn {
+    position: relative;
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 34px;
+    padding: 0 12px;
+    border: none;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-secondary);
+    font-size: 0.82rem;
+    font-weight: 600;
+    white-space: nowrap;
+    z-index: 1;
+    transition: color var(--transition-fast);
+  }
+
+  .mobile-page-switch__btn--active {
+    color: var(--text-primary);
+    font-weight: 700;
+  }
+
+  .mobile-page-switch__pill {
+    position: absolute;
+    inset: 0;
+    border-radius: var(--radius-pill);
+    background: var(--bg-segment-thumb);
+    box-shadow: var(--shadow-thumb);
+    border: 1px solid var(--border-hairline);
+    z-index: -1;
+  }
+
+  .mobile-page-switch__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 17px;
+    padding: 0 5px;
+    border-radius: var(--radius-pill);
+    font-size: 0.65rem;
+    font-weight: 700;
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+    background: var(--discord-accent-soft);
+    color: var(--discord-accent-strong);
+    border: 1px solid var(--discord-border);
+  }
+}
+
+/* ==========================================================================
+   Active Discord Quest Banner (Codes Page)
+   ========================================================================== */
+
+.quest-banner-wrap {
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+
+.quest-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: var(--radius-md);
+  background: var(--discord-accent-soft);
+  border: 1px solid var(--discord-border);
+  transition: background-color var(--transition-theme), border-color var(--transition-theme);
+}
+
+.quest-banner__left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.quest-banner__icon {
+  width: 30px;
+  height: 30px;
+  border-radius: var(--radius-icon);
+  display: grid;
+  place-items: center;
+  background: var(--discord-accent);
+  color: #ffffff;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px -4px rgba(88, 101, 242, 0.55);
+}
+
+.quest-banner__text {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.38;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.quest-banner__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.quest-banner__cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 32px;
+  padding: 0 12px;
+  border: none;
+  border-radius: var(--radius-pill);
+  background: var(--discord-accent);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color var(--transition-fast);
+}
+
+.quest-banner__cta:hover {
+  background: var(--discord-accent-strong);
+}
+
+.quest-banner__dismiss {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast);
+}
+
+.quest-banner__dismiss:hover {
+  background: rgba(88, 101, 242, 0.14);
+  color: var(--text-primary);
+}
+
+/* ==========================================================================
+   Quests Page Layout, Context Strip & Filter Toolbar
+   ========================================================================== */
+
+/* Hide GameTabs' code-oriented context strip inside QuestsPage (replaced by .quests-context-strip) */
+.quests-page .game-tabs-wrapper .context-strip {
+  display: none;
+}
+
+.quests-context-strip__mark {
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent);
+}
+
+.quests-stat-value--discord {
+  color: var(--discord-accent-strong);
+}
+
+.quests-state-icon {
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent);
+}
+
+.quests-filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.quests-filter-bar__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quests-filter-bar__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.pill-toggle--discord {
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent-strong);
+  border-color: var(--discord-border);
+}
+
+.quests-filter-pills {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 7px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.quest-filter-pill {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-hairline);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: 0.79rem;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-xs);
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.quest-filter-pill:hover {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+}
+
+.quest-filter-pill--active {
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent-strong);
+  border-color: var(--discord-border);
+  font-weight: 700;
+}
+
+/* ==========================================================================
+   Quests Grid, Skeletons & QuestCard
+   ========================================================================== */
+
+.quests-grid,
+.quests-skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.quests-skeleton-card {
+  height: 380px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface) 0%,
+    var(--bg-surface-muted) 50%,
+    var(--bg-surface) 100%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-wave 1.6s ease-in-out infinite;
+  border: 1px solid var(--border-hairline);
+}
+
+.quest-card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition:
+    background-color var(--transition-theme),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    opacity 260ms ease;
+}
+
+.quest-card--active:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.quest-card--completed {
+  background: var(--bg-surface-muted);
+  opacity: 0.78;
+  box-shadow: var(--shadow-xs);
+}
+
+.quest-card--expired {
+  background: var(--bg-expired-surface);
+  box-shadow: none;
+  opacity: 0.88;
+}
+
+.quest-card--expired:hover {
+  opacity: 1;
+  border-color: var(--border-strong);
+}
+
+/* 16:9 Hero Banner */
+.quest-card__hero {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--bg-surface-muted);
+}
+
+.quest-card__hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quest-card--active:hover .quest-card__hero-img {
+  transform: scale(1.025);
+}
+
+.quest-card--expired .quest-card__hero-img {
+  filter: saturate(0.55) contrast(0.96);
+}
+
+.quest-card__hero-fallback {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(
+      360px 180px at 50% 45%,
+      var(--chip-accent-soft, var(--discord-accent-soft)),
+      transparent 75%
+    ),
+    var(--bg-surface-muted);
+}
+
+.quest-card__hero-emblem {
+  width: 68px;
+  height: 68px;
+  border-radius: var(--radius-icon);
+  object-fit: cover;
+  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.32);
+}
+
+.quest-card__hero-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 12, 16, 0.42) 0%,
+    rgba(10, 12, 16, 0.08) 38%,
+    transparent 62%
+  );
+}
+
+.quest-card__hero-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  z-index: 2;
+}
+
+.quest-card__game-chip {
+  background: rgba(255, 255, 255, 0.9);
+  color: #17181c;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+html[data-theme='dark'] .quest-card__game-chip {
+  background: rgba(20, 24, 31, 0.84);
+  color: #f1f3f5;
+}
+
+.quest-card__overlay-badge {
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
+}
+
+.quest-card__stamp {
+  background: rgba(255, 245, 245, 0.92);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+html[data-theme='dark'] .quest-card__stamp {
+  background: rgba(28, 20, 22, 0.86);
+}
+
+/* Body Content */
+.quest-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  padding: 16px 18px 14px;
+  flex: 1;
+}
+
+.quest-card__head {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.quest-card__title {
+  margin: 0;
+  font-size: 1.04rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.28;
+  color: var(--text-primary);
+}
+
+.quest-card__period {
+  font-size: 0.76rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.quest-tasks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.quest-task-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-surface-muted);
+  border: 1px solid var(--border-hairline);
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.quest-rewards {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.quest-reward-block {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-code-box);
+  border: 1px solid var(--border-hairline);
+}
+
+.quest-reward-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 8px;
+}
+
+.quest-reward-kind {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  font-size: 0.69rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quest-reward-kind--in-game-code {
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+.quest-reward-kind--orbs {
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent-strong);
+}
+
+.quest-reward-kind--collectible {
+  background: var(--status-success-soft);
+  color: var(--status-success);
+}
+
+.quest-reward-kind--other {
+  background: var(--bg-segment-track);
+  color: var(--text-secondary);
+}
+
+.quest-reward__name {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  min-width: 0;
+}
+
+.quest-nitro-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: var(--radius-pill);
+  background: var(--discord-accent-soft);
+  color: var(--discord-accent-strong);
+  border: 1px solid var(--discord-border);
+  font-size: 0.68rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.quest-details {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.quest-details__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: flex-start;
+  padding: 2px 0;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition: color var(--transition-fast);
+}
+
+.quest-details__toggle:hover {
+  color: var(--discord-accent-strong);
+}
+
+.quest-details__chevron {
+  display: inline-flex;
+  align-items: center;
+}
+
+.quest-details__panel-wrap {
+  overflow: hidden;
+}
+
+.quest-details__text {
+  margin: 4px 0 0;
+  padding: 9px 10px;
+  border-radius: var(--radius-xs);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  font-size: 0.75rem;
+  line-height: 1.52;
+  color: var(--text-secondary);
+  white-space: pre-line;
+  word-break: break-word;
+}
+
+.quest-meta-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: auto;
+}
+
+.quest-meta-notes__item {
+  font-size: 0.74rem;
+  color: var(--text-tertiary);
+  font-variant-numeric: tabular-nums;
+}
+
+.quest-per-account-hint {
+  margin: 0;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--text-tertiary);
+}
+
+/* Footer Actions */
+.quest-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 11px 18px 14px;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.quest-card__footer-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.quest-card__ended-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--text-tertiary);
+}
+
+.quest-card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  min-width: 0;
+}
+
+.quest-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--radius-pill);
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--transition-fast),
+    color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.quest-btn--discord {
+  background: var(--discord-accent);
+  color: #ffffff;
+  border: none;
+  box-shadow: 0 4px 12px -4px rgba(88, 101, 242, 0.5);
+}
+
+.quest-btn--discord:hover {
+  background: var(--discord-accent-strong);
+}
+
+.quest-card--completed .quest-btn--discord {
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-hairline);
+  box-shadow: none;
+}
+
+.quest-btn--secondary {
+  background: var(--bg-surface-muted);
+  color: var(--text-primary);
+  border: 1px solid var(--border-hairline);
+}
+
+.quest-btn--secondary:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent-strong);
+}
+
+/* Responsive Quests & Banner Breakpoints */
+@media (max-width: 780px) {
+  .quests-grid,
+  .quests-skeleton-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .quest-banner-wrap {
+    margin-bottom: 12px;
+  }
+
+  .quest-banner {
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    gap: 8px 10px;
+  }
+
+  .quest-banner__left {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .quest-banner__text {
+    font-size: 0.8rem;
+    white-space: normal;
+  }
+
+  .quest-banner__actions {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .quest-banner__cta {
+    height: 30px;
+    padding: 0 11px;
+    font-size: 0.76rem;
+  }
+
+  .quests-filter-bar {
+    gap: 9px;
+    margin-bottom: 14px;
+  }
+
+  .quests-filter-bar__top {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .quests-segmented {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .quests-filter-bar__controls {
+    flex: 0 0 auto;
+  }
+
+  .quests-search-desktop {
+    display: none;
+  }
+
+  .quests-hide-toggle {
+    height: 34px;
+    padding: 0 10px;
+    font-size: 0.76rem;
+  }
+
+  .quest-card__body {
+    padding: 14px 14px 12px;
+    gap: 10px;
+  }
+
+  .quest-card__footer {
+    padding: 10px 14px 12px;
+    gap: 8px;
+  }
+
+  .quest-btn {
+    height: 32px;
+    padding: 0 11px;
+    font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quests-skeleton-card {
+    animation: none;
+  }
+}
+
 

@@ -1,0 +1,5 @@
+{
+  "_comment": "手動補充、覆寫或強制下架 Discord 任務規則（最高優先權）。編輯並 push 此檔案會自動觸發 GitHub Actions 重新合併 public/data/quests.json。",
+  "addOrOverride": [],
+  "forceExpire": []
+}

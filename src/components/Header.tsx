@@ -21,6 +21,7 @@ interface HeaderProps {
   detectedCountry: string | null;
   theme: Theme;
   updatedAt: string | null;
+  activeQuestsCount: number;
   mobileSearchActive: boolean;
   onNavigatePage: (page: AppPage) => void;
   onSelectLocale: (next: Locale) => void;
@@ -39,6 +40,7 @@ export function Header({
   detectedCountry,
   theme,
   updatedAt,
+  activeQuestsCount,
   mobileSearchActive,
   onNavigatePage,
   onSelectLocale,
@@ -112,6 +114,26 @@ export function Header({
               />
             )}
             <span>{t(locale, 'navCodes')}</span>
+          </button>
+
+          <button
+            id="nav-quests"
+            type="button"
+            className={`header-nav__btn ${page === 'quests' ? 'header-nav__btn--active' : ''}`}
+            aria-current={page === 'quests' ? 'page' : undefined}
+            onClick={() => onNavigatePage('quests')}
+          >
+            {page === 'quests' && (
+              <motion.span
+                layoutId="navRoutePill"
+                className="header-nav__pill"
+                transition={SPRING_SNAPPY}
+              />
+            )}
+            <span>{t(locale, 'navQuests')}</span>
+            {activeQuestsCount > 0 && (
+              <span className="header-nav__badge">{activeQuestsCount}</span>
+            )}
           </button>
         </nav>
 

@@ -19,6 +19,7 @@ import { EASE_APPLE, SHEET_BACKDROP_VARIANTS, SHEET_SURFACE_VARIANTS, SPRING_SNA
 import { t } from '../data/i18n';
 import { getOverallApiStatus } from '../utils/apiStatus';
 import { formatDateShort } from '../utils/date';
+import { DiscordIcon } from './ActiveQuestBanner';
 import type { AppPage, CodesDataset, Locale, LocaleMode, Theme } from '../types';
 
 interface MobileMenuSheetProps {
@@ -29,6 +30,7 @@ interface MobileMenuSheetProps {
   detectedCountry: string | null;
   theme: Theme;
   dataset: CodesDataset | null;
+  activeQuestsCount: number;
   onClose: () => void;
   onToggleTheme: () => void;
   onSelectLocale: (next: Locale) => void;
@@ -46,6 +48,7 @@ export function MobileMenuSheet({
   detectedCountry,
   theme,
   dataset,
+  activeQuestsCount,
   onClose,
   onToggleTheme,
   onSelectLocale,
@@ -218,23 +221,81 @@ export function MobileMenuSheet({
 
                     <div className="ios-list-group">
                       <button
-                        id="mobile-menu-page"
+                        id="mobile-menu-page-home"
                         type="button"
-                        className="ios-list-row"
+                        aria-current={page === 'home' ? 'page' : undefined}
+                        className={`ios-list-row ${page === 'home' ? 'ios-list-row--selected' : ''}`}
                         onClick={() => {
                           onClose();
-                          onNavigatePage(page === 'codes' ? 'home' : 'codes');
+                          onNavigatePage('home');
                         }}
                       >
                         <span className="ios-list-row__left">
                           <span className="ios-list-row__icon" aria-hidden="true">
-                            {page === 'codes' ? <Home size={16} /> : <Ticket size={16} />}
+                            <Home size={16} />
                           </span>
-                          <span className="ios-list-row__label">
-                            {t(locale, page === 'codes' ? 'goHomeLabel' : 'goCodesLabel')}
-                          </span>
+                          <span className="ios-list-row__label">{t(locale, 'goHomeLabel')}</span>
                         </span>
-                        <ChevronRight size={16} className="ios-list-row__chevron" />
+                        <span className="ios-list-row__right">
+                          {page === 'home' ? (
+                            <Check size={16} strokeWidth={2.5} className="ios-list-row__check" />
+                          ) : (
+                            <ChevronRight size={16} className="ios-list-row__chevron" />
+                          )}
+                        </span>
+                      </button>
+
+                      <button
+                        id="mobile-menu-page-codes"
+                        type="button"
+                        aria-current={page === 'codes' ? 'page' : undefined}
+                        className={`ios-list-row ${page === 'codes' ? 'ios-list-row--selected' : ''}`}
+                        onClick={() => {
+                          onClose();
+                          onNavigatePage('codes');
+                        }}
+                      >
+                        <span className="ios-list-row__left">
+                          <span className="ios-list-row__icon" aria-hidden="true">
+                            <Ticket size={16} />
+                          </span>
+                          <span className="ios-list-row__label">{t(locale, 'goCodesLabel')}</span>
+                        </span>
+                        <span className="ios-list-row__right">
+                          {page === 'codes' ? (
+                            <Check size={16} strokeWidth={2.5} className="ios-list-row__check" />
+                          ) : (
+                            <ChevronRight size={16} className="ios-list-row__chevron" />
+                          )}
+                        </span>
+                      </button>
+
+                      <button
+                        id="mobile-menu-page-quests"
+                        type="button"
+                        aria-current={page === 'quests' ? 'page' : undefined}
+                        className={`ios-list-row ${page === 'quests' ? 'ios-list-row--selected' : ''}`}
+                        onClick={() => {
+                          onClose();
+                          onNavigatePage('quests');
+                        }}
+                      >
+                        <span className="ios-list-row__left">
+                          <span className="ios-list-row__icon ios-list-row__icon--discord" aria-hidden="true">
+                            <DiscordIcon size={16} />
+                          </span>
+                          <span className="ios-list-row__label">{t(locale, 'goQuestsLabel')}</span>
+                        </span>
+                        <span className="ios-list-row__right">
+                          {activeQuestsCount > 0 && (
+                            <span className="ios-badge-discord">{activeQuestsCount}</span>
+                          )}
+                          {page === 'quests' ? (
+                            <Check size={16} strokeWidth={2.5} className="ios-list-row__check" />
+                          ) : (
+                            <ChevronRight size={16} className="ios-list-row__chevron" />
+                          )}
+                        </span>
                       </button>
 
                       <button

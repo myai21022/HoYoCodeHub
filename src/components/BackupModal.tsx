@@ -4,15 +4,20 @@ import { Copy, Download, Trash2, Upload, X } from 'lucide-react';
 import { GAME_ORDER, GAMES } from '../config/games';
 import { SHEET_BACKDROP_VARIANTS, SHEET_SURFACE_VARIANTS, SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
+import { DiscordIcon } from './ActiveQuestBanner';
 import type { BackupPayload, GameId, Locale, RedeemedMap } from '../types';
 
 interface BackupModalProps {
   open: boolean;
   locale: Locale;
   redeemed: RedeemedMap;
+  completedQuestsCount: number;
   onClose: () => void;
   onCreatePayload: () => BackupPayload;
-  onImport: (jsonText: string, mode: 'merge' | 'replace') => { ok: boolean; count: number };
+  onImport: (
+    jsonText: string,
+    mode: 'merge' | 'replace'
+  ) => { ok: boolean; count: number; questCount?: number };
   onClearGame: (gameId: GameId) => void;
   onClearAll: () => void;
   onNotify: (kind: 'success' | 'warning' | 'info', message: string) => void;
@@ -22,6 +27,7 @@ export function BackupModal({
   open,
   locale,
   redeemed,
+  completedQuestsCount,
   onClose,
   onCreatePayload,
   onImport,
@@ -83,7 +89,12 @@ export function BackupModal({
     const res = onImport(raw, importMode);
     if (res.ok) {
       setPasteText('');
-      onNotify('success', t(locale, 'toastBackupImported', { count: res.count }));
+      const base = t(locale, 'toastBackupImported', { count: res.count });
+      const msg =
+        res.questCount && res.questCount > 0
+          ? `${base} · ${t(locale, 'backupQuestsCount', { count: res.questCount })}`
+          : base;
+      onNotify('success', msg);
     } else {
       onNotify('warning', t(locale, 'toastBackupError'));
     }
@@ -177,6 +188,17 @@ export function BackupModal({
                       </div>
                     );
                   })}
+                </div>
+                <div className="backup-quests-row">
+                  <span className="backup-quests-row__name">
+                    <span className="backup-quests-row__icon" aria-hidden="true">
+                      <DiscordIcon size={14} />
+                    </span>
+                    <span>{t(locale, 'backupQuestsSummary')}</span>
+                  </span>
+                  <span className="backup-quests-row__count">
+                    {t(locale, 'backupQuestsCount', { count: completedQuestsCount })}
+                  </span>
                 </div>
               </div>
 

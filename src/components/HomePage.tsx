@@ -22,13 +22,17 @@ import { EASE_APPLE, SPRING_FLUID, SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
 import { formatDateShort } from '../utils/date';
 import { AnimatedNumber } from './AnimatedNumber';
+import { DiscordIcon } from './ActiveQuestBanner';
 import { Footer } from './Footer';
-import { getOverallApiStatus } from '../utils/apiStatus';
-import type { CodesDataset, GameFilter, GameId, Locale } from '../types';
+import { getOverallApiStatus, getQuestsApiStatus } from '../utils/apiStatus';
+import type { CodesDataset, GameFilter, GameId, Locale, QuestsDataset } from '../types';
 
 interface HomePageProps {
   locale: Locale;
   dataset: CodesDataset | null;
+  questsDataset: QuestsDataset | null;
+  activeQuestsCount: number;
+  expiredQuestsCount: number;
   activeTotals: Record<GameFilter, number>;
   unclaimedCounts: Record<GameFilter, number>;
   expiredTotals: Record<GameId, number>;
@@ -37,6 +41,7 @@ interface HomePageProps {
   onActiveSlideChange: (slideIndex: number) => void;
   onScrollerReady: (el: HTMLDivElement | null) => void;
   onSelectGameCodes: (game: GameFilter) => void;
+  onOpenQuests: (game?: GameFilter) => void;
   onNavigateHome: (sectionId?: string) => void;
   onOpenGuide: () => void;
   onOpenBackup: () => void;
@@ -47,6 +52,9 @@ const SLIDE_IDS = ['home-hero', 'home-about', 'home-api', 'home-disclaimer'] as 
 export function HomePage({
   locale,
   dataset,
+  questsDataset,
+  activeQuestsCount,
+  expiredQuestsCount,
   activeTotals,
   unclaimedCounts,
   expiredTotals,
@@ -55,6 +63,7 @@ export function HomePage({
   onActiveSlideChange,
   onScrollerReady,
   onSelectGameCodes,
+  onOpenQuests,
   onNavigateHome,
   onOpenGuide,
   onOpenBackup,
@@ -131,6 +140,9 @@ export function HomePage({
   const hoyoDetail = dataset?.sourceDetails?.['hoyo-codes'];
   const hoyoverseDetail = dataset?.sourceDetails?.['hoyoverse-api'];
   const manualDetail = dataset?.sourceDetails?.manual;
+  const questsApiStatus = getQuestsApiStatus(questsDataset);
+  const questDetail = questsDataset?.sourceDetails?.discordquest;
+  const questManualDetail = questsDataset?.sourceDetails?.manual;
 
   const overallLabel =
     overallStatus === 'ok'
@@ -221,6 +233,19 @@ export function HomePage({
                   <Clock size={14} strokeWidth={2.2} className="home-stat-pill__icon" />
                   <span className="home-stat-pill__label">{t(locale, 'homeStatInterval')}</span>
                 </div>
+                <span className="home-stat-divider" aria-hidden="true" />
+                <button
+                  id="home-stat-quests"
+                  type="button"
+                  className="home-stat-pill home-stat-pill--link home-stat-pill--discord"
+                  onClick={() => onOpenQuests('all')}
+                >
+                  <DiscordIcon size={14} className="home-stat-pill__discord-icon" />
+                  <span className="home-stat-pill__val">
+                    <AnimatedNumber value={activeQuestsCount} />
+                  </span>
+                  <span className="home-stat-pill__label">{t(locale, 'homeStatQuests')}</span>
+                </button>
               </div>
             </motion.div>
 
@@ -514,19 +539,63 @@ export function HomePage({
               </div>
             </motion.div>
 
+            {/* Discord Quests */}
+            <motion.div
+              className="home-api-card home-api-card--discord"
+              initial={false}
+              animate={isRevealed(2) ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
+              transition={{ delay: isRevealed(2) ? 0.2 : 0, duration: 0.42, ease: EASE_APPLE }}
+            >
+              <div className="home-api-card__top">
+                <div className="home-api-card__title-group">
+                  <DiscordIcon size={18} className="home-api-card__icon home-api-card__icon--discord" />
+                  <div>
+                    <h3 className="home-api-card__title">{t(locale, 'apiSourceQuestsTitle')}</h3>
+                    <span className="home-api-card__host">api.discordquest.com · aamiaa</span>
+                  </div>
+                </div>
+                <span className={`api-status-badge api-status-badge--${questsApiStatus}`}>
+                  <span className="status-dot" aria-hidden="true" />
+                  <span>{formatStatusBadge(questsApiStatus)}</span>
+                </span>
+              </div>
+              <p className="home-api-card__desc">{t(locale, 'apiSourceQuestsDesc')}</p>
+              <div className="home-api-metrics">
+                <div>
+                  <span className="home-api-metrics__label">{t(locale, 'apiQuestsTracked')}</span>
+                  <span className="home-api-metrics__val">
+                    {t(locale, 'apiQuestsActiveSummary', {
+                      active: activeQuestsCount,
+                      expired: expiredQuestsCount,
+                    })}
+                  </span>
+                </div>
+                <div>
+                  <span className="home-api-metrics__label">{t(locale, 'apiAvgLatency')}</span>
+                  <span className="home-api-metrics__val">
+                    {questDetail?.latencyMs != null
+                      ? `${questDetail.latencyMs} ms`
+                      : t(locale, 'apiLatencyUnknown')}
+                  </span>
+                </div>
+              </div>
+            </motion.div>
+
             {/* manual overrides */}
             <motion.div
               className="home-api-card"
               initial={false}
               animate={isRevealed(2) ? { opacity: 1, y: 0 } : { opacity: 0, y: 22 }}
-              transition={{ delay: isRevealed(2) ? 0.22 : 0, duration: 0.42, ease: EASE_APPLE }}
+              transition={{ delay: isRevealed(2) ? 0.26 : 0, duration: 0.42, ease: EASE_APPLE }}
             >
               <div className="home-api-card__top">
                 <div className="home-api-card__title-group">
                   <SlidersHorizontal size={18} strokeWidth={2.1} className="home-api-card__icon" />
                   <div>
                     <h3 className="home-api-card__title">{t(locale, 'apiSourceManualTitle')}</h3>
-                    <span className="home-api-card__host">data/manual-codes.json</span>
+                    <span className="home-api-card__host">
+                      data/manual-codes.json · data/manual-quests.json
+                    </span>
                   </div>
                 </div>
                 <span className="api-status-badge api-status-badge--priority">
@@ -540,7 +609,7 @@ export function HomePage({
                   <span className="home-api-metrics__label">{t(locale, 'apiActiveNode')}</span>
                   <span className="home-api-metrics__val">
                     {t(locale, 'apiManualOverridesCount', {
-                      count: manualDetail?.overrideCount ?? 0,
+                      count: (manualDetail?.overrideCount ?? 0) + (questManualDetail?.overrideCount ?? 0),
                     })}
                   </span>
                 </div>
@@ -548,7 +617,9 @@ export function HomePage({
                   <span className="home-api-metrics__label">forceExpire</span>
                   <span className="home-api-metrics__val">
                     {t(locale, 'apiManualExpireCount', {
-                      count: manualDetail?.forceExpireCount ?? 0,
+                      count:
+                        (manualDetail?.forceExpireCount ?? 0) +
+                        (questManualDetail?.forceExpireCount ?? 0),
                     })}
                   </span>
                 </div>
@@ -690,6 +761,7 @@ export function HomePage({
           dataset={dataset}
           onNavigateHome={onNavigateHome}
           onSelectGameCodes={onSelectGameCodes}
+          onOpenQuests={() => onOpenQuests('all')}
           onOpenGuide={onOpenGuide}
           onOpenBackup={onOpenBackup}
         />

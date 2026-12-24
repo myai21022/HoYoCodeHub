@@ -1,0 +1,892 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-24T09:54:35.234Z",
+  "sourceStatus": {
+    "discordquest": "ok",
+    "aamiaa": "ok"
+  },
+  "sourceDetails": {
+    "discordquest": {
+      "status": "ok",
+      "endpoint": "https://api.discordquest.com/api/quests",
+      "totalCatalogCount": 1422,
+      "hoyoMatchedCount": 19,
+      "latencyMs": 546
+    },
+    "aamiaa": {
+      "status": "ok",
+      "endpoint": "https://raw.githubusercontent.com/aamiaa/discord-api-diff/refs/heads/main/quests.json",
+      "totalCatalogCount": 1377,
+      "hoyoMatchedCount": 19,
+      "latencyMs": 309
+    },
+    "manual": {
+      "overrideCount": 0,
+      "forceExpireCount": 0
+    }
+  },
+  "quests": [
+    {
+      "id": "1575022747086626938",
+      "gameId": "genshin",
+      "title": "Genshin Impact Version 7.3",
+      "gameTitle": "Genshin Impact",
+      "publisher": "HoYoverse",
+      "status": "active",
+      "startsAt": "2026-12-16T04:00:00.000Z",
+      "expiresAt": "2026-12-30T15:59:00.000Z",
+      "rewardsExpireAt": "2027-01-29T15:59:00.000Z",
+      "discordUrl": "https://discord.com/quests/1575022747086626938",
+      "ctaUrl": "https://hoyo.link/GTTiyDiwP",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1575022747086626938/1577193692740059267.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_XBOX",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "In-game Reward Bundle",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1575022747086626938/1576986052256604264.jpg",
+          "isVideoAsset": false,
+          "redemptionLink": "https://genshin.hoyoverse.com/gift",
+          "redemptionInstructions": "After obtaining the Genshin Impact redemption code, visit the code redemption page on the official Genshin Impact website (https://genshin.hoyoverse.com/gift), log in to your game account, and enter the redemption code as prompted. The rewards will be sent to you via in-game mail.",
+          "expiresAt": "2027-01-29T15:59:00.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1557221926944899082",
+      "gameId": "petit-planet",
+      "title": "Petit Planet Official Launch",
+      "gameTitle": "Petit Planet",
+      "publisher": "HoYoverse",
+      "status": "active",
+      "startsAt": "2026-12-04T17:00:00.000Z",
+      "expiresAt": "2027-01-01T01:00:00.000Z",
+      "rewardsExpireAt": "2027-01-31T01:00:00.000Z",
+      "discordUrl": "https://discord.com/quests/1557221926944899082",
+      "ctaUrl": "https://hoyo.link/TfThzIDP7",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1557221926944899082/1574250766758314004.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "orbs",
+          "name": "700 Orbs",
+          "orbQuantity": 700,
+          "premiumOrbQuantity": 840,
+          "assetUrl": null,
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": "2027-01-31T01:00:00.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1570625271126818867",
+      "gameId": "petit-planet",
+      "title": "Petit Planet Official Launch",
+      "gameTitle": "Petit Planet",
+      "publisher": "HoYoverse",
+      "status": "active",
+      "startsAt": "2026-12-04T17:00:00.000Z",
+      "expiresAt": "2027-01-01T01:00:00.000Z",
+      "rewardsExpireAt": "2027-01-31T01:00:00.000Z",
+      "discordUrl": "https://discord.com/quests/1570625271126818867",
+      "ctaUrl": "https://hoyo.link/TfThzIDP7",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1570625271126818867/1574251427738550272.jpg",
+      "tasks": [
+        {
+          "type": "WATCH_VIDEO_ON_MOBILE",
+          "targetSeconds": 59
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "collectible",
+          "name": "Petit Planet: Oumuamua",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1570625271126818867/1578107992648192070.mp4",
+          "isVideoAsset": true,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": "2027-03-01T01:00:00.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1575505398306185350",
+      "gameId": "zzz",
+      "title": "Zenless Zone Zero Ver.3.4",
+      "gameTitle": "Zenless Zone Zero",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2026-12-02T18:00:00.000Z",
+      "expiresAt": "2026-12-17T01:00:00.000Z",
+      "rewardsExpireAt": "2027-01-16T01:00:00.000Z",
+      "discordUrl": "https://discord.com/quests/1575505398306185350",
+      "ctaUrl": "https://zenless.hoyoverse.com/ua?utm_source=discord&utm_medium=discord_ua&utm_campaign=ZZZ-JP-PC-X-new-Discord-260617&hoyotrace_channel=discord_channel",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1575505398306185350/1575506696573423726.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_XBOX",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "orbs",
+          "name": "700 Orbs",
+          "orbQuantity": 700,
+          "premiumOrbQuantity": 840,
+          "assetUrl": null,
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": "2027-01-16T01:00:00.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1565599842900643881",
+      "gameId": "hsr",
+      "title": "Honkai: Star Rail",
+      "gameTitle": "Honkai: Star Rail",
+      "publisher": "COGNOSPHERE PTE. LTD.",
+      "status": "expired",
+      "startsAt": "2026-11-11T03:00:00.000Z",
+      "expiresAt": "2026-12-02T02:59:00.000Z",
+      "rewardsExpireAt": "2027-01-01T02:59:00.000Z",
+      "discordUrl": "https://discord.com/quests/1565599842900643881",
+      "ctaUrl": "https://hsr.onelink.me/LXRY?pid=OPT_SNS&c=v47HSRDiscordQuest&af_adset=OPTv47&af_dp=honkaistarrail%3A%2F%2F&af_ios_url=https%3A%2F%2Foig.hoyoverse.com%2Fhkrpgoversea%2F&af_android_url=https%3A%2F%2Foig.hoyoverse.com%2Fhsr_android%2F&af_web_dp=https%3A%2F%2Fhsr.hoyoverse.com%3Futm_source%3DOPT%26utm_medium%3DOPT_Discord%26utm_campaign%3Dv47HSRDiscordQuest&is_retargeting=true&af_reengagement_window=lifetime",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1565599842900643881/1567259873735876678.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V4.7 Quest Bundle",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1565599842900643881/1567667195654316084.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "How to Redeem:\nVisit the official Honkai: Star Rail website's redemption page (https://hsr.hoyoverse.com/gift), log in to your game account, and follow the instructions to enter the code. Once redeemed, the rewards will be sent via in-game mail.\n\nReward Contents: Stellar Jade ×30, Credit ×20,000, Lost Gold Fragment ×4, Condensed Aether ×5, Traveler's Guide ×3.\n\nNote: Rewards are limited. Rewards will be distributed in the order that the redemption codes are claimed after completing the quest, on a first-come, first-served basis.\n\n* The redemption code will expire on 2026/12/21 11:00:00 (UTC+8). We highly recommend redeeming it as soon as possible.",
+          "expiresAt": "2027-01-01T02:59:00.000Z",
+          "inGameItems": [
+            "Stellar Jade ×30",
+            "Credit ×20,000",
+            "Lost Gold Fragment ×4",
+            "Condensed Aether ×5",
+            "Traveler's Guide ×3"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1533684751905456289",
+      "gameId": "zzz",
+      "title": "Zenless Zone Zero Ver.3.1",
+      "gameTitle": "Zenless Zone Zero",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2026-08-07T17:00:00.000Z",
+      "expiresAt": "2026-08-22T00:00:00.000Z",
+      "rewardsExpireAt": "2026-09-21T00:00:00.000Z",
+      "discordUrl": "https://discord.com/quests/1533684751905456289",
+      "ctaUrl": "https://zenless.hoyoverse.com/ua?utm_source=discord&utm_medium=discord_ua&utm_campaign=ZZZ-JP-PC-X-new-Discord-260617&hoyotrace_channel=discord_channel",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1533684751905456289/1534757582441419064.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_XBOX",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "orbs",
+          "name": "700 Orbs",
+          "orbQuantity": 700,
+          "premiumOrbQuantity": 840,
+          "assetUrl": null,
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": "2026-09-21T00:00:00.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1533983564327030865",
+      "gameId": "genshin",
+      "title": "Genshin Impact Version 7.0",
+      "gameTitle": "Genshin Impact",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2026-08-12T16:00:00.000Z",
+      "expiresAt": "2026-08-20T06:59:00.000Z",
+      "rewardsExpireAt": "2026-09-19T06:59:00.000Z",
+      "discordUrl": "https://discord.com/quests/1533983564327030865",
+      "ctaUrl": "https://hoyo.link/4hHaqFWr7",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1533983564327030865/1533990042723418253.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_XBOX",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "In-game Reward Bundle",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1533983564327030865/1534589848269361202.jpg",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "After obtaining the Genshin Impact redemption code, visit the code redemption page on the official Genshin Impact website (https://genshin.hoyoverse.com/gift), log in to your game account, and enter the redemption code as prompted. The rewards will be sent to you via in-game mail.",
+          "expiresAt": "2026-09-19T06:59:00.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1515997340522123424",
+      "gameId": "zzz",
+      "title": "Zenless Zone Zero Version 3.0",
+      "gameTitle": "Zenless Zone Zero",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2026-06-17T17:00:00.000Z",
+      "expiresAt": "2026-06-24T00:00:00.000Z",
+      "rewardsExpireAt": "2026-07-24T00:00:00.000Z",
+      "discordUrl": "https://discord.com/quests/1515997340522123424",
+      "ctaUrl": "https://zenless.hoyoverse.com/ua?utm_source=discord&utm_medium=discord_ua&utm_campaign=ZZZ-JP-PC-X-new-Discord-260617&hoyotrace_channel=discord_channel",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1515997340522123424/1516001087331635251.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_XBOX",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "orbs",
+          "name": "700 Orbs",
+          "orbQuantity": 700,
+          "premiumOrbQuantity": 840,
+          "assetUrl": null,
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": "2026-07-24T00:00:00.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1495642756264103977",
+      "gameId": "genshin",
+      "title": "Genshin Impact: Song of the Welkin Moon \"Luna VI\"",
+      "gameTitle": "Genshin Impact",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2026-04-29T17:00:00.000Z",
+      "expiresAt": "2026-05-06T00:00:59.000Z",
+      "rewardsExpireAt": "2026-06-05T00:00:59.000Z",
+      "discordUrl": "https://discord.com/quests/1495642756264103977",
+      "ctaUrl": "https://genshin.hoyoverse.com/ua/pc-landing/?utm_source=discord_ua_JP&utm_medium=discord_ua_stage1&utm_campaign=GS-JP-PC-X-new-Discord-260429&hoyotrace_channel=discord_channel",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1495642756264103977/1495897700699344906.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_XBOX",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "orbs",
+          "name": "700 Orbs",
+          "orbQuantity": 700,
+          "premiumOrbQuantity": null,
+          "assetUrl": null,
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": "2026-06-05T00:00:59.000Z",
+          "inGameItems": []
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1493494335877156935",
+      "gameId": "hsr",
+      "title": "Honkai: Star Rail",
+      "gameTitle": "Honkai: Star Rail",
+      "publisher": "COGNOSPHERE PTE. LTD.",
+      "status": "expired",
+      "startsAt": "2026-04-22T03:00:00.000Z",
+      "expiresAt": "2026-05-01T00:00:59.000Z",
+      "rewardsExpireAt": "2026-05-20T23:00:59.000Z",
+      "discordUrl": "https://discord.com/quests/1493494335877156935",
+      "ctaUrl": "https://hoyo.link/49WFMy7R8",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1493494335877156935/1493707324907327650.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V4.2 Quest Bundle",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1493494335877156935/1493708763541143582.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "How to redeem:  Visit the code redemption page on the official website of Honkai: Star Rail (https://hsr.hoyoverse.com/gift).  Log in to your game account and follow the instructions to input the code.  Once redeemed, you will receive the Bundle through the in-game mail system.   Redemption Code Content: Stellar Jade ×30*, Credit ×20,000, Lost Gold Fragment ×4, Condensed Aether ×5, Traveler's Guide ×3.   *Rewards are limited to 900,000 redemption codes. The redemption code will expire on 2026/05/20 11:00:00 (UTC+8).",
+          "expiresAt": "2026-05-20T23:00:59.000Z",
+          "inGameItems": [
+            "Stellar Jade ×30",
+            "Credit ×20,000",
+            "Lost Gold Fragment ×4",
+            "Condensed Aether ×5",
+            "Traveler's Guide ×3"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1432798014786764871",
+      "gameId": "hsr",
+      "title": "Honkai: Star Rail",
+      "gameTitle": "Honkai: Star Rail",
+      "publisher": "COGNOSPHERE PTE. LTD.",
+      "status": "expired",
+      "startsAt": "2025-11-05T03:00:46.000Z",
+      "expiresAt": "2025-11-12T00:00:46.000Z",
+      "rewardsExpireAt": "2025-12-12T00:00:46.000Z",
+      "discordUrl": "https://discord.com/quests/1432798014786764871",
+      "ctaUrl": "https://hoyo.link/ULR8QuyPH",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1432798014786764871/1432829179979890749.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V3.7 Quest Bundle",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1432798014786764871/1432834723838951595.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "How to redeem:\nVisit the code redemption page on the official website of Honkai: Star Rail (https://hsr.hoyoverse.com/gift). Log in to your game account and follow the instructions to input the code. Once redeemed, you will receive the Bundle through the in-game mail system.\n\nRedemption Code Content: Stellar Jade ×30*, Credit ×20,000, Lost Gold Fragment ×4, Condensed Aether ×5, Traveler's Guide ×3.\n\n* Rewards are limited to 750,000 and will be available exclusively to the first 750,000 Trailblazers who successfully complete the Quest. The distribution of rewards will be based on when the codes were redeemed after completing the task, and they will be distributed on a first-come, first-served basis.\n\n* The redemption code will expire on 2025/12/3 11:00:00 (UTC+8). We highly recommend redeeming it as soon as possible.",
+          "expiresAt": "2025-12-12T00:00:46.000Z",
+          "inGameItems": [
+            "Stellar Jade ×30",
+            "Credit ×20,000",
+            "Lost Gold Fragment ×4",
+            "Condensed Aether ×5",
+            "Traveler's Guide ×3"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1390424138509717524",
+      "gameId": "hsr",
+      "title": "Honkai: Star Rail",
+      "gameTitle": "Honkai: Star Rail",
+      "publisher": "COGNOSPHERE PTE. LTD",
+      "status": "expired",
+      "startsAt": "2025-07-11T04:00:00.000Z",
+      "expiresAt": "2025-07-18T03:59:00.000Z",
+      "rewardsExpireAt": "2025-08-17T03:59:00.000Z",
+      "discordUrl": "https://discord.com/quests/1390424138509717524",
+      "ctaUrl": "https://hoyo.link/xcy7dYgU9",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1390424138509717524/4dd9779e-c1b1-4432-aaaa-097f8fcc9e29.png",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V3.4 Quest Bundle",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1390424138509717524/5c727b84-cc26-4d70-b44f-39dfbfc97ba7.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "How to redeem:\nVisit the code redemption page on the official website of [Honkai: Star Rail](https://hsr.hoyoverse.com/gift). \n\nLog in to your game account and follow the instructions to input the code. Once redeemed, you will receive the Bundle through the in-game mail system.\nRedemption Code Content: Stellar Jade ×30*, Credit ×20,000, Lost Gold Fragment ×4, Condensed Aether ×5, Traveler's Guide ×3.\n\n**Rewards are limited to 750,000 and will be available exclusively to the first 750,000 Trailblazers who successfully complete the Quest.**\n\n The distribution of rewards will be based on when the codes were redeemed after completing the stream task, and they will be distributed on a first-come, first-served basis.\n\n**The redemption code will expire on 2025/7/31 00:00:00 (UTC+8)**. We highly recommend redeeming it as soon as possible.",
+          "expiresAt": "2025-08-17T03:59:00.000Z",
+          "inGameItems": [
+            "Stellar Jade ×30",
+            "Credit ×20,000",
+            "Lost Gold Fragment ×4",
+            "Condensed Aether ×5",
+            "Traveler's Guide ×3"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1379229787574374460",
+      "gameId": "zzz",
+      "title": "V2.0",
+      "gameTitle": "Zenless Zone Zero",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2025-06-06T17:00:00.000Z",
+      "expiresAt": "2025-06-12T23:00:00.000Z",
+      "rewardsExpireAt": "2025-07-12T23:00:00.000Z",
+      "discordUrl": "https://discord.com/quests/1379229787574374460",
+      "ctaUrl": "https://hoyo.link/9SOkFFAL",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1379229787574374460/hero.jpg",
+      "tasks": [
+        {
+          "type": "PLAY_ON_DESKTOP",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_XBOX",
+          "targetSeconds": 900
+        },
+        {
+          "type": "PLAY_ON_PLAYSTATION",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V2.0 Quest Reward",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1379229787574374460/reward.jpg",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "(1) Redemption Code Usage and Restrictions\n\na. The eligible servers for using the Zenless Zone Zero redemption code: America; Asia; Europe; TW, HK, MO\n\nb. How to Redeem:\n\nLog in to Zenless Zone Zero, click the menu button in the top-left of the in-game screen, head to \"More\" > \"Redemption Code,\" and follow the onscreen prompts to enter your redemption code. Your bundle will be sent to your in-game \"Mail.\"\n\n*Mail and Redemption Code functions will be unlocked during the Prologue \"Business x Strangeness x Justness.\"\n\n\n(2) Redemption Code Contents\n\nPolychrome ×30, Denny ×20,000, Senior Investigator Log ×2, W-Engine Energy Module ×3, Bangboo System Widget ×2\n\n*Note: Polychrome rewards are limited to 300,000 recipients. Only the first 300,000 Proxies to complete the Quest will receive the reward. The time of completion will be determined based on when the bundle code is redeemed after completing the play quest. First come, first served.\n\n**The redemption code will expire on 2025/07/12 12:00:00 (UTC+8). Please redeem the code as soon as possible.",
+          "expiresAt": "2025-07-12T23:00:00.000Z",
+          "inGameItems": [
+            "Polychrome ×30",
+            "Denny ×20,000",
+            "Senior Investigator Log ×2",
+            "W-Engine Energy Module ×3",
+            "Bangboo System Widget ×2"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1324541122890170488",
+      "gameId": "genshin",
+      "title": "V5.3",
+      "gameTitle": "Genshin Impact",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2025-01-08T18:00:00.000Z",
+      "expiresAt": "2025-01-16T01:00:00.000Z",
+      "rewardsExpireAt": "2025-02-14T07:59:00.000Z",
+      "discordUrl": "https://discord.com/quests/1324541122890170488",
+      "ctaUrl": "https://hoyo.link/2a1lFBAL",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1324541122890170488/hero.png",
+      "tasks": [
+        {
+          "type": "STREAM_ON_DESKTOP",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V5.3 Quest Bundle",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1324541122890170488/reward.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "The V5.3 Quest Bundle contains Primogems ×30, Mora ×20,000, Sanctifying Unction ×4, Mystic Enhancement Ore ×5, and Hero's Wit ×3. *Bundles are limited in quantity. First come, first served!\nRedemption Method: Please visit the Genshin Impact official website's \"Redemption Page,\" log in to your game account, and then enter the redemption code as prompted. You will receive the bundle via in-game mail. The redemption code will expire on February 8, 2025 at 00:00 (UTC+8). This event is subject to Genshin Impact's Terms of Service and Privacy Policy. View the \"Help Center article\" for the full terms.",
+          "expiresAt": "2025-02-14T07:59:00.000Z",
+          "inGameItems": [
+            "Primogem ×30",
+            "Mora ×20,000",
+            "Sanctifying Unction ×4",
+            "Mystic Enhancement Ore ×5",
+            "Hero's Wit ×3"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1280648686736638006",
+      "gameId": "hsr",
+      "title": "V2.5",
+      "gameTitle": "Honkai: Star Rail",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2024-09-10T17:00:00.000Z",
+      "expiresAt": "2024-09-17T23:59:59.000Z",
+      "rewardsExpireAt": null,
+      "discordUrl": "https://discord.com/quests/1280648686736638006",
+      "ctaUrl": null,
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1280648686736638006/hero.png",
+      "tasks": [],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V2.5 Bundle + Stellar Jade x30",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1280648686736638006/reward.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": null,
+          "inGameItems": [
+            "Stellar Jade ×30"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1275119152989732895",
+      "gameId": "genshin",
+      "title": "V5.0",
+      "gameTitle": "Genshin Impact",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2024-08-28T17:00:00.000Z",
+      "expiresAt": "2024-09-04T23:59:59.000Z",
+      "rewardsExpireAt": null,
+      "discordUrl": "https://discord.com/quests/1275119152989732895",
+      "ctaUrl": null,
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1275119152989732895/hero.png",
+      "tasks": [],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V5.0 Bundle + Primogems x30",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1275119152989732895/reward.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": null,
+          "inGameItems": [
+            "Primogem ×30"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1255209496771563600",
+      "gameId": "zzz",
+      "title": "ZZZ Version 1.0",
+      "gameTitle": "Zenless Zone Zero",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2024-07-08T17:00:00.000Z",
+      "expiresAt": "2024-07-15T23:59:59.000Z",
+      "rewardsExpireAt": null,
+      "discordUrl": "https://discord.com/quests/1255209496771563600",
+      "ctaUrl": null,
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1255209496771563600/hero.jpg",
+      "tasks": [],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "Version 1.0 Quest Bundle + Polychrome x30",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1255209496771563600/reward.jpg",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": null,
+          "inGameItems": [
+            "Polychrome ×30"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1232852290197655573",
+      "gameId": "hsr",
+      "title": "V2.2",
+      "gameTitle": "Honkai Star Rail",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2024-05-08T17:00:00.000Z",
+      "expiresAt": "2024-05-21T23:59:59.000Z",
+      "rewardsExpireAt": "2024-06-05T16:00:00.000Z",
+      "discordUrl": "https://discord.com/quests/1232852290197655573",
+      "ctaUrl": "https://hsr.hoyoverse.com/?utm_source=sns&utm_medium=discord",
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1232852290197655573/hero.jpg",
+      "tasks": [
+        {
+          "type": "STREAM_ON_DESKTOP",
+          "targetSeconds": 900
+        }
+      ],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V2.2 Bundle + Stellar Jade x30",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1232852290197655573/reward.jpg",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": "Redemption Code Content: Stellar Jade ×30, Credit ×20,000, Lost Gold Fragment ×4, Condensed Aether ×5, Traveler's Guide ×3. The Stellar Jade rewards are limited to 300,000 and will be available exclusively to the first 300,000 Trailblazers who successfully complete the Quest. To redeem your rewards, please visit the official website of Honkai: Star Rail through the [Redemption Page](https://hsr.hoyoverse.com/gift). Once there, log in to your account, select the correct server, enter the redemption code, and click the \"Redeem\" button. Once the redemption is successful, the rewards will be sent to you via in-game mail. Remember to log in to the game to claim them. The redemption code will expire on 2024/06/06 0:00:00 (UTC+8). We highly recommend redeeming it as soon as possible. The Terms of Service and Privacy Policy of Discord, as well as the Terms of Service and Privacy Policy of HoYoverse Account, are applicable to this event. You should fully understand and abide by the aforementioned agreements before engaging in the event.",
+          "expiresAt": "2024-06-05T16:00:00.000Z",
+          "inGameItems": [
+            "Stellar Jade ×30",
+            "Credit ×20,000",
+            "Lost Gold Fragment ×4",
+            "Condensed Aether ×5",
+            "Traveler's Guide ×3"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    },
+    {
+      "id": "1227767407154561034",
+      "gameId": "genshin",
+      "title": "V4.6",
+      "gameTitle": "Genshin Impact",
+      "publisher": "HoYoverse",
+      "status": "expired",
+      "startsAt": "2024-04-18T17:00:00.000Z",
+      "expiresAt": "2024-05-07T23:59:59.000Z",
+      "rewardsExpireAt": null,
+      "discordUrl": "https://discord.com/quests/1227767407154561034",
+      "ctaUrl": null,
+      "heroImageUrl": "https://cdn.discordapp.com/quests/1227767407154561034/hero.svg",
+      "tasks": [],
+      "rewards": [
+        {
+          "kind": "in-game-code",
+          "name": "V4.6 Bundle + Primogems x30",
+          "orbQuantity": null,
+          "premiumOrbQuantity": null,
+          "assetUrl": "https://cdn.discordapp.com/quests/1227767407154561034/reward.png",
+          "isVideoAsset": false,
+          "redemptionLink": null,
+          "redemptionInstructions": null,
+          "expiresAt": null,
+          "inGameItems": [
+            "Primogem ×30"
+          ]
+        }
+      ],
+      "sources": [
+        "aamiaa",
+        "discordquest"
+      ],
+      "firstSeenAt": "2026-12-24T09:54:35.234Z",
+      "note": null
+    }
+  ]
+}

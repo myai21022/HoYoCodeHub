@@ -1,4 +1,4 @@
-name: Sync HoYoverse Codes
+name: Sync HoYoverse Codes & Quests
 
 on:
   schedule:
@@ -8,8 +8,11 @@ on:
   push:
     paths:
       - 'data/manual-codes.json'
+      - 'data/manual-quests.json'
       - 'scripts/sync-codes.mjs'
+      - 'scripts/sync-quests.mjs'
       - 'scripts/lib/merge-codes.mjs'
+      - 'scripts/lib/merge-quests.mjs'
 
 permissions:
   contents: write
@@ -33,14 +36,17 @@ jobs:
       - name: Run redemption code sync
         run: node scripts/sync-codes.mjs
 
-      - name: Commit and push updated codes
+      - name: Run Discord Quests sync
+        run: node scripts/sync-quests.mjs
+
+      - name: Commit and push updated data
         run: |
-          if git diff --quiet public/data/codes.json; then
-            echo "No changes to public/data/codes.json — skipping commit."
+          if git diff --quiet public/data/codes.json public/data/quests.json; then
+            echo "No changes to public/data/codes.json or public/data/quests.json — skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/codes.json
-          git commit -m "chore(data): sync HoYoverse redemption codes"
+          git add public/data/codes.json public/data/quests.json
+          git commit -m "chore(data): sync HoYoverse codes and Discord Quests"
           git push

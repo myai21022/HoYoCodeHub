@@ -57,10 +57,23 @@ describe('locale dictionaries', () => {
     'comingSoonEmptyTitle',
     'comingSoonEmptyDesc',
     'comingSoonCta',
+    'navQuests',
+    'apiSourceQuestsTitle',
+    'apiQuestsActiveSummary',
+    'questBannerSingle',
+    'questBannerMulti',
+    'questBannerGameMulti',
+    'questsTitle',
+    'questNitroBonus',
+    'questTaskWatch',
+    'questOpenDiscord',
+    'questMarkDoneAria',
+    'toastQuestCompleted',
+    'backupQuestsCount',
   ];
 
-  it('keeps identical key sets (200 keys), non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
-    expect(baselineKeys).toHaveLength(200);
+  it('keeps identical key sets (265 keys), non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
+    expect(baselineKeys).toHaveLength(265);
     for (const requiredKey of requiredNewKeys) {
       expect(baselineKeys, `missing key ${requiredKey}`).toContain(requiredKey);
     }
@@ -69,10 +82,20 @@ describe('locale dictionaries', () => {
       const dict = LOCALE_DICTS[locale];
       expect(Object.keys(dict).sort(), `keys for ${locale}`).toEqual(baselineKeys);
       expect(dict.comingSoonShort, `${locale}.comingSoonShort`).toBe('2027');
+      expect(dict.apiSourceQuestsTitle, `${locale}.apiSourceQuestsTitle`).toBe('Discord Quests');
       expect(extractPlaceholders(dict.toastCopiedOpenPortal), `${locale}.toastCopiedOpenPortal`).toEqual(['{code}']);
       expect(extractPlaceholders(dict.guideOpenOfficialSite), `${locale}.guideOpenOfficialSite`).toEqual(['{game}']);
       expect(extractPlaceholders(dict.comingSoonEmptyTitle), `${locale}.comingSoonEmptyTitle`).toEqual(['{game}']);
       expect(extractPlaceholders(dict.comingSoonCta), `${locale}.comingSoonCta`).toEqual(['{game}']);
+      expect(extractPlaceholders(dict.apiQuestsActiveSummary), `${locale}.apiQuestsActiveSummary`).toEqual(['{active}', '{expired}']);
+      expect(extractPlaceholders(dict.questBannerSingle), `${locale}.questBannerSingle`).toEqual(['{game}', '{title}']);
+      expect(extractPlaceholders(dict.questBannerMulti), `${locale}.questBannerMulti`).toEqual(['{count}']);
+      expect(extractPlaceholders(dict.questBannerGameMulti), `${locale}.questBannerGameMulti`).toEqual(['{count}', '{game}']);
+      expect(extractPlaceholders(dict.questNitroBonus), `${locale}.questNitroBonus`).toEqual(['{orbs}']);
+      expect(extractPlaceholders(dict.questTaskWatch), `${locale}.questTaskWatch`).toEqual(['{duration}']);
+      expect(extractPlaceholders(dict.questMarkDoneAria), `${locale}.questMarkDoneAria`).toEqual(['{title}']);
+      expect(extractPlaceholders(dict.toastQuestCompleted), `${locale}.toastQuestCompleted`).toEqual(['{title}']);
+      expect(extractPlaceholders(dict.backupQuestsCount), `${locale}.backupQuestsCount`).toEqual(['{count}']);
 
       for (const key of baselineKeys as Array<keyof TranslationDict>) {
         const value = dict[key];
@@ -97,23 +120,27 @@ describe('locale dictionaries', () => {
     expect(yueAll).toContain('嘅');
     expect(yueAll).toContain('冇');
     expect(yueAll).toContain('唔');
+    expect(yueAll).toContain('睇片');
 
     const zhHkAll = Object.values(ZH_HK).join('\n');
     expect(zhHkAll).toContain('網絡');
     expect(zhHkAll).toContain('私隱');
     expect(zhHkAll).toContain('帳戶');
-    expect(zhHkAll).not.toMatch(/[嘅冇唔]/);
+    expect(zhHkAll).toContain('影片');
+    expect(zhHkAll).not.toMatch(/[嘅冇唔喺咗佢睇搵]/);
 
     const zhTwAll = Object.values(ZH_TW).join('\n');
     expect(zhTwAll).toContain('網路');
     expect(zhTwAll).toContain('隱私');
     expect(zhTwAll).toContain('帳號');
+    expect(zhTwAll).toContain('影片');
 
     const zhCnAll = Object.values(ZH_CN).join('\n');
     expect(zhCnAll).toContain('兑换码');
     expect(zhCnAll).toContain('网络');
     expect(zhCnAll).toContain('隐私');
     expect(zhCnAll).toContain('账号');
+    expect(zhCnAll).toContain('视频');
   });
 });
 

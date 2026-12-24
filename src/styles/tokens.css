@@ -87,6 +87,12 @@ html[data-theme='light'] {
   --status-expired: hsl(0, 48%, 44%);
   --status-expired-soft: hsla(0, 48%, 46%, 0.09);
 
+  /* Discord Quests secondary accent (keeps main canvas strictly neutral) */
+  --discord-accent: #5865f2;
+  --discord-accent-strong: #4752c4;
+  --discord-accent-soft: rgba(88, 101, 242, 0.11);
+  --discord-border: rgba(88, 101, 242, 0.24);
+
   /* Paper grain texture overlay opacity */
   --grain-opacity: 0.028;
   --shimmer-color: rgba(255, 255, 255, 0.65);
@@ -131,6 +137,12 @@ html[data-theme='dark'] {
   --status-warning-soft: hsla(36, 88%, 58%, 0.16);
   --status-expired: hsl(0, 56%, 64%);
   --status-expired-soft: hsla(0, 56%, 64%, 0.14);
+
+  /* Discord Quests secondary accent (keeps dark charcoal canvas neutral) */
+  --discord-accent: #7984f5;
+  --discord-accent-strong: #8e98f8;
+  --discord-accent-soft: rgba(121, 132, 245, 0.16);
+  --discord-border: rgba(121, 132, 245, 0.28);
 
   --grain-opacity: 0.02;
   --shimmer-color: rgba(255, 255, 255, 0.11);

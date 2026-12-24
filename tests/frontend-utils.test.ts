@@ -2,7 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { buildRedeemUrl, makeCodeKey } from '../src/config/games';
 import { extractPremiumAmount, isPremiumReward, localizeReward } from '../src/data/rewards';
 import { validateBackupJson } from '../src/hooks/useRedeemed';
-import type { Locale } from '../src/types';
+import type { Locale, QuestsDataset } from '../src/types';
+import { getQuestsApiStatus } from '../src/utils/apiStatus';
 import { buildRouteHash, parseRouteHash } from '../src/utils/routing';
 
 const ALL_LOCALES: readonly Locale[] = [
@@ -289,6 +290,43 @@ describe('frontend utility helpers', () => {
       'tot:TOTGIFT': '2026-12-23T02:20:00.000Z',
       'hna:HNAGIFT': '2026-12-23T02:30:00.000Z',
     });
+    expect(wrapped && 'completedQuests' in wrapped).toBe(false);
+
+    const withQuests = validateBackupJson(
+      JSON.stringify({
+        app: 'HoYoCodeHub',
+        version: 1,
+        exportedAt: '2026-12-24T00:00:00.000Z',
+        redeemed: {
+          'genshin:GENSHINGIFT': '2026-12-24T01:00:00.000Z',
+        },
+        completedQuests: {
+          ' 13579 ': '2026-12-24T02:00:00.000Z',
+          '': '2026-12-24T03:00:00.000Z',
+          '   ': '2026-12-24T04:00:00.000Z',
+          '24680': 12345,
+          '99999': '2026-12-24T05:00:00.000Z',
+        },
+      })
+    );
+    expect(withQuests?.completedQuests).toEqual({
+      '13579': '2026-12-24T02:00:00.000Z',
+      '99999': '2026-12-24T05:00:00.000Z',
+    });
+
+    const withInvalidQuestsOnly = validateBackupJson(
+      JSON.stringify({
+        app: 'HoYoCodeHub',
+        version: 1,
+        redeemed: {},
+        completedQuests: {
+          '   ': 'bad',
+          '123': null,
+        },
+      })
+    );
+    expect(withInvalidQuestsOnly && 'completedQuests' in withInvalidQuestsOnly).toBe(false);
+
     expect(validateBackupJson('not json')).toBeNull();
   });
 
@@ -305,11 +343,62 @@ describe('frontend utility helpers', () => {
     expect(parseRouteHash('#/codes/tot', true)).toEqual({ page: 'codes', game: 'tot' });
     expect(parseRouteHash('#/codes/hna', true)).toEqual({ page: 'codes', game: 'hna' });
     expect(parseRouteHash('#/codes/unknown', true)).toEqual({ page: 'codes', game: 'all' });
+    expect(parseRouteHash('#/quests', true)).toEqual({ page: 'quests', game: 'all' });
+    expect(parseRouteHash('#/quests/genshin', false)).toEqual({ page: 'quests', game: 'genshin' });
+    expect(parseRouteHash('#/quests/unknown', true)).toEqual({ page: 'quests', game: 'all' });
     expect(buildRouteHash('home', 'all')).toBe('#/home');
     expect(buildRouteHash('codes', 'all')).toBe('#/codes');
     expect(buildRouteHash('codes', 'hsr')).toBe('#/codes/hsr');
     expect(buildRouteHash('codes', 'hi3')).toBe('#/codes/hi3');
     expect(buildRouteHash('codes', 'tot')).toBe('#/codes/tot');
     expect(buildRouteHash('codes', 'hna')).toBe('#/codes/hna');
+    expect(buildRouteHash('quests', 'all')).toBe('#/quests');
+    expect(buildRouteHash('quests', 'genshin')).toBe('#/quests/genshin');
+  });
+
+  it('derives overall quests API status from sourceDetails with sourceStatus fallback', () => {
+    const makeDataset = (
+      sourceStatus: Record<string, string>,
+      discordquest?: 'ok' | 'partial' | 'unavailable' | 'seed',
+      aamiaa?: 'ok' | 'partial' | 'unavailable' | 'seed'
+    ): QuestsDataset => ({
+      schemaVersion: 1,
+      updatedAt: '2026-12-24T00:00:00.000Z',
+      sourceStatus,
+      ...(discordquest && aamiaa
+        ? {
+            sourceDetails: {
+              discordquest: {
+                status: discordquest,
+                endpoint: 'https://example.invalid/dq',
+                totalCatalogCount: 10,
+                hoyoMatchedCount: 2,
+                latencyMs: 120,
+              },
+              aamiaa: {
+                status: aamiaa,
+                endpoint: 'https://example.invalid/aamiaa',
+                totalCatalogCount: 8,
+                hoyoMatchedCount: 2,
+                latencyMs: 90,
+              },
+              manual: { overrideCount: 0, forceExpireCount: 0 },
+            },
+          }
+        : {}),
+      quests: [],
+    });
+
+    expect(getQuestsApiStatus(null)).toBe('seed');
+    expect(getQuestsApiStatus(makeDataset({}))).toBe('seed');
+    expect(getQuestsApiStatus(makeDataset({}, 'seed', 'seed'))).toBe('seed');
+    expect(getQuestsApiStatus(makeDataset({}, 'ok', 'ok'))).toBe('ok');
+    expect(getQuestsApiStatus(makeDataset({}, 'ok', 'unavailable'))).toBe('partial');
+    expect(getQuestsApiStatus(makeDataset({}, 'partial', 'unavailable'))).toBe('partial');
+    expect(getQuestsApiStatus(makeDataset({}, 'unavailable', 'unavailable'))).toBe('unavailable');
+    expect(getQuestsApiStatus(makeDataset({ discordquest: 'ok', aamiaa: 'ok' }))).toBe('ok');
+    expect(getQuestsApiStatus(makeDataset({ discordquest: 'ok', aamiaa: 'unavailable' }))).toBe(
+      'partial'
+    );
   });
 });

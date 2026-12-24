@@ -8,7 +8,10 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "sync": "node scripts/sync-codes.mjs",
+    "sync": "node scripts/sync-codes.mjs && node scripts/sync-quests.mjs",
+    "sync:codes": "node scripts/sync-codes.mjs",
+    "sync:quests": "node scripts/sync-quests.mjs",
+    "sync:quests:dry": "node scripts/sync-quests.mjs --dry-run",
     "sync:dry": "node scripts/sync-codes.mjs --dry-run",
     "test": "vitest run"
   },

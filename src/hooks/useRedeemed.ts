@@ -1,9 +1,25 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GAME_ORDER, makeCodeKey } from '../config/games';
-import type { BackupPayload, GameId, RedeemedMap } from '../types';
+import type { BackupPayload, CompletedQuestsMap, GameId, RedeemedMap } from '../types';
 
 const STORAGE_KEY = 'hoyocodehub:redeemed:v1';
 const VALID_GAME_IDS = new Set<string>(GAME_ORDER);
+
+function cleanCompletedQuests(raw: unknown): CompletedQuestsMap {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
+    return {};
+  }
+  const cleaned: CompletedQuestsMap = {};
+  for (const [key, value] of Object.entries(raw)) {
+    if (typeof key === 'string' && typeof value === 'string') {
+      const trimmedKey = key.trim();
+      if (trimmedKey.length > 0) {
+        cleaned[trimmedKey] = value;
+      }
+    }
+  }
+  return cleaned;
+}
 
 function loadRedeemed(): RedeemedMap {
   try {
@@ -28,7 +44,7 @@ function loadRedeemed(): RedeemedMap {
 export function validateBackupJson(jsonText: string): BackupPayload | null {
   try {
     const parsed = JSON.parse(jsonText) as Partial<BackupPayload>;
-    if (!parsed || typeof parsed !== 'object') return null;
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return null;
 
     // Support both wrapped BackupPayload and raw RedeemedMap JSON
     const rawMap =
@@ -50,13 +66,19 @@ export function validateBackupJson(jsonText: string): BackupPayload | null {
       }
     }
 
-    return {
+    const completedQuests = cleanCompletedQuests(parsed.completedQuests);
+    const payload: BackupPayload = {
       app: 'HoYoCodeHub',
       version: 1,
       exportedAt:
         typeof parsed.exportedAt === 'string' ? parsed.exportedAt : new Date().toISOString(),
       redeemed,
     };
+    if (Object.keys(completedQuests).length > 0) {
+      payload.completedQuests = completedQuests;
+    }
+
+    return payload;
   } catch {
     return null;
   }
@@ -119,24 +141,40 @@ export function useRedeemed() {
   }, []);
 
   const createBackupPayload = useCallback(
-    (): BackupPayload => ({
-      app: 'HoYoCodeHub',
-      version: 1,
-      exportedAt: new Date().toISOString(),
-      redeemed,
-    }),
+    (completedQuests?: CompletedQuestsMap): BackupPayload => {
+      const payload: BackupPayload = {
+        app: 'HoYoCodeHub',
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        redeemed,
+      };
+      const cleanedQuests = cleanCompletedQuests(completedQuests);
+      if (Object.keys(cleanedQuests).length > 0) {
+        payload.completedQuests = cleanedQuests;
+      }
+      return payload;
+    },
     [redeemed]
   );
 
   const importBackup = useCallback(
-    (jsonText: string, mode: 'merge' | 'replace'): { ok: boolean; count: number } => {
+    (
+      jsonText: string,
+      mode: 'merge' | 'replace'
+    ): { ok: boolean; count: number; questCount: number; completedQuests?: CompletedQuestsMap } => {
       const validated = validateBackupJson(jsonText);
-      if (!validated) return { ok: false, count: 0 };
+      if (!validated) return { ok: false, count: 0, questCount: 0 };
       const count = Object.keys(validated.redeemed).length;
+      const questCount = validated.completedQuests
+        ? Object.keys(validated.completedQuests).length
+        : 0;
       setRedeemed((prev) =>
         mode === 'replace' ? validated.redeemed : { ...prev, ...validated.redeemed }
       );
-      return { ok: true, count };
+      if (validated.completedQuests) {
+        return { ok: true, count, questCount, completedQuests: validated.completedQuests };
+      }
+      return { ok: true, count, questCount };
     },
     []
   );
