@@ -19,6 +19,76 @@
       type="image/svg+xml"
       href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14.4' fill='%2318181b'/%3E%3Cpath d='M32 10l5.4 16.6H55l-14.2 10.3 5.4 16.6L32 43.2 17.8 53.5l5.4-16.6L9 26.6h17.6z' fill='%23d4a24c'/%3E%3C/svg%3E"
     />
+    <script>
+      try {
+        var r = document.documentElement;
+        try {
+          var raw = window.localStorage && window.localStorage.getItem('hoyocodehub:prefs:v1');
+          if (raw) {
+            var p = JSON.parse(raw);
+            if (p && typeof p === 'object' && (p.theme === 'light' || p.theme === 'dark')) {
+              r.dataset.theme = p.theme;
+            }
+          } else if (
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches
+          ) {
+            r.dataset.theme = 'dark';
+          }
+        } catch (e) {}
+        var n = typeof navigator !== 'undefined' ? navigator : null;
+        var ua = n && n.userAgent ? n.userAgent : '';
+        var plat = n && n.platform ? n.platform : '';
+        var tp =
+          n && typeof n.maxTouchPoints === 'number' && isFinite(n.maxTouchPoints)
+            ? n.maxTouchPoints
+            : 0;
+        var uad =
+          n && n.userAgentData && n.userAgentData.platform
+            ? String(n.userAgentData.platform).trim().toLowerCase()
+            : '';
+        var nonApple = /Android|Windows|CrOS|Linux/i.test(ua);
+        var ap = 'other';
+        if (/visionOS|AppleVision/i.test(ua)) ap = 'visionos';
+        else if (/iPad/i.test(ua) || /iPad/i.test(plat)) ap = 'ipados';
+        else if (
+          (/iPhone|iPod/i.test(ua) || /iPhone|iPod/i.test(plat)) &&
+          !/Windows Phone/i.test(ua)
+        )
+          ap = 'ios';
+        else if (uad === 'ios' && !nonApple)
+          ap = tp > 1 && /mac/i.test(plat) ? 'ipados' : 'ios';
+        else if (
+          (/^Mac/i.test(plat) || /Macintosh|Mac OS X/i.test(ua)) &&
+          !nonApple &&
+          tp > 1
+        )
+          ap = 'ipados';
+        else if (
+          ((uad === 'macos' || /^Mac/i.test(plat)) && !nonApple) ||
+          (/Macintosh|Mac OS X/i.test(ua) && !nonApple && !/like Mac OS X/i.test(ua))
+        )
+          ap = 'macos';
+        var isA = ap !== 'other';
+        var q = null;
+        if (typeof URLSearchParams === 'function' && window.location && window.location.search) {
+          var g = new URLSearchParams(window.location.search).get('glass');
+          if (g !== null) {
+            g = g.trim().toLowerCase();
+            if (g === 'on' || g === '1' || g === 'true') q = 'on';
+            else if (g === 'off' || g === '0' || g === 'false') q = 'off';
+          }
+        }
+        var rt = Boolean(
+          window.matchMedia &&
+            window.matchMedia('(prefers-reduced-transparency: reduce)').matches
+        );
+        var on = q === 'on' ? true : q === 'off' ? false : isA && !rt;
+        r.dataset.appleDevice = isA ? 'true' : 'false';
+        r.dataset.applePlatform = ap;
+        r.dataset.liquidGlass = on ? 'on' : 'off';
+      } catch (e) {}
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

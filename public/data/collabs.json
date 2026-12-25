@@ -1,0 +1,627 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-25T13:28:44.059Z",
+  "sourceStatus": {
+    "hoyoverse-news": "ok"
+  },
+  "sourceDetails": {
+    "hoyoverse-news": {
+      "status": "ok",
+      "endpoint": "https://api.ennead.cc/mihoyo",
+      "fallbackUsed": false,
+      "okGames": 6,
+      "totalGames": 6,
+      "scannedPosts": 179,
+      "matchedCollabs": 21,
+      "avgLatencyMs": 276
+    },
+    "manual": {
+      "overrideCount": 10,
+      "forceExpireCount": 0
+    }
+  },
+  "collabs": [
+    {
+      "id": "genshin-v73-discord-quest",
+      "gameId": "genshin",
+      "title": {
+        "zh": "《原神》7.3 版本 Discord Quest",
+        "en": "Genshin Impact Version 7.3 Discord Quest",
+        "yueHK": "《原神》7.3 版本 Discord Quest 限時任務",
+        "zhHK": "《原神》7.3 版本 Discord Quest 限時任務",
+        "zhTW": "《原神》7.3 版本 Discord Quest",
+        "zhCN": "《原神》7.3 版本 Discord Quest"
+      },
+      "description": {
+        "zh": "於 2026 年 12 月 16 日至 12 月 30 日完成遊玩任務，即可領取限量 90 萬份的禮包碼（原石 ×20、摩拉 ×20,000、精鍛用魔礦 ×5、大英雄的經驗 ×3）。",
+        "en": "Complete the Version 7.3 \"The World She Loves\" Discord Quest by December 30, 2026 (23:59 UTC+8) to claim a limited bundle code (900,000 codes total) with Primogem ×20, Mora ×20,000, and upgrade materials.",
+        "yueHK": "《原神》7.3 版本「她所眷愛的世界」同步開啟 Discord Quest！完成遊玩任務可獲限量原石兌換碼（原石 ×20、摩拉 ×20,000 等，限量 90 萬份，12 月 30 日截止）。"
+      },
+      "partner": "Discord",
+      "format": "online",
+      "category": "platform-reward",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-16T04:00:00.000Z",
+      "endsAt": "2026-12-30T15:59:59.000Z",
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/16/0/ea8a61071910844ff6262cc43f9160a9_1672335355949082411.jpeg",
+      "officialUrl": "https://www.hoyolab.com/article/47832778",
+      "highlights": [
+        "Primogem ×20 + Mora ×20,000",
+        "Limited to 900,000 Codes",
+        "Ends Dec 30, 2026"
+      ],
+      "howToJoin": {
+        "zh": "前往 Discord 接受任務並完成遊玩條件即可領取禮包碼，兌換期限至 2027/01/26 23:59 (UTC+8)。",
+        "en": "Accept the quest inside Discord, complete the playtime requirement, and redeem your reward code before Jan 26, 2027 (23:59 UTC+8).",
+        "yueHK": "喺 Discord 任務頁接受《原神》7.3 Quest 並完成指定遊玩時長，攞到兌換碼後於 2027/01/26 前兌換。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "zzz-animate-gratte-2026",
+      "gameId": "zzz",
+      "title": {
+        "zh": "《絕區零》× animate Gratte 聯動活動",
+        "en": "Zenless Zone Zero × animate Gratte Collaboration (Taipei & Hong Kong)",
+        "yueHK": "《絕區零》× animate Gratte 聯動（香港旺角・台北西門）",
+        "zhHK": "《絕區零》× animate Gratte 聯動（香港旺角・台北西門）",
+        "zhTW": "《絕區零》× animate Gratte 聯動（台北西門・香港旺角）",
+        "zhCN": "《绝区零》× animate Gratte 联动（台北西门・香港旺角）",
+        "ja": "『ゼンレスゾーンゼロ』× animate Gratte コラボ（台北・香港）"
+      },
+      "description": {
+        "zh": "《絕區零》與 animate Gratte 合作於台北、香港同步開啟，帶來訂製印刷咖啡與餅乾，聯動時間為 2026 年 12 月 9 日至 2027 年 1 月 3 日。",
+        "en": "Zenless Zone Zero teams up with animate Gratte simultaneously in Hong Kong (Mong Kok T.O.P) and Taipei (Ximen Underground Mall) with custom character-printed coffee and icing cookies through January 3, 2027.",
+        "yueHK": "《絕區零》同 animate Gratte 同步登陸香港旺角 T.O.P 同台北西門地下市！活動期間供應限定角色圖案拉花飲品同糖霜曲奇，售賣至 2027 年 1 月 3 日。"
+      },
+      "partner": "animate Gratte",
+      "format": "offline",
+      "category": "offline-event",
+      "region": "HK-TW-MO",
+      "status": "active",
+      "venue": {
+        "zh": "animate香港（旺角 T.O.P 3F 311A）／animate Gratte 西門站（台北西門地下市 4&5 號專櫃）",
+        "en": "animate Hong Kong (T.O.P 3F Shop 311A, Mong Kok) & animate Gratte Ximen Station (Taipei)",
+        "yueHK": "香港旺角彌敦道 700 號 T.O.P 3F 311A 號舖／台北西門地下市 4&5 號專櫃"
+      },
+      "startsAt": "2026-12-09T03:00:00.000Z",
+      "endsAt": "2027-01-03T13:00:00.000Z",
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/04/dd65677a928b6d11b2e83b10f79158c6_1970277041711742015.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47678981",
+      "highlights": [
+        "HK Mong Kok & Taipei Ximen",
+        "Custom Printed Coffee & Cookies",
+        "Runs Dec 9 – Jan 3, 2027"
+      ],
+      "howToJoin": {
+        "zh": "於聯動期間前往 animate 香港或台北西門站專櫃即可選購，規則與庫存以現場公告為準。",
+        "en": "Visit animate Hong Kong (Mong Kok) or animate Gratte Ximen Station (Taipei) during operating hours; see the official HoYoLAB notice for full ordering rules.",
+        "yueHK": "直接前往 animate 香港旺角店或台北西門站門市選購聯動飲品與餅乾，詳情請見官方 HoYoLAB 公告。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "genshin-xiaomi-band-11-xiao",
+      "gameId": "genshin",
+      "title": {
+        "zh": "《原神》× 小米手環 11 魈定製禮盒",
+        "en": "Genshin Impact × Xiaomi Smart Band 11 Xiao Custom Edition",
+        "yueHK": "《原神》× 小米手環 11 魈定製禮盒",
+        "zhHK": "《原神》× 小米手環 11 魈定製禮盒",
+        "zhTW": "《原神》× 小米手環 11 魈定製禮盒",
+        "zhCN": "《原神》× 小米手环 11 魈定制礼盒",
+        "ja": "『原神』× Xiaomi Smart Band 11 魈カスタム限定ギフトボックス",
+        "ko": "《원신》 × 샤오미 스마트 밴드 11 소(Xiao) 에디션"
+      },
+      "description": {
+        "zh": "以「魈」為主題打造的官方聯名小米手環 11 禮盒（售價 499 人民幣），配備專屬配色錶帶、4 款定製錶盤、專屬動畫，並附贈絨毛掛飾、貼紙與明信片。",
+        "en": "Official Xiao-themed collector's edition of the Xiaomi Smart Band 11 (CNY 499), featuring a teal frame, polearm-motif strap, 4 custom Xiao watch faces, pairing/charging animations, plush charm, stickers, and postcard.",
+        "yueHK": "護法夜叉「魈」主題定製版小米手環 11 禮盒（官方售價 RMB 499），採用專屬青金配色錶框與長槍紋理錶帶，內置 4 款魈主題錶盤及充電／配對動畫，附送絨毛掛飾、貼紙同明信片。"
+      },
+      "partner": "Xiaomi",
+      "format": "offline",
+      "category": "offline-event",
+      "region": "CN",
+      "status": "active",
+      "venue": {
+        "zh": "中國大陸小米商城、小米之家及授權零售渠道",
+        "en": "Xiaomi Mall, Mi Home stores & authorized retailers (Mainland China)",
+        "yueHK": "中國內地小米商城／小米之家及授權渠道預售（2026/12/11 – 2027/01/17）"
+      },
+      "startsAt": "2026-12-11T00:00:00.000Z",
+      "endsAt": "2027-01-17T15:59:59.000Z",
+      "bannerUrl": null,
+      "officialUrl": "https://c.mi.com/global/post/2466339",
+      "highlights": [
+        "CNY 499 Collector's Gift Box",
+        "4 Custom Xiao Watch Faces",
+        "Pre-Order Ends Jan 17, 2027"
+      ],
+      "howToJoin": {
+        "zh": "預售期間（2026/12/11 – 2027/01/17）可透過小米商城或指定線下小米之家預約購買。",
+        "en": "Available for pre-order through January 17, 2027 via Xiaomi Mall and participating Mi Home stores in Mainland China.",
+        "yueHK": "預售期至 2027 年 1 月 17 日，可經小米官方商店或授權合作平台訂購。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "hi3-v92-twitch-drops",
+      "gameId": "hi3",
+      "title": {
+        "zh": "《崩壞 3rd》v9.2 Twitch Drops 限時掉寶",
+        "en": "Honkai Impact 3rd v9.2 Limited-Time Twitch Drops",
+        "yueHK": "《崩壞 3rd》v9.2 Twitch Drops 限時掉寶",
+        "zhHK": "《崩壞 3rd》v9.2 Twitch Drops 限時掉寶",
+        "zhTW": "《崩壞 3rd》v9.2 Twitch 掉寶活動",
+        "zhCN": "《崩坏 3rd》v9.2 Twitch Drops 限时掉宝"
+      },
+      "description": {
+        "zh": "綁定崩壞 3rd 帳號與 Twitch 帳號並觀看直播，完成時長任務最高可領取 120 水晶及遊戲內物資。",
+        "en": "Watch eligible Honkai Impact 3rd Twitch streams with Drops enabled to claim up to 120 Crystals and in-game supplies through January 21, 2027 (18:00 UTC+8).",
+        "yueHK": "觀看開啟 Drops 嘅《崩壞 3rd》Twitch 直播指定時長，最高可免費拎 120 水晶同遊戲內獎勵，活動持續到 2027 年 1 月 21 日。"
+      },
+      "partner": "Twitch Drops",
+      "format": "online",
+      "category": "platform-reward",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-24T10:00:00.000Z",
+      "endsAt": "2027-01-21T10:00:00.000Z",
+      "bannerUrl": null,
+      "officialUrl": "https://www.hoyolab.com/article/47930225",
+      "highlights": [
+        "Up to 120 Crystals",
+        "v9.2 Alone in the Vast Beyond",
+        "Ends Jan 21, 2027"
+      ],
+      "howToJoin": {
+        "zh": "前往官方頁面綁定崩壞 3rd 與 Twitch 帳號後觀看 Drops 頻道，完成任務後獎勵將寄送至遊戲內信箱。",
+        "en": "Link your Honkai Impact 3rd account to Twitch via the official HoYoLAB page, then watch Drops-enabled streams. Rewards arrive via in-game mail.",
+        "yueHK": "喺官方活動頁綁定遊戲帳號同 Twitch 帳號，前往觀看《崩壞 3rd》分類下開啟 Drops 嘅直播即可自動派發到遊戲郵箱。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "hsr-48-zzz-34-crossover",
+      "gameId": "hsr",
+      "secondaryGameIds": [
+        "zzz"
+      ],
+      "title": {
+        "zh": "《崩壞：星穹鐵道》4.8 ×《絕區零》3.4 雙向聯動",
+        "en": "Honkai: Star Rail 4.8 × Zenless Zone Zero 3.4 Bidirectional Crossover",
+        "yueHK": "《崩壞：星穹鐵道》4.8 ×《絕區零》3.4 雙向聯動",
+        "zhHK": "《崩壞：星穹鐵道》4.8 ×《絕區零》3.4 雙向聯動",
+        "zhTW": "《崩壞：星穹鐵道》4.8 ×《絕區零》3.4 雙向聯動",
+        "zhCN": "《崩坏：星穹铁道》4.8 ×《绝区零》3.4 双向联动",
+        "ja": "『崩壊：スターレイル』4.8 ×『ゼンレスゾーンゼロ』3.4 相互コラボ",
+        "ko": "《붕괴: 스타레일》 4.8 × 《젠레스 존 제로》 3.4 양방향 콜라보"
+      },
+      "description": {
+        "zh": "兩大遊戲雙向跨界合作正式展開：《星穹鐵道》4.8 登入免費送限定五星「耀嘉音」，艾蓮同步登場；《絕區零》3.4 登入免費領限定 S 級代理人「知更鳥」，並推出「戲夢不知歸處」聯動劇情。",
+        "en": "HoYoverse's flagship bidirectional crossover is live: claim limited 5★ Astra Yao free in HSR 4.8 alongside Ellen's debut and the \"En-nah\" Arcadia Symphony! event, while ZZZ 3.4 offers limited S-Rank Agent Robin free with Kafka in \"Lost in a Theatrical Dream.\"",
+        "yueHK": "兩大遊戲雙向跨界合作正式展開：《星穹鐵道》4.8 登入免費送限定五星「耀嘉音」，艾蓮亦同步登場；《絕區零》3.4 登入免費領限定 S 級代理人「知更鳥」，並推出與卡芙卡共演嘅聯動劇情「戲夢不知歸處」。"
+      },
+      "partner": "Zenless Zone Zero",
+      "format": "online",
+      "category": "crossover",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-02T03:00:00.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/22/fbe160f562c14646253e81a76819f592_105949520772849759.png",
+      "officialUrl": "https://www.hoyolab.com/article/47912836",
+      "highlights": [
+        "Free 5★ Astra Yao (HSR 4.8)",
+        "Free S-Rank Robin (ZZZ 3.4)",
+        "Ellen & Kafka Crossover Events"
+      ],
+      "howToJoin": {
+        "zh": "於《崩壞：星穹鐵道》4.8 及《絕區零》3.4 期間登入遊戲即可領取免費限定角色，並參與聯動劇情與活動。",
+        "en": "Log in to Honkai: Star Rail v4.8 and Zenless Zone Zero v3.4 during the crossover window to claim the limited characters and join the limited-time events.",
+        "yueHK": "喺《崩壞：星穹鐵道》4.8 同《絕區零》3.4 活動期間登入遊戲即可領取限定聯動角色，並體驗雙方期間限定活動。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "petit-planet-launch-twitch-drops",
+      "gameId": "petit-planet",
+      "title": {
+        "zh": "《星布谷地》Twitch Drops 掉寶活動",
+        "en": "Petit Planet Official Launch Twitch Drops",
+        "yueHK": "《星布谷地》上線慶祝 Twitch Drops 掉寶活動",
+        "zhHK": "《星布谷地》上線慶祝 Twitch Drops 掉寶活動",
+        "zhTW": "《星布谷地》Twitch 掉寶專屬觀眾獎勵",
+        "zhCN": "《星布谷地》上线庆祝 Twitch Drops 掉宝"
+      },
+      "description": {
+        "zh": "綁定《星布谷地》與 Twitch 帳號，觀看分類下實況直播完成對應任務，即可領取專屬觀眾獎勵。",
+        "en": "Celebrate Petit Planet's launch by linking your account and watching streams in the Petit Planet Twitch category to unlock exclusive viewer rewards.",
+        "yueHK": "慶祝《星布谷地》正式上線！綁定帳號後去 Twitch 觀看 Petit Planet 分類直播，完成觀看任務即可解鎖專屬觀眾獎勵。"
+      },
+      "partner": "Twitch Drops",
+      "format": "online",
+      "category": "platform-reward",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-11T00:00:00.000Z",
+      "endsAt": null,
+      "bannerUrl": null,
+      "officialUrl": "https://www.hoyolab.com/article/47757005",
+      "highlights": [
+        "Exclusive Viewer Rewards",
+        "Launch Celebration Drops",
+        "Account Linking Required"
+      ],
+      "howToJoin": {
+        "zh": "透過官方綁定頁連接遊戲與 Twitch 帳號，並觀看 Petit Planet 遊戲分類直播以解鎖獎勵。",
+        "en": "Link your Petit Planet and Twitch accounts on the official page, then tune into Petit Planet category streams to progress and claim drops.",
+        "yueHK": "經官方活動頁綁定《星布谷地》同 Twitch 帳號，再觀看 Petit Planet 分類直播完成觀看進度。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "news-starrail-47929156",
+      "gameId": "hsr",
+      "title": {
+        "en": "[Reward Event] Honkai: Star Rail × Zenless Zone Zero Collaboration Spotlight - Reddit Event!"
+      },
+      "description": {
+        "en": "It's time to shine a spotlight on the Honkai: Star Rail × Zenless Zone Zero Collaboration! Create original art, memes, or discussions focused on the Honkai: Star Rail × Zenless Zone Zero Collaboration and post them on our subreddit for a chance to win gift cards worth up to $50! Join Now:"
+      },
+      "partner": "Reddit",
+      "format": "online",
+      "category": "platform-reward",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-24T08:00:02.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/21/3e1286c4e2398874bf0c2b4080f498f9_6476015781092971938.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47929156",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-24T08:00:02.000Z"
+    },
+    {
+      "id": "news-zenless-47918093",
+      "gameId": "zzz",
+      "title": {
+        "zh": "【《絕區零》×《崩壞：星穹鐵道》聯動】Discord特別活動現已開啟！",
+        "en": "[Zenless Zone Zero × Honkai: Star Rail Crossover] Special Discord Event Now Live!"
+      },
+      "description": {
+        "zh": "前往《絕區零》官方Discord，完成帳號綁定，即可獲得抽獎資格，有機會贏得菲林及周邊獎勵！ 立即參與： https://hoyo.link/cFdjxhzIC 【帳號綁定獎勵】 完成帳號綁定，即可獲得30菲林及專屬身分組！ 【活動時間】 2026年12月23日 - 2027年1月6日 【抽獎獎池】 【絕區零官方】幕間光影系列 金屬徽章（隨機）：50人 菲林x30：300人 菲林x200：50人",
+        "en": "Head to the official Zenless Zone Zero Discord and link your account to enter the giveaway for a chance to win Polychromes and merch! Join Now: https://hoyo.link/cFdjxhzIC [Account Link Reward] Link your account to receive Polychrome ×30 and an exclusive role! [Event Duration]"
+      },
+      "partner": "Discord",
+      "format": "online",
+      "category": "platform-reward",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-23T11:00:07.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/23/2a87a126ce5f54043874a218e12b46f7_1512147947847355040.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47918093",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-23T11:00:07.000Z"
+    },
+    {
+      "id": "news-petitplanet-47676815",
+      "gameId": "petit-planet",
+      "title": {
+        "zh": "《星布谷地》已正式上線！體驗遊戲並完成Discord Quest，即可領取專屬獎勵！",
+        "en": "Petit Planet Version 1.0 Discord Quest Now Live!"
+      },
+      "description": {
+        "zh": "2026年12月4日至12月31日期間，完成Discord Quest即可獲得Discord Orbs或頭像裝飾獎勵！立即參加: https://discord.com/quests/1570625271126818867 ▼《星布谷地》已正式上線！前往下載遊戲： https://hoyo.link/GaIvqWjZG",
+        "en": "Petit Planet is available now! Play the game and complete the Discord Quest to claim exclusive rewards! From December 4 to December 31, 2026, complete the Discord Quest to earn Discord Orbs or an Avatar Decoration! Join Now:"
+      },
+      "partner": "Discord",
+      "format": "online",
+      "category": "platform-reward",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-05T03:00:03.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/community/2026/12/04/5f53a0c404a72808767d8f9ea3ecc21c_4159140641697355630.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47676815",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-05T03:00:03.000Z"
+    },
+    {
+      "id": "news-zenless-47628510",
+      "gameId": "zzz",
+      "title": {
+        "zh": "🎁3.3版本Twitch 掉寶活動現已開啟",
+        "en": "🎁 Version 3.3 Twitch Drops Event Now Live"
+      },
+      "description": {
+        "zh": "看直播，贏菲林！參與Twitch 掉寶活動，解鎖你的觀看好禮~ ▼活動獎勵 累計觀看15分鐘>>丁尼×12000 累計觀看30分鐘：資深調查員紀錄×2 累計觀看45分鐘：音擎能源模組×3 累計觀看60分鐘：邦布系統資料卡×2 累計觀看120分鐘：菲林×50 ▼參與方式 透過活動頁面綁定Twitch帳號及《絕區零》遊戲帳號，前往Twitch觀看【Zenless Zone Zero】類別實況直播並完成對應觀看任務，即可領取獎勵。 Step 1：點此連結完成帳號綁定：",
+        "en": "Watch streams, win Polychrome! Join the Twitch Drops event and unlock your viewer rewards! ▼ Event Rewards Watch for 15 mins in total >> Denny ×12,000 Watch for 30 mins in total >> Senior Investigator Log ×2 Watch for 45 mins in total >> W-Engine Energy Module ×3 Watch for 60 mins in total >> Bangboo System Widget ×2 Watch for 120 mins in total >> Polychrome ×50 ▼ How to Participate"
+      },
+      "partner": "Twitch Drops",
+      "format": "online",
+      "category": "platform-reward",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-02T02:00:06.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/01/93c9e4b6c546aada301edb8536a6eda0_3412174027417843129.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47628510",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-02T02:00:06.000Z"
+    },
+    {
+      "id": "news-zenless-47428577",
+      "gameId": "zzz",
+      "title": {
+        "zh": "Zenless Zone Zero × Discord｜繩網年度時裝盛典",
+        "en": "Zenless Zone Zero × Discord ｜ Inter-Knot Annual Decoration Showcase"
+      },
+      "description": {
+        "zh": "親愛的繩匠： 想在繩網上扎根，實力固然重要，彰顯時尚態度同樣不可或缺！ 現在參與「繩網年度時裝盛典」，就有機會獲得菲林、Discord Nitro Basic 及精美周邊等豐厚獎勵！ ▼參與方式 選擇以下任一平台參與活動： X 使用《絕區零》相關元素裝飾你的 Server Profile，並擷取清晰截圖； 在 X 發布截圖，加上Hashtag #ZZZSHOWOFF，並在正文中註明你的遊戲 UID。 Discord 使用《絕區零》相關元素裝飾你的 Server Profile，並擷取清晰截圖； 將截圖分享至 #zzz-show-off 頻道。 前往活動頻道 >>>",
+        "en": "Dear Proxies, If you want to make a name for yourself on the Inter-Knot, your skills matter — but showing off some fashion attitude is just as essential! Take part in the Inter-Knot Annual Decoration Showcase now for a chance to win generous rewards like Polychromes, Discord Nitro Basic, exquisite merch, and more! ▼ How to Participate"
+      },
+      "partner": "Discord",
+      "format": "online",
+      "category": "crossover",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-11-13T11:00:08.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/11/12/a185c9e866132a19601c1bd8c8bdc612_4632929761764495808.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47428577",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-11-13T11:00:08.000Z"
+    },
+    {
+      "id": "tot-anhui-tourism-2026",
+      "gameId": "tot",
+      "title": {
+        "zh": "《未定事件簿》× 安徽文旅聯動「The Unfettered Journey」",
+        "en": "Tears of Themis × Anhui Travel — \"The Unfettered Journey\"",
+        "yueHK": "《未定事件簿》× 安徽文旅「逍遙遊徽州」聯動活動",
+        "zhHK": "《未定事件簿》× 安徽文旅「逍遙遊徽州」聯動活動",
+        "zhTW": "《未定事件簿》× 安徽文旅「The Unfettered Journey」聯動",
+        "zhCN": "《未定事件簿》× 安徽文旅联动活动"
+      },
+      "description": {
+        "zh": "《未定事件簿》× 安徽文旅聯動將於 2026 年 12 月 31 日 11:00 (UTC+9) 開啟，推出限時任務與「Travel - Anhui's Charm」限定名片兌換碼。",
+        "en": "Launching December 31, 2026 (11:00 UTC+9), Tears of Themis partners with Anhui Travel to spotlight Huizhou heritage with limited-time tasks (Pine Smoke Tea Crisps, S-Chips) and an X redemption code for the \"Travel - Anhui's Charm\" Namecard.",
+        "yueHK": "《未定事件簿》攜手安徽文旅推出徽州古韻聯動企劃「The Unfettered Journey」，12 月 31 日正式開啟！完成限時任務可得「松煙茶酥」同未名晶片，官方 X 帳號仲會派發限定名片兌換碼。"
+      },
+      "partner": "Anhui Travel",
+      "format": "offline",
+      "category": "offline-event",
+      "region": "CN",
+      "status": "upcoming",
+      "venue": {
+        "zh": "中國安徽省文旅聯動（同步於遊戲內開放限時任務與兌換碼）",
+        "en": "Anhui Province Cultural Tourism (paired with global in-game event)",
+        "yueHK": "中國安徽省徽州文化旅遊聯動（同步舉行全球遊戲內聯動活動）"
+      },
+      "startsAt": "2026-12-31T02:00:00.000Z",
+      "endsAt": "2027-01-06T19:00:00.000Z",
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/community/2026/12/22/2bae70cc1a6e0446787531e7123f3bb1_7379899970380501614.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47902951",
+      "highlights": [
+        "Limited Namecard Redeem Code",
+        "S-Chips & Pine Smoke Tea Crisps",
+        "Dec 31 – Jan 7 (UTC+9)"
+      ],
+      "howToJoin": {
+        "zh": "2026/12/31 起登入遊戲完成限時任務，並關注官方 X 帳號領取聯動限定名片兌換碼。",
+        "en": "Starting Dec 31 (11:00 UTC+9), complete the in-game limited-time tasks and check the official Tears of Themis X account for the collab Namecard code.",
+        "yueHK": "12 月 31 日留意《未定事件簿》官方 X 派發名片兌換碼，並登入遊戲完成限時聯動任務。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "genshin-cafe-yurakucho-tokyo",
+      "gameId": "genshin",
+      "title": {
+        "zh": "原神 CAFE 東京有樂町丸井 首間官方常設咖啡廳",
+        "en": "Genshin CAFE Yurakucho Marui — First Permanent Official Café (Tokyo)",
+        "yueHK": "原神 CAFE 東京有樂町丸井 首間官方常設咖啡廳",
+        "zhHK": "原神 CAFE 東京有樂町丸井 首間官方常設咖啡廳",
+        "zhTW": "原神 CAFE 東京有樂町丸井 首間官方常設咖啡廳",
+        "zhCN": "原神 CAFE 东京有乐町丸井 首家官方常设咖啡厅",
+        "ja": "原神CAFE 有楽町マルイ3F 常設公式カフェ オープン",
+        "ko": "원신 CAFE 도쿄 유라쿠초 마루이 상설 공식 카페"
+      },
+      "description": {
+        "zh": "《原神》首間日本官方常設咖啡廳「原神 CAFE」將於 2027 年 1 月 20 日在東京有樂町丸井 3 樓開幕，設有主題餐飲區與限定周邊商店區。",
+        "en": "Genshin Impact's first permanent official café in Japan opens January 20, 2027 on the 3rd floor of Yurakucho Marui, Tokyo. Under the concept \"A detour along the journey,\" it features world-inspired food, seasonal campaigns, and exclusive merchandise.",
+        "yueHK": "《原神》首間日本官方常設主題咖啡廳「原神 CAFE」將於 2027 年 1 月 20 日喺東京有樂町丸井 3 樓開幕，以「旅途中的小憩」為概念，提供遊戲主題餐點、季節活動及店舖限定周邊。"
+      },
+      "partner": "Genshin CAFE",
+      "format": "offline",
+      "category": "offline-event",
+      "region": "JP",
+      "status": "upcoming",
+      "venue": {
+        "zh": "東京千代田區有樂町 2-7-1 有樂町丸井 3F（11:00–20:00 JST）",
+        "en": "3F Yurakucho Marui, 2-7-1 Yurakucho, Chiyoda-ku, Tokyo (11:00–20:00 JST)",
+        "yueHK": "日本東京千代田區有樂町 2-7-1 有樂町丸井 3F（11:00–20:00 JST）",
+        "ja": "東京都千代田区有楽町2-7-1 有楽町マルイ 3F（11:00〜20:00）"
+      },
+      "startsAt": "2027-01-20T02:00:00.000Z",
+      "endsAt": null,
+      "bannerUrl": null,
+      "officialUrl": "https://genshin.hoyoverse.com/ja",
+      "highlights": [
+        "Permanent Flagship Café",
+        "Advance Lottery Reservations",
+        "Tokyo-Exclusive Merch & Menu"
+      ],
+      "howToJoin": {
+        "zh": "開幕初期需參加事前抽選預約，請關注官方網站與 Genshin CAFE 官方 X 公告。",
+        "en": "Advance lottery reservation is required for opening periods. Check the official website and Genshin CAFE X account for booking windows.",
+        "yueHK": "開幕初期採用事前抽選預約制，請透過官方網站及官方 X 帳號查看預約場次與入場規則。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "hsr-ff7-remake-collab",
+      "gameId": "hsr",
+      "title": {
+        "zh": "《崩壞：星穹鐵道》×《FINAL FANTASY VII REMAKE》系列聯動",
+        "en": "Honkai: Star Rail × FINAL FANTASY VII REMAKE Series Collaboration",
+        "yueHK": "《崩壞：星穹鐵道》×《FINAL FANTASY VII REMAKE》系列聯動",
+        "zhHK": "《崩壞：星穹鐵道》×《FINAL FANTASY VII REMAKE》系列聯動",
+        "zhTW": "《崩壞：星穹鐵道》×《FINAL FANTASY VII REMAKE》系列聯動",
+        "zhCN": "《崩坏：星穹铁道》×《FINAL FANTASY VII REMAKE》系列联动",
+        "ja": "『崩壊：スターレイル』×『FINAL FANTASY VII REMAKE』シリーズ コラボ",
+        "ko": "《붕괴: 스타레일》 × 《FINAL FANTASY VII REMAKE》 시리즈 콜라보"
+      },
+      "description": {
+        "zh": "於 The Game Awards 2026 正式公開！《FINAL FANTASY VII REMAKE》系列人氣角色蒂法（Tifa Lockhart）將於 2027 年第三季登上星穹列車。",
+        "en": "Revealed at The Game Awards 2026 with the teaser trailer \"Two Starry Skies, One Encounter\": Tifa Lockhart from the FINAL FANTASY VII REMAKE series joins the Astral Express in Q3 2027.",
+        "yueHK": "喺 The Game Awards 2026 正式公開！來自《FF7 Remake》嘅蒂法（Tifa Lockhart）將於 2027 年第三季登上星穹列車，與開拓者一齊並肩作戰。"
+      },
+      "partner": "FINAL FANTASY VII REMAKE",
+      "format": "online",
+      "category": "crossover",
+      "region": "GLOBAL",
+      "status": "upcoming",
+      "venue": null,
+      "startsAt": null,
+      "endsAt": null,
+      "bannerUrl": null,
+      "officialUrl": "https://hsr.hoyoverse.com/",
+      "highlights": [
+        "Announced at TGA 2026",
+        "Tifa Lockhart Joins HSR",
+        "Expected Q3 2027"
+      ],
+      "howToJoin": {
+        "zh": "預計 2027 年第三季正式開啟，詳細活動時間與角色獲取方式將於後續官方前瞻公開。",
+        "en": "Scheduled for Q3 2027 (July–September). Watch official Honkai: Star Rail livestreams for the exact launch date and patch details.",
+        "yueHK": "預計 2027 年 Q3 推出，請留意《崩壞：星穹鐵道》官方前瞻直播同活動公告。"
+      },
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "news-genshin-47926823",
+      "gameId": "genshin",
+      "title": {
+        "en": "\"Team Cryo Archon\" Offline Event Recap! 📸"
+      },
+      "description": {
+        "en": "〓\"Team Cryo Archon\" In-Game Photo Taking Event Winners Announcement🏆〓 See the full list of winners here:   https://hoyo.link/pKgI8L8nk Winners, please complete the Google Form by January 8, 2027, 23:59 (UTC+8) so we can arrange the delivery of your prizes. Google Form: https://forms.gle/HkuodXnRN3gMJasK8"
+      },
+      "partner": null,
+      "format": "offline",
+      "category": "offline-event",
+      "region": "GLOBAL",
+      "status": "ended",
+      "venue": null,
+      "startsAt": "2026-12-24T03:00:02.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/23/3518f714eba106be008fa03fb20ee665_5358629555173737700.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47926823",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-24T03:00:02.000Z"
+    },
+    {
+      "id": "zzz-taipei-ximen-popup-2026",
+      "gameId": "zzz",
+      "title": {
+        "zh": "《絕區零》台北西門地下市快閃活動",
+        "en": "Zenless Zone Zero Taipei Ximen Underground Mall Pop-Up (Ended)",
+        "yueHK": "《絕區零》台北西門地下市快閃活動（已結束）",
+        "zhHK": "《絕區零》台北西門地下市快閃活動（已結束）",
+        "zhTW": "《絕區零》台北西門地下市快閃活動",
+        "zhCN": "《绝区零》台北西门地下市快闪活动"
+      },
+      "description": {
+        "zh": "本次《絕區零》台北西門地下市快閃活動已圓滿結束，官方已釋出活動現場照片回顧。",
+        "en": "The Zenless Zone Zero pop-up event at Taipei Ximen Underground Mall has officially concluded. Visit the HoYoLAB post for the official photo recap.",
+        "yueHK": "台北西門地下市快閃活動已圓滿結束！官方已喺 HoYoLAB 公開現場精彩花絮同活動回顧相片。"
+      },
+      "partner": "Zenless Zone Zero Pop-Up",
+      "format": "offline",
+      "category": "offline-event",
+      "region": "HK-TW-MO",
+      "status": "ended",
+      "venue": {
+        "zh": "台北市西門地下市",
+        "en": "Ximen Underground Mall, Taipei",
+        "yueHK": "台灣台北市中正區西門地下市"
+      },
+      "startsAt": null,
+      "endsAt": "2026-12-16T04:30:06.000Z",
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/15/7c03fab9bccf63892cdeef0aeb125f6e_6395040503366425921.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47812486",
+      "highlights": [
+        "Taipei Ximen Underground Mall",
+        "Official Photo Recap Available"
+      ],
+      "howToJoin": null,
+      "sources": [
+        "manual"
+      ],
+      "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    }
+  ]
+}

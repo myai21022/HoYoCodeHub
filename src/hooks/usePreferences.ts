@@ -6,8 +6,9 @@ import {
   normalizeStoredLocale,
 } from '../config/locales';
 import { t } from '../data/i18n';
-import type { Locale, LocaleMode, Theme } from '../types';
+import type { Locale, LocaleMode, ServerFilter, Theme } from '../types';
 import { detectVisitorGeo, getCachedGeoCountry } from '../utils/geo';
+import { normalizeServerFilter } from '../utils/server';
 
 const STORAGE_KEY = 'hoyocodehub:prefs:v1';
 
@@ -15,6 +16,7 @@ interface Preferences {
   locale: Locale;
   localeMode: LocaleMode;
   theme: Theme;
+  serverFilter: ServerFilter;
 }
 
 function getDefaultPreferences(): Preferences {
@@ -25,6 +27,7 @@ function getDefaultPreferences(): Preferences {
   let theme: Theme = 'light';
   let locale: Locale = autoLocale;
   let localeMode: LocaleMode = 'auto';
+  let serverFilter: ServerFilter = 'all';
 
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
@@ -35,10 +38,12 @@ function getDefaultPreferences(): Preferences {
           locale: unknown;
           localeMode: unknown;
           theme: unknown;
+          serverFilter: unknown;
         }>;
         if (record.theme === 'light' || record.theme === 'dark') {
           theme = record.theme;
         }
+        serverFilter = normalizeServerFilter(record.serverFilter);
         if (record.localeMode === 'manual') {
           localeMode = 'manual';
           locale = normalizeStoredLocale(record.locale) ?? DEFAULT_LOCALE;
@@ -64,7 +69,7 @@ function getDefaultPreferences(): Preferences {
           }
         }
       }
-      return { locale, localeMode, theme };
+      return { locale, localeMode, theme, serverFilter };
     }
     if (window.matchMedia?.('(prefers-color-scheme: dark)').matches) {
       theme = 'dark';
@@ -73,7 +78,7 @@ function getDefaultPreferences(): Preferences {
     // ignore storage errors
   }
 
-  return { locale, localeMode, theme };
+  return { locale, localeMode, theme, serverFilter };
 }
 
 export function usePreferences() {
@@ -193,14 +198,20 @@ export function usePreferences() {
     }));
   }, []);
 
+  const setServerFilter = useCallback((next: ServerFilter) => {
+    setPrefs((prev) => (prev.serverFilter === next ? prev : { ...prev, serverFilter: next }));
+  }, []);
+
   return {
     locale: prefs.locale,
     localeMode: prefs.localeMode,
     detectedCountry,
     detectingGeo,
     theme: prefs.theme,
+    serverFilter: prefs.serverFilter,
     setLocale,
     setAutoLocale,
     toggleTheme,
+    setServerFilter,
   };
 }

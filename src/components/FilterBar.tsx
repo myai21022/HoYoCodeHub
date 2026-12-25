@@ -1,10 +1,33 @@
 import { AnimatePresence, motion } from 'motion/react';
-import { Check, Copy, EyeOff, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
+import {
+  ArrowUpDown,
+  Check,
+  ChevronDown,
+  Clock,
+  Copy,
+  EyeOff,
+  Globe,
+  RotateCcw,
+  Search,
+  SlidersHorizontal,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { useEffect, useRef } from 'react';
 import type { RefObject } from 'react';
 import { EASE_APPLE, SPRING_SNAPPY } from '../config/motion';
-import { t } from '../data/i18n';
-import type { CodeStatus, Locale } from '../types';
+import { t, type TranslationKey } from '../data/i18n';
+import type { CodeSortMode, CodeStatus, Locale, ServerFilter } from '../types';
+import { SERVER_FILTER_OPTIONS } from '../utils/server';
+
+const SERVER_OPTION_KEYS: Record<ServerFilter, TranslationKey> = {
+  all: 'serverFilterAll',
+  SEA: 'serverOptionSEA',
+  SAR: 'serverOptionSAR',
+  NA: 'serverOptionNA',
+  EU: 'serverOptionEU',
+  CN: 'serverOptionCN',
+};
 
 interface FilterBarProps {
   locale: Locale;
@@ -14,6 +37,11 @@ interface FilterBarProps {
   searchQuery: string;
   hideRedeemed: boolean;
   premiumOnly: boolean;
+  datedOnly: boolean;
+  datedCount: number;
+  sortMode: CodeSortMode;
+  serverFilter: ServerFilter;
+  hasSecondaryFilters: boolean;
   unclaimedVisibleCount: number;
   copiedAll: boolean;
   mobileSearchOpen: boolean;
@@ -22,6 +50,10 @@ interface FilterBarProps {
   onChangeSearch: (value: string) => void;
   onToggleHideRedeemed: () => void;
   onTogglePremiumOnly: () => void;
+  onToggleDatedOnly: () => void;
+  onChangeSortMode: (next: CodeSortMode) => void;
+  onChangeServerFilter: (next: ServerFilter) => void;
+  onResetFilters: () => void;
   onCopyAllUnclaimed: () => void;
   onOpenMobileFilter: () => void;
   onCloseMobileSearch: () => void;
@@ -35,6 +67,11 @@ export function FilterBar({
   searchQuery,
   hideRedeemed,
   premiumOnly,
+  datedOnly,
+  datedCount,
+  sortMode,
+  serverFilter,
+  hasSecondaryFilters,
   unclaimedVisibleCount,
   copiedAll,
   mobileSearchOpen,
@@ -43,12 +80,21 @@ export function FilterBar({
   onChangeSearch,
   onToggleHideRedeemed,
   onTogglePremiumOnly,
+  onToggleDatedOnly,
+  onChangeSortMode,
+  onChangeServerFilter,
+  onResetFilters,
   onCopyAllUnclaimed,
   onOpenMobileFilter,
   onCloseMobileSearch,
 }: FilterBarProps) {
   const mobileSearchRef = useRef<HTMLInputElement | null>(null);
-  const hasFilterDot = (statusTab === 'active' && hideRedeemed) || premiumOnly;
+  const hasFilterDot =
+    (statusTab === 'active' && hideRedeemed) ||
+    premiumOnly ||
+    datedOnly ||
+    sortMode !== 'expiry-soon' ||
+    serverFilter !== 'all';
   const showMobileSearch = mobileSearchOpen || searchQuery.length > 0;
 
   useEffect(() => {
@@ -153,6 +199,13 @@ export function FilterBar({
                 className="search-box__input"
                 value={searchQuery}
                 onChange={(e) => onChangeSearch(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Escape') {
+                    e.preventDefault();
+                    onChangeSearch('');
+                    onCloseMobileSearch();
+                  }
+                }}
                 placeholder={t(locale, 'searchPlaceholder')}
                 aria-label={t(locale, 'searchPlaceholder')}
               />
@@ -172,7 +225,7 @@ export function FilterBar({
         )}
       </AnimatePresence>
 
-      {/* Desktop & Tablet Controls (Unchanged) */}
+      {/* Desktop & Tablet Controls (Primary Row) */}
       <div className="filter-controls filter-controls--desktop">
         <div className="search-box">
           <Search size={15} className="search-box__icon" aria-hidden="true" />
@@ -183,6 +236,12 @@ export function FilterBar({
             className="search-box__input"
             value={searchQuery}
             onChange={(e) => onChangeSearch(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Escape') {
+                e.preventDefault();
+                onChangeSearch('');
+              }
+            }}
             placeholder={t(locale, 'searchPlaceholder')}
             aria-label={t(locale, 'searchPlaceholder')}
           />
@@ -259,6 +318,82 @@ export function FilterBar({
                 ? t(locale, 'copyAllDone', { count: unclaimedVisibleCount })
                 : t(locale, 'copyAllUnclaimed')}
             </span>
+          </motion.button>
+        )}
+      </div>
+
+      {/* Desktop & Tablet Secondary Filter Subbar */}
+      <div className="filter-subbar">
+        <div className="filter-subbar__group">
+          {statusTab === 'active' && (
+            <>
+              <motion.button
+                id="toggle-dated-only"
+                type="button"
+                className={`pill-toggle pill-toggle--compact ${datedOnly ? 'pill-toggle--on' : ''}`}
+                onClick={onToggleDatedOnly}
+                whileTap={{ scale: 0.95 }}
+                transition={SPRING_SNAPPY}
+                aria-pressed={datedOnly}
+              >
+                <Clock size={13} strokeWidth={2.1} />
+                <span>{t(locale, 'datedOnly')}</span>
+                <span className="pill-toggle__count">{datedCount}</span>
+              </motion.button>
+
+              <label
+                className={`filter-select-wrap ${sortMode !== 'expiry-soon' ? 'filter-select-wrap--active' : ''}`}
+                htmlFor="select-sort-mode"
+              >
+                <ArrowUpDown size={13} strokeWidth={2.1} className="filter-select-wrap__icon" aria-hidden="true" />
+                <select
+                  id="select-sort-mode"
+                  className="filter-select"
+                  value={sortMode}
+                  onChange={(e) => onChangeSortMode(e.target.value as CodeSortMode)}
+                  aria-label={t(locale, 'sortLabel')}
+                >
+                  <option value="expiry-soon">{t(locale, 'sortExpirySoon')}</option>
+                  <option value="newest">{t(locale, 'sortNewest')}</option>
+                </select>
+                <ChevronDown size={13} strokeWidth={2.1} className="filter-select-wrap__chevron" aria-hidden="true" />
+              </label>
+            </>
+          )}
+
+          <label
+            className={`filter-select-wrap ${serverFilter !== 'all' ? 'filter-select-wrap--active' : ''}`}
+            htmlFor="select-server-filter"
+          >
+            <Globe size={13} strokeWidth={2.1} className="filter-select-wrap__icon" aria-hidden="true" />
+            <select
+              id="select-server-filter"
+              className="filter-select"
+              value={serverFilter}
+              onChange={(e) => onChangeServerFilter(e.target.value as ServerFilter)}
+              aria-label={t(locale, 'serverLabel')}
+            >
+              {SERVER_FILTER_OPTIONS.map((option) => (
+                <option key={option} value={option}>
+                  {t(locale, SERVER_OPTION_KEYS[option])}
+                </option>
+              ))}
+            </select>
+            <ChevronDown size={13} strokeWidth={2.1} className="filter-select-wrap__chevron" aria-hidden="true" />
+          </label>
+        </div>
+
+        {hasSecondaryFilters && (
+          <motion.button
+            id="btn-reset-filters-inline"
+            type="button"
+            className="filter-reset-btn"
+            onClick={onResetFilters}
+            whileTap={{ scale: 0.95 }}
+            transition={SPRING_SNAPPY}
+          >
+            <RotateCcw size={12} strokeWidth={2.2} />
+            <span>{t(locale, 'emptyResetBtn')}</span>
           </motion.button>
         )}
       </div>

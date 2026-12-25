@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { Copy, Download, Trash2, Upload, X } from 'lucide-react';
+import { Copy, Download, Star, Trash2, Upload, X } from 'lucide-react';
 import { GAME_ORDER, GAMES } from '../config/games';
 import { SHEET_BACKDROP_VARIANTS, SHEET_SURFACE_VARIANTS, SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
@@ -12,12 +12,13 @@ interface BackupModalProps {
   locale: Locale;
   redeemed: RedeemedMap;
   completedQuestsCount: number;
+  savedCollabsCount: number;
   onClose: () => void;
   onCreatePayload: () => BackupPayload;
   onImport: (
     jsonText: string,
     mode: 'merge' | 'replace'
-  ) => { ok: boolean; count: number; questCount?: number };
+  ) => { ok: boolean; count: number; questCount?: number; collabCount?: number };
   onClearGame: (gameId: GameId) => void;
   onClearAll: () => void;
   onNotify: (kind: 'success' | 'warning' | 'info', message: string) => void;
@@ -28,6 +29,7 @@ export function BackupModal({
   locale,
   redeemed,
   completedQuestsCount,
+  savedCollabsCount,
   onClose,
   onCreatePayload,
   onImport,
@@ -89,12 +91,14 @@ export function BackupModal({
     const res = onImport(raw, importMode);
     if (res.ok) {
       setPasteText('');
-      const base = t(locale, 'toastBackupImported', { count: res.count });
-      const msg =
-        res.questCount && res.questCount > 0
-          ? `${base} · ${t(locale, 'backupQuestsCount', { count: res.questCount })}`
-          : base;
-      onNotify('success', msg);
+      const parts = [t(locale, 'toastBackupImported', { count: res.count })];
+      if (res.questCount && res.questCount > 0) {
+        parts.push(t(locale, 'backupQuestsCount', { count: res.questCount }));
+      }
+      if (res.collabCount && res.collabCount > 0) {
+        parts.push(t(locale, 'backupCollabsCount', { count: res.collabCount }));
+      }
+      onNotify('success', parts.join(' · '));
     } else {
       onNotify('warning', t(locale, 'toastBackupError'));
     }
@@ -198,6 +202,17 @@ export function BackupModal({
                   </span>
                   <span className="backup-quests-row__count">
                     {t(locale, 'backupQuestsCount', { count: completedQuestsCount })}
+                  </span>
+                </div>
+                <div className="backup-collabs-row">
+                  <span className="backup-collabs-row__name">
+                    <span className="backup-collabs-row__icon" aria-hidden="true">
+                      <Star size={13} strokeWidth={2.3} fill="currentColor" />
+                    </span>
+                    <span>{t(locale, 'backupCollabsSummary')}</span>
+                  </span>
+                  <span className="backup-collabs-row__count">
+                    {t(locale, 'backupCollabsCount', { count: savedCollabsCount })}
                   </span>
                 </div>
               </div>

@@ -1,17 +1,19 @@
 {
   "name": "hoyocodehub",
   "private": true,
-  "version": "1.1.1",
+  "version": "1.2.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "sync": "node scripts/sync-codes.mjs && node scripts/sync-quests.mjs",
+    "sync": "node scripts/sync-codes.mjs && node scripts/sync-quests.mjs && node scripts/sync-collabs.mjs",
     "sync:codes": "node scripts/sync-codes.mjs",
     "sync:quests": "node scripts/sync-quests.mjs",
     "sync:quests:dry": "node scripts/sync-quests.mjs --dry-run",
+    "sync:collabs": "node scripts/sync-collabs.mjs",
+    "sync:collabs:dry": "node scripts/sync-collabs.mjs --dry-run",
     "sync:dry": "node scripts/sync-codes.mjs --dry-run",
     "test": "vitest run"
   },

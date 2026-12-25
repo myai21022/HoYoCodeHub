@@ -1,15 +1,21 @@
 import { useCallback, useEffect, useState } from 'react';
 import { GAME_ORDER, makeCodeKey } from '../config/games';
-import type { BackupPayload, CompletedQuestsMap, GameId, RedeemedMap } from '../types';
+import type {
+  BackupPayload,
+  CompletedQuestsMap,
+  GameId,
+  RedeemedMap,
+  SavedCollabsMap,
+} from '../types';
 
 const STORAGE_KEY = 'hoyocodehub:redeemed:v1';
 const VALID_GAME_IDS = new Set<string>(GAME_ORDER);
 
-function cleanCompletedQuests(raw: unknown): CompletedQuestsMap {
+function cleanIdTimestampMap(raw: unknown): Record<string, string> {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return {};
   }
-  const cleaned: CompletedQuestsMap = {};
+  const cleaned: Record<string, string> = {};
   for (const [key, value] of Object.entries(raw)) {
     if (typeof key === 'string' && typeof value === 'string') {
       const trimmedKey = key.trim();
@@ -66,7 +72,8 @@ export function validateBackupJson(jsonText: string): BackupPayload | null {
       }
     }
 
-    const completedQuests = cleanCompletedQuests(parsed.completedQuests);
+    const completedQuests = cleanIdTimestampMap(parsed.completedQuests);
+    const savedCollabs = cleanIdTimestampMap(parsed.savedCollabs);
     const payload: BackupPayload = {
       app: 'HoYoCodeHub',
       version: 1,
@@ -76,6 +83,9 @@ export function validateBackupJson(jsonText: string): BackupPayload | null {
     };
     if (Object.keys(completedQuests).length > 0) {
       payload.completedQuests = completedQuests;
+    }
+    if (Object.keys(savedCollabs).length > 0) {
+      payload.savedCollabs = savedCollabs;
     }
 
     return payload;
@@ -125,6 +135,26 @@ export function useRedeemed() {
     });
   }, []);
 
+  const markManyRedeemed = useCallback((items: Array<{ gameId: GameId; code: string }>): number => {
+    if (items.length === 0) return 0;
+    const timestamp = new Date().toISOString();
+    let added = 0;
+    setRedeemed((prev) => {
+      let count = 0;
+      let next: RedeemedMap | null = null;
+      for (const item of items) {
+        const key = makeCodeKey(item.gameId, item.code);
+        if (prev[key] || next?.[key]) continue;
+        if (!next) next = { ...prev };
+        next[key] = timestamp;
+        count += 1;
+      }
+      added = count;
+      return next ?? prev;
+    });
+    return added;
+  }, []);
+
   const clearGame = useCallback((gameId: GameId) => {
     const prefix = `${gameId}:`;
     setRedeemed((prev) => {
@@ -141,16 +171,20 @@ export function useRedeemed() {
   }, []);
 
   const createBackupPayload = useCallback(
-    (completedQuests?: CompletedQuestsMap): BackupPayload => {
+    (completedQuests?: CompletedQuestsMap, savedCollabs?: SavedCollabsMap): BackupPayload => {
       const payload: BackupPayload = {
         app: 'HoYoCodeHub',
         version: 1,
         exportedAt: new Date().toISOString(),
         redeemed,
       };
-      const cleanedQuests = cleanCompletedQuests(completedQuests);
+      const cleanedQuests = cleanIdTimestampMap(completedQuests);
       if (Object.keys(cleanedQuests).length > 0) {
         payload.completedQuests = cleanedQuests;
+      }
+      const cleanedCollabs = cleanIdTimestampMap(savedCollabs);
+      if (Object.keys(cleanedCollabs).length > 0) {
+        payload.savedCollabs = cleanedCollabs;
       }
       return payload;
     },
@@ -161,20 +195,34 @@ export function useRedeemed() {
     (
       jsonText: string,
       mode: 'merge' | 'replace'
-    ): { ok: boolean; count: number; questCount: number; completedQuests?: CompletedQuestsMap } => {
+    ): {
+      ok: boolean;
+      count: number;
+      questCount: number;
+      collabCount: number;
+      completedQuests?: CompletedQuestsMap;
+      savedCollabs?: SavedCollabsMap;
+    } => {
       const validated = validateBackupJson(jsonText);
-      if (!validated) return { ok: false, count: 0, questCount: 0 };
+      if (!validated) return { ok: false, count: 0, questCount: 0, collabCount: 0 };
       const count = Object.keys(validated.redeemed).length;
       const questCount = validated.completedQuests
         ? Object.keys(validated.completedQuests).length
         : 0;
+      const collabCount = validated.savedCollabs
+        ? Object.keys(validated.savedCollabs).length
+        : 0;
       setRedeemed((prev) =>
         mode === 'replace' ? validated.redeemed : { ...prev, ...validated.redeemed }
       );
-      if (validated.completedQuests) {
-        return { ok: true, count, questCount, completedQuests: validated.completedQuests };
-      }
-      return { ok: true, count, questCount };
+      return {
+        ok: true,
+        count,
+        questCount,
+        collabCount,
+        ...(validated.completedQuests ? { completedQuests: validated.completedQuests } : {}),
+        ...(validated.savedCollabs ? { savedCollabs: validated.savedCollabs } : {}),
+      };
     },
     []
   );
@@ -184,6 +232,7 @@ export function useRedeemed() {
     isRedeemed,
     toggleRedeemed,
     markRedeemed,
+    markManyRedeemed,
     clearGame,
     clearAll,
     createBackupPayload,

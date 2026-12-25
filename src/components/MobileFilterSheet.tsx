@@ -1,10 +1,30 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { ArrowUpRight, EyeOff, RotateCcw, Sparkles, X } from 'lucide-react';
+import {
+  ArrowUpDown,
+  ArrowUpRight,
+  ChevronDown,
+  Clock,
+  EyeOff,
+  Globe,
+  RotateCcw,
+  Sparkles,
+  X,
+} from 'lucide-react';
 import { GAMES } from '../config/games';
 import { SHEET_BACKDROP_VARIANTS, SHEET_SURFACE_VARIANTS, SPRING_SNAPPY } from '../config/motion';
-import { t } from '../data/i18n';
-import type { CodeStatus, GameFilter, Locale } from '../types';
+import { t, type TranslationKey } from '../data/i18n';
+import type { CodeSortMode, CodeStatus, GameFilter, Locale, ServerFilter } from '../types';
+import { SERVER_FILTER_OPTIONS } from '../utils/server';
+
+const SERVER_OPTION_KEYS: Record<ServerFilter, TranslationKey> = {
+  all: 'serverFilterAll',
+  SEA: 'serverOptionSEA',
+  SAR: 'serverOptionSAR',
+  NA: 'serverOptionNA',
+  EU: 'serverOptionEU',
+  CN: 'serverOptionCN',
+};
 
 interface MobileFilterSheetProps {
   open: boolean;
@@ -13,10 +33,17 @@ interface MobileFilterSheetProps {
   statusTab: CodeStatus;
   hideRedeemed: boolean;
   premiumOnly: boolean;
+  datedOnly: boolean;
+  datedCount: number;
+  sortMode: CodeSortMode;
+  serverFilter: ServerFilter;
   hasActiveFilters: boolean;
   onClose: () => void;
   onToggleHideRedeemed: () => void;
   onTogglePremiumOnly: () => void;
+  onToggleDatedOnly: () => void;
+  onChangeSortMode: (next: CodeSortMode) => void;
+  onChangeServerFilter: (next: ServerFilter) => void;
   onResetFilters: () => void;
 }
 
@@ -27,10 +54,17 @@ export function MobileFilterSheet({
   statusTab,
   hideRedeemed,
   premiumOnly,
+  datedOnly,
+  datedCount,
+  sortMode,
+  serverFilter,
   hasActiveFilters,
   onClose,
   onToggleHideRedeemed,
   onTogglePremiumOnly,
+  onToggleDatedOnly,
+  onChangeSortMode,
+  onChangeServerFilter,
   onResetFilters,
 }: MobileFilterSheetProps) {
   useEffect(() => {
@@ -124,6 +158,78 @@ export function MobileFilterSheet({
                     <span className="ios-switch__thumb" />
                   </span>
                 </button>
+
+                {statusTab === 'active' && (
+                  <button
+                    id="mobile-filter-dated-only"
+                    type="button"
+                    className="ios-list-row"
+                    aria-pressed={datedOnly}
+                    onClick={onToggleDatedOnly}
+                  >
+                    <span className="ios-list-row__left">
+                      <span className="ios-list-row__icon" aria-hidden="true">
+                        <Clock size={16} />
+                      </span>
+                      <span className="ios-list-row__label">{t(locale, 'datedOnly')}</span>
+                    </span>
+                    <span className="ios-list-row__right">
+                      <span className="pill-toggle__count">{datedCount}</span>
+                      <span className={`ios-switch ${datedOnly ? 'ios-switch--on' : ''}`} aria-hidden="true">
+                        <span className="ios-switch__thumb" />
+                      </span>
+                    </span>
+                  </button>
+                )}
+              </div>
+
+              <div className="ios-list-group">
+                {statusTab === 'active' && (
+                  <label className="ios-list-row ios-list-row--select" htmlFor="mobile-filter-sort">
+                    <span className="ios-list-row__left">
+                      <span className="ios-list-row__icon" aria-hidden="true">
+                        <ArrowUpDown size={16} />
+                      </span>
+                      <span className="ios-list-row__label">{t(locale, 'sortLabel')}</span>
+                    </span>
+                    <span className="ios-inline-select-wrap">
+                      <select
+                        id="mobile-filter-sort"
+                        className="ios-inline-select"
+                        value={sortMode}
+                        onChange={(e) => onChangeSortMode(e.target.value as CodeSortMode)}
+                      >
+                        <option value="expiry-soon">{t(locale, 'sortExpirySoon')}</option>
+                        <option value="newest">{t(locale, 'sortNewest')}</option>
+                      </select>
+                      <ChevronDown size={14} className="ios-inline-select__chevron" aria-hidden="true" />
+                    </span>
+                  </label>
+                )}
+
+                <label className="ios-list-row ios-list-row--select" htmlFor="mobile-filter-server">
+                  <span className="ios-list-row__left">
+                    <span className="ios-list-row__icon" aria-hidden="true">
+                      <Globe size={16} />
+                    </span>
+                    <span className="ios-list-row__label">{t(locale, 'serverLabel')}</span>
+                  </span>
+                  <span className="ios-inline-select-wrap">
+                    <select
+                      id="mobile-filter-server"
+                      className="ios-inline-select"
+                      value={serverFilter}
+                      onChange={(e) => onChangeServerFilter(e.target.value as ServerFilter)}
+                    >
+                      {SERVER_FILTER_OPTIONS.map((option) => (
+                        <option key={option} value={option}>
+                          {t(locale, SERVER_OPTION_KEYS[option])}
+                        </option>
+                      ))}
+                    </select>
+                    <ChevronDown size={14} className="ios-inline-select__chevron" aria-hidden="true" />
+                  </span>
+                </label>
               </div>
 
               {currentMeta && (

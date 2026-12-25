@@ -2,10 +2,16 @@ import { describe, expect, it } from 'vitest';
 import { buildRedeemUrl, makeCodeKey } from '../src/config/games';
 import { extractPremiumAmount, isPremiumReward, localizeReward } from '../src/data/rewards';
 import { validateBackupJson } from '../src/hooks/useRedeemed';
-import type { Locale, QuestsDataset } from '../src/types';
-import { getQuestsApiStatus } from '../src/utils/apiStatus';
+import type { CollabsDataset, FlattenedCodeEntry, Locale, QuestsDataset } from '../src/types';
+import { getCollabsApiStatus, getQuestsApiStatus } from '../src/utils/apiStatus';
 import { formatMonthDay, getExpiryInfo, isCodeExpiredByClock } from '../src/utils/date';
 import { buildRouteHash, parseRouteHash } from '../src/utils/routing';
+import {
+  getRestrictedServerBadgeLabel,
+  isCodeCompatibleWithServer,
+  normalizeServerFilter,
+  sortVisibleCodes,
+} from '../src/utils/server';
 
 const ALL_LOCALES: readonly Locale[] = [
   'yue-HK',
@@ -328,6 +334,43 @@ describe('frontend utility helpers', () => {
     );
     expect(withInvalidQuestsOnly && 'completedQuests' in withInvalidQuestsOnly).toBe(false);
 
+    expect(wrapped && 'savedCollabs' in wrapped).toBe(false);
+
+    const withCollabs = validateBackupJson(
+      JSON.stringify({
+        app: 'HoYoCodeHub',
+        version: 1,
+        exportedAt: '2026-12-25T00:00:00.000Z',
+        redeemed: {
+          'hsr:STARRAILGIFT': '2026-12-25T01:00:00.000Z',
+        },
+        savedCollabs: {
+          ' collab-1 ': '2026-12-25T02:00:00.000Z',
+          '': '2026-12-25T03:00:00.000Z',
+          '   ': '2026-12-25T04:00:00.000Z',
+          'collab-bad': 123,
+          'collab-2': '2026-12-25T05:00:00.000Z',
+        },
+      })
+    );
+    expect(withCollabs?.savedCollabs).toEqual({
+      'collab-1': '2026-12-25T02:00:00.000Z',
+      'collab-2': '2026-12-25T05:00:00.000Z',
+    });
+
+    const withInvalidCollabsOnly = validateBackupJson(
+      JSON.stringify({
+        app: 'HoYoCodeHub',
+        version: 1,
+        redeemed: {},
+        savedCollabs: {
+          '  ': 'bad',
+          badVal: false,
+        },
+      })
+    );
+    expect(withInvalidCollabsOnly && 'savedCollabs' in withInvalidCollabsOnly).toBe(false);
+
     expect(validateBackupJson('not json')).toBeNull();
   });
 
@@ -347,6 +390,9 @@ describe('frontend utility helpers', () => {
     expect(parseRouteHash('#/quests', true)).toEqual({ page: 'quests', game: 'all' });
     expect(parseRouteHash('#/quests/genshin', false)).toEqual({ page: 'quests', game: 'genshin' });
     expect(parseRouteHash('#/quests/unknown', true)).toEqual({ page: 'quests', game: 'all' });
+    expect(parseRouteHash('#/collabs', true)).toEqual({ page: 'collabs', game: 'all' });
+    expect(parseRouteHash('#/collabs/hsr', false)).toEqual({ page: 'collabs', game: 'hsr' });
+    expect(parseRouteHash('#/collabs/unknown', true)).toEqual({ page: 'collabs', game: 'all' });
     expect(buildRouteHash('home', 'all')).toBe('#/home');
     expect(buildRouteHash('codes', 'all')).toBe('#/codes');
     expect(buildRouteHash('codes', 'hsr')).toBe('#/codes/hsr');
@@ -355,6 +401,8 @@ describe('frontend utility helpers', () => {
     expect(buildRouteHash('codes', 'hna')).toBe('#/codes/hna');
     expect(buildRouteHash('quests', 'all')).toBe('#/quests');
     expect(buildRouteHash('quests', 'genshin')).toBe('#/quests/genshin');
+    expect(buildRouteHash('collabs', 'all')).toBe('#/collabs');
+    expect(buildRouteHash('collabs', 'hsr')).toBe('#/collabs/hsr');
   });
 
   it('derives overall quests API status from sourceDetails with sourceStatus fallback', () => {
@@ -399,6 +447,45 @@ describe('frontend utility helpers', () => {
     expect(getQuestsApiStatus(makeDataset({}, 'unavailable', 'unavailable'))).toBe('unavailable');
     expect(getQuestsApiStatus(makeDataset({ discordquest: 'ok', aamiaa: 'ok' }))).toBe('ok');
     expect(getQuestsApiStatus(makeDataset({ discordquest: 'ok', aamiaa: 'unavailable' }))).toBe(
+      'partial'
+    );
+  });
+
+  it('derives overall collabs API status from sourceDetails with sourceStatus fallback', () => {
+    const makeCollabsDataset = (
+      sourceStatus: Record<string, string>,
+      newsStatus?: 'ok' | 'partial' | 'unavailable' | 'seed'
+    ): CollabsDataset => ({
+      schemaVersion: 1,
+      updatedAt: '2026-12-25T00:00:00.000Z',
+      sourceStatus,
+      ...(newsStatus
+        ? {
+            sourceDetails: {
+              'hoyoverse-news': {
+                status: newsStatus,
+                endpoint: 'https://example.invalid/news',
+                okGames: 6,
+                totalGames: 7,
+                scannedPosts: 40,
+                matchedCollabs: 4,
+                avgLatencyMs: 140,
+              },
+              manual: { overrideCount: 0, forceExpireCount: 0 },
+            },
+          }
+        : {}),
+      collabs: [],
+    });
+
+    expect(getCollabsApiStatus(null)).toBe('seed');
+    expect(getCollabsApiStatus(makeCollabsDataset({}))).toBe('seed');
+    expect(getCollabsApiStatus(makeCollabsDataset({}, 'seed'))).toBe('seed');
+    expect(getCollabsApiStatus(makeCollabsDataset({}, 'ok'))).toBe('ok');
+    expect(getCollabsApiStatus(makeCollabsDataset({}, 'partial'))).toBe('partial');
+    expect(getCollabsApiStatus(makeCollabsDataset({}, 'unavailable'))).toBe('unavailable');
+    expect(getCollabsApiStatus(makeCollabsDataset({ 'hoyoverse-news': 'ok' }))).toBe('ok');
+    expect(getCollabsApiStatus(makeCollabsDataset({ 'hoyoverse-news': 'partial' }))).toBe(
       'partial'
     );
   });
@@ -480,5 +567,133 @@ describe('frontend utility helpers', () => {
         nowMs
       )
     ).toBe(false);
+  });
+
+  it('normalizes stored server filter values safely with fallback to all', () => {
+    expect(normalizeServerFilter('all')).toBe('all');
+    expect(normalizeServerFilter('SEA')).toBe('SEA');
+    expect(normalizeServerFilter('SAR')).toBe('SAR');
+    expect(normalizeServerFilter('NA')).toBe('NA');
+    expect(normalizeServerFilter('EU')).toBe('EU');
+    expect(normalizeServerFilter('CN')).toBe('CN');
+    expect(normalizeServerFilter('GLOBAL')).toBe('all');
+    expect(normalizeServerFilter('ALL')).toBe('all');
+    expect(normalizeServerFilter('jp')).toBe('all');
+    expect(normalizeServerFilter(undefined)).toBe('all');
+    expect(normalizeServerFilter(null)).toBe('all');
+    expect(normalizeServerFilter(123)).toBe('all');
+  });
+
+  it('matches code compatibility with server filters without hiding unlisted entries', () => {
+    expect(isCodeCompatibleWithServer({}, 'SEA')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: [] }, 'CN')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['ALL'] }, 'CN')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['ALL'] }, 'NA')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['GLOBAL'] }, 'SEA')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['GLOBAL'] }, 'SAR')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['GLOBAL'] }, 'NA')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['GLOBAL'] }, 'EU')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['GLOBAL'] }, 'CN')).toBe(false);
+    expect(isCodeCompatibleWithServer({ servers: ['CN'] }, 'CN')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['CN'] }, 'SEA')).toBe(false);
+    expect(isCodeCompatibleWithServer({ servers: ['NA', 'EU'] }, 'NA')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['NA', 'EU'] }, 'EU')).toBe(true);
+    expect(isCodeCompatibleWithServer({ servers: ['NA', 'EU'] }, 'SEA')).toBe(false);
+    expect(isCodeCompatibleWithServer({ servers: ['CN'] }, 'all')).toBe(true);
+  });
+
+  it('formats restricted server badge labels and suppresses ALL/GLOBAL badges', () => {
+    expect(getRestrictedServerBadgeLabel({ servers: ['ALL'], regional: true }, 'en')).toBeNull();
+    expect(getRestrictedServerBadgeLabel({ servers: ['GLOBAL'], regional: true }, 'zh-HK')).toBeNull();
+    expect(getRestrictedServerBadgeLabel({ servers: ['CN'], regional: true }, 'zh-HK')).toBe('國服限定');
+    expect(getRestrictedServerBadgeLabel({ servers: ['CN'], regional: true }, 'en')).toBe('CN only');
+    expect(getRestrictedServerBadgeLabel({ servers: ['SEA'], regional: true }, 'en')).toBe('SEA only');
+    expect(getRestrictedServerBadgeLabel({ servers: ['SAR'], regional: true }, 'en')).toBe('TW/HK/MO');
+    expect(getRestrictedServerBadgeLabel({ servers: ['NA'], regional: true }, 'en')).toBe('NA only');
+    expect(getRestrictedServerBadgeLabel({ servers: ['EU'], regional: true }, 'en')).toBe('EU only');
+    expect(getRestrictedServerBadgeLabel({ servers: ['NA', 'EU'], regional: true }, 'en')).toBe('NA / EU');
+    expect(getRestrictedServerBadgeLabel({ regional: true }, 'en')).toBe('Regional');
+    expect(getRestrictedServerBadgeLabel({ regional: false }, 'en')).toBeNull();
+  });
+
+  it('sorts visible codes by expiry-soon and newest without mutating the input array', () => {
+    const makeCode = (
+      code: string,
+      overrides: Partial<FlattenedCodeEntry> = {}
+    ): FlattenedCodeEntry => ({
+      gameId: 'genshin',
+      key: `genshin:${code}`,
+      code,
+      status: 'active',
+      rewards: [],
+      sources: ['test'],
+      permanent: false,
+      regional: false,
+      firstSeenAt: '2026-12-20T00:00:00.000Z',
+      expiresAt: null,
+      expiredAt: null,
+      note: null,
+      ...overrides,
+    });
+
+    const input: FlattenedCodeEntry[] = [
+      makeCode('PERM_OLD', { permanent: true, firstSeenAt: '2026-12-01T00:00:00.000Z' }),
+      makeCode('UNDATED_NEW', { firstSeenAt: '2026-12-24T00:00:00.000Z' }),
+      makeCode('UNDATED_TIE_B', { firstSeenAt: '2026-12-22T00:00:00.000Z' }),
+      makeCode('UNDATED_TIE_A', { firstSeenAt: '2026-12-22T00:00:00.000Z' }),
+      makeCode('EXP_LATER', {
+        expiresAt: '2026-12-30T00:00:00.000Z',
+        firstSeenAt: '2026-12-23T00:00:00.000Z',
+      }),
+      makeCode('EXP_SOON', {
+        expiresAt: '2026-12-26T00:00:00.000Z',
+        firstSeenAt: '2026-12-21T00:00:00.000Z',
+      }),
+      makeCode('PERM_NEW', { permanent: true, firstSeenAt: '2026-12-25T00:00:00.000Z' }),
+    ];
+    const snapshot = input.map((c) => c.code);
+
+    const byExpiry = sortVisibleCodes(input, 'expiry-soon').map((c) => c.code);
+    expect(byExpiry).toEqual([
+      'EXP_SOON',
+      'EXP_LATER',
+      'UNDATED_NEW',
+      'UNDATED_TIE_A',
+      'UNDATED_TIE_B',
+      'PERM_NEW',
+      'PERM_OLD',
+    ]);
+
+    const byNewest = sortVisibleCodes(input, 'newest').map((c) => c.code);
+    expect(byNewest).toEqual([
+      'PERM_NEW',
+      'UNDATED_NEW',
+      'EXP_LATER',
+      'UNDATED_TIE_A',
+      'UNDATED_TIE_B',
+      'EXP_SOON',
+      'PERM_OLD',
+    ]);
+
+    // Tie-breaker on newest with same firstSeenAt: valid expiry ascending before undated
+    const tieInput: FlattenedCodeEntry[] = [
+      makeCode('SAME_UNDATED', { firstSeenAt: '2026-12-24T00:00:00.000Z' }),
+      makeCode('SAME_LATER', {
+        firstSeenAt: '2026-12-24T00:00:00.000Z',
+        expiresAt: '2026-12-31T00:00:00.000Z',
+      }),
+      makeCode('SAME_SOONER', {
+        firstSeenAt: '2026-12-24T00:00:00.000Z',
+        expiresAt: '2026-12-27T00:00:00.000Z',
+      }),
+    ];
+    expect(sortVisibleCodes(tieInput, 'newest').map((c) => c.code)).toEqual([
+      'SAME_SOONER',
+      'SAME_LATER',
+      'SAME_UNDATED',
+    ]);
+
+    // Original input must remain unmutated
+    expect(input.map((c) => c.code)).toEqual(snapshot);
   });
 });

@@ -1,34 +1,37 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
 import { ArrowUpRight, Inbox, RotateCcw, WifiOff } from 'lucide-react';
 import { GAME_ORDER, GAMES } from './config/games';
+import { HOME_SLIDE_IDS } from './config/home';
 import { LOCALE_META } from './config/locales';
-import { EASE_APPLE, SPRING_GENTLE, STATUS_PANEL_VARIANTS } from './config/motion';
-import { t } from './data/i18n';
+import { EASE_APPLE, SPRING_GENTLE, SPRING_SNAPPY, STATUS_PANEL_VARIANTS } from './config/motion';
+import { resolveLocalizedNote, t } from './data/i18n';
 import { isPremiumReward, localizeReward } from './data/rewards';
+import { useAppleLiquidGlass } from './hooks/useAppleLiquidGlass';
 import { useCodes } from './hooks/useCodes';
+import { useCollabs } from './hooks/useCollabs';
 import { useCompletedQuests } from './hooks/useCompletedQuests';
 import { usePreferences } from './hooks/usePreferences';
 import { useQuests } from './hooks/useQuests';
 import { useRedeemed } from './hooks/useRedeemed';
+import { useSavedCollabs } from './hooks/useSavedCollabs';
 import { buildRouteHash, parseRouteHash } from './utils/routing';
+import { isCodeCompatibleWithServer, sortVisibleCodes } from './utils/server';
 import { ActiveQuestBanner } from './components/ActiveQuestBanner';
-import { BackupModal } from './components/BackupModal';
 import { CodeCard } from './components/CodeCard';
 import { DynamicIslandBar } from './components/DynamicIslandBar';
 import { FilterBar } from './components/FilterBar';
 import { Footer } from './components/Footer';
 import { GameTabs } from './components/GameTabs';
-import { GuideModal } from './components/GuideModal';
 import { Header } from './components/Header';
-import { HomePage, HomeSnapNav } from './components/HomePage';
+import { HomeSnapNav } from './components/HomeSnapNav';
 import { MobileFilterSheet } from './components/MobileFilterSheet';
 import { MobileMenuSheet } from './components/MobileMenuSheet';
-import { QuestsPage } from './components/QuestsPage';
-import { SPRING_SNAPPY } from './config/motion';
 import type {
   AppPage,
+  CodeSortMode,
   CodeStatus,
+  CollabEntry,
   DiscordQuestEntry,
   DynamicIslandToast,
   FlattenedCodeEntry,
@@ -38,8 +41,23 @@ import type {
   PendingRedeemPrompt,
 } from './types';
 
+const HomePage = lazy(() =>
+  import('./components/HomePage').then((mod) => ({ default: mod.HomePage }))
+);
+const QuestsPage = lazy(() =>
+  import('./components/QuestsPage').then((mod) => ({ default: mod.QuestsPage }))
+);
+const CollabsPage = lazy(() =>
+  import('./components/CollabsPage').then((mod) => ({ default: mod.CollabsPage }))
+);
+const GuideModal = lazy(() =>
+  import('./components/GuideModal').then((mod) => ({ default: mod.GuideModal }))
+);
+const BackupModal = lazy(() =>
+  import('./components/BackupModal').then((mod) => ({ default: mod.BackupModal }))
+);
+
 const DESKTOP_BREAKPOINT = 860;
-const HOME_SLIDE_IDS = ['home-hero', 'home-about', 'home-api', 'home-disclaimer'] as const;
 
 function getInitialRoute() {
   const isDesktop =
@@ -50,8 +68,18 @@ function getInitialRoute() {
 
 export default function App() {
   const initialRoute = useMemo(() => getInitialRoute(), []);
-  const { locale, localeMode, detectedCountry, theme, setLocale, setAutoLocale, toggleTheme } =
-    usePreferences();
+  const {
+    locale,
+    localeMode,
+    detectedCountry,
+    theme,
+    serverFilter,
+    setLocale,
+    setAutoLocale,
+    toggleTheme,
+    setServerFilter,
+  } = usePreferences();
+  useAppleLiquidGlass();
   const { dataset, allCodes, loading, error, reload } = useCodes();
   const {
     dataset: questsDataset,
@@ -61,10 +89,19 @@ export default function App() {
     reload: reloadQuests,
   } = useQuests();
   const {
+    dataset: collabsDataset,
+    allCollabs,
+    nowMs: collabsNowMs,
+    loading: collabsLoading,
+    error: collabsError,
+    reload: reloadCollabs,
+  } = useCollabs();
+  const {
     redeemed,
     isRedeemed,
     toggleRedeemed,
     markRedeemed,
+    markManyRedeemed,
     clearGame,
     clearAll,
     createBackupPayload,
@@ -75,6 +112,11 @@ export default function App() {
     toggleQuestCompleted,
     importCompletedQuests,
   } = useCompletedQuests();
+  const {
+    savedCollabs,
+    toggleCollabSaved,
+    importSavedCollabs,
+  } = useSavedCollabs();
 
   const [page, setPage] = useState<AppPage>(initialRoute.page);
   const [selectedGame, setSelectedGame] = useState<GameFilter>(initialRoute.game);
@@ -83,6 +125,8 @@ export default function App() {
   const [searchQuery, setSearchQuery] = useState('');
   const [hideRedeemed, setHideRedeemed] = useState(false);
   const [premiumOnly, setPremiumOnly] = useState(false);
+  const [datedOnly, setDatedOnly] = useState(false);
+  const [sortMode, setSortMode] = useState<CodeSortMode>('expiry-soon');
   const [copiedAll, setCopiedAll] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
 
@@ -97,13 +141,29 @@ export default function App() {
   const [mobileFilterOpen, setMobileFilterOpen] = useState(false);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [questMobileSearchOpen, setQuestMobileSearchOpen] = useState(false);
+  const [collabMobileSearchOpen, setCollabMobileSearchOpen] = useState(false);
   const [toast, setToast] = useState<DynamicIslandToast | null>(null);
   const [prompt, setPrompt] = useState<PendingRedeemPrompt | null>(null);
 
   const toastTimerRef = useRef<number | null>(null);
+  const batchPromptTimerRef = useRef<number | null>(null);
   const toastSeqRef = useRef(0);
   const searchInputRef = useRef<HTMLInputElement | null>(null);
   const questSearchInputRef = useRef<HTMLInputElement | null>(null);
+  const collabSearchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const clearBatchPromptTimer = useCallback(() => {
+    if (batchPromptTimerRef.current !== null) {
+      window.clearTimeout(batchPromptTimerRef.current);
+      batchPromptTimerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      clearBatchPromptTimer();
+    };
+  }, [clearBatchPromptTimer]);
 
   const anyModalOpen = guideOpen || backupOpen || mobileMenuOpen || mobileFilterOpen;
 
@@ -135,7 +195,7 @@ export default function App() {
     if (window.location.hash !== nextHash) {
       window.location.hash = nextHash;
     }
-    if (nextPage === 'codes' || nextPage === 'quests') {
+    if (nextPage === 'codes' || nextPage === 'quests' || nextPage === 'collabs') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }, [selectedGame]);
@@ -168,6 +228,10 @@ export default function App() {
   const handleToggleMobileSearch = useCallback(() => {
     if (page === 'quests') {
       setQuestMobileSearchOpen((prev) => !prev);
+      return;
+    }
+    if (page === 'collabs') {
+      setCollabMobileSearchOpen((prev) => !prev);
       return;
     }
     if (page !== 'codes') {
@@ -220,6 +284,24 @@ export default function App() {
     }
   }, []);
 
+  const handleOpenCollabs = useCallback((game: GameFilter = 'all') => {
+    setSelectedGame(game);
+    setPage('collabs');
+    const nextHash = buildRouteHash('collabs', game);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }, []);
+
+  const handleSelectTabInCollabs = useCallback((game: GameFilter) => {
+    setSelectedGame(game);
+    const nextHash = buildRouteHash('collabs', game);
+    if (window.location.hash !== nextHash) {
+      window.location.hash = nextHash;
+    }
+  }, []);
+
   const handleJumpToSlide = useCallback((slideIndex: number) => {
     const id = HOME_SLIDE_IDS[slideIndex];
     if (!id) return;
@@ -235,7 +317,7 @@ export default function App() {
     setPendingSectionId(null);
   }, []);
 
-  // Keyboard shortcut "/" to focus search input on Codes or Quests page
+  // Keyboard shortcut "/" to focus search input on Codes, Quests, or Collabs page
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (anyModalOpen || page === 'home') return;
@@ -247,6 +329,8 @@ export default function App() {
         e.preventDefault();
         if (page === 'quests') {
           questSearchInputRef.current?.focus();
+        } else if (page === 'collabs') {
+          collabSearchInputRef.current?.focus();
         } else {
           searchInputRef.current?.focus();
         }
@@ -340,6 +424,24 @@ export default function App() {
     [completedQuests]
   );
 
+  const { activeCollabsCount, collabsUpcomingCount } = useMemo(() => {
+    let activeAndUpcoming = 0;
+    let upcoming = 0;
+    for (const collab of allCollabs) {
+      if (collab.status === 'ended') continue;
+      activeAndUpcoming += 1;
+      if (collab.status === 'upcoming') {
+        upcoming += 1;
+      }
+    }
+    return { activeCollabsCount: activeAndUpcoming, collabsUpcomingCount: upcoming };
+  }, [allCollabs]);
+
+  const savedCollabsCount = useMemo(
+    () => Object.keys(savedCollabs).length,
+    [savedCollabs]
+  );
+
   const handleToggleQuestCompleted = useCallback(
     (quest: DiscordQuestEntry) => {
       const checked = toggleQuestCompleted(quest.id);
@@ -353,9 +455,21 @@ export default function App() {
     [locale, notify, toggleQuestCompleted]
   );
 
+  const handleToggleCollabSaved = useCallback(
+    (collab: CollabEntry) => {
+      const saved = toggleCollabSaved(collab.id);
+      const title = resolveLocalizedNote(collab.title, locale) ?? collab.id;
+      notify(
+        saved ? 'success' : 'info',
+        t(locale, saved ? 'toastCollabSaved' : 'toastCollabUnsaved', { title })
+      );
+    },
+    [locale, notify, toggleCollabSaved]
+  );
+
   const handleCreateBackupPayload = useCallback(
-    () => createBackupPayload(completedQuests),
-    [completedQuests, createBackupPayload]
+    () => createBackupPayload(completedQuests, savedCollabs),
+    [completedQuests, createBackupPayload, savedCollabs]
   );
 
   const handleImportBackup = useCallback(
@@ -364,9 +478,12 @@ export default function App() {
       if (res.ok && res.completedQuests) {
         importCompletedQuests(res.completedQuests, mode);
       }
+      if (res.ok && res.savedCollabs) {
+        importSavedCollabs(res.savedCollabs, mode);
+      }
       return res;
     },
-    [importBackup, importCompletedQuests]
+    [importBackup, importCompletedQuests, importSavedCollabs]
   );
 
   // Game-scoped lists before search/toggle filters
@@ -385,16 +502,36 @@ export default function App() {
     [scopedByGame]
   );
 
+  const datedCount = useMemo(
+    () =>
+      scopedByGame.filter(
+        (entry) =>
+          entry.status === 'active' &&
+          isCodeCompatibleWithServer(entry, serverFilter) &&
+          Boolean(entry.expiresAt) &&
+          !entry.permanent
+      ).length,
+    [scopedByGame, serverFilter]
+  );
+
   // Final filtered list for rendering
   const visibleCodes = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
-    return scopedByGame.filter((entry) => {
+    const filtered = scopedByGame.filter((entry) => {
       if (entry.status !== statusTab) return false;
+      if (!isCodeCompatibleWithServer(entry, serverFilter)) return false;
       if (statusTab === 'active' && hideRedeemed && redeemed[entry.key]) return false;
+      if (statusTab === 'active' && datedOnly && (!entry.expiresAt || entry.permanent)) return false;
       if (premiumOnly && !entry.rewards.some((r) => isPremiumReward(r))) return false;
       if (q) {
+        const gameMeta = GAMES[entry.gameId];
         const haystacks = [
           entry.code.toLowerCase(),
+          gameMeta.name[locale].toLowerCase(),
+          gameMeta.shortName[locale].toLowerCase(),
+          gameMeta.name['yue-HK'].toLowerCase(),
+          gameMeta.shortName['yue-HK'].toLowerCase(),
+          (entry.servers || []).join(' ').toLowerCase(),
           entry.note?.zh?.toLowerCase() ?? '',
           entry.note?.en?.toLowerCase() ?? '',
           entry.note?.yueHK?.toLowerCase() ?? '',
@@ -411,7 +548,19 @@ export default function App() {
       }
       return true;
     });
-  }, [scopedByGame, statusTab, hideRedeemed, premiumOnly, searchQuery, redeemed, locale]);
+    return statusTab === 'active' ? sortVisibleCodes(filtered, sortMode) : filtered;
+  }, [
+    scopedByGame,
+    statusTab,
+    serverFilter,
+    hideRedeemed,
+    datedOnly,
+    premiumOnly,
+    searchQuery,
+    redeemed,
+    locale,
+    sortMode,
+  ]);
 
   const unclaimedVisibleCodes = useMemo(
     () => visibleCodes.filter((c) => c.status === 'active' && !redeemed[c.key]),
@@ -421,7 +570,8 @@ export default function App() {
   const handleToggleRedeemed = useCallback(
     (entry: FlattenedCodeEntry) => {
       const checked = toggleRedeemed(entry.gameId, entry.code);
-      if (prompt?.key === entry.key && checked) {
+      if (prompt?.kind === 'single' && prompt.key === entry.key && checked) {
+        clearBatchPromptTimer();
         setPrompt(null);
       }
       notify(
@@ -429,7 +579,7 @@ export default function App() {
         t(locale, checked ? 'toastRedeemed' : 'toastUnredeemed', { code: entry.code })
       );
     },
-    [locale, notify, prompt, toggleRedeemed]
+    [clearBatchPromptTimer, locale, notify, prompt, toggleRedeemed]
   );
 
   const handleCopyCode = useCallback(
@@ -460,9 +610,10 @@ export default function App() {
         );
       }
       if (entry.status !== 'active' || isRedeemed(entry.gameId, entry.code)) return;
-      setPrompt({ gameId: entry.gameId, code: entry.code, key: entry.key });
+      clearBatchPromptTimer();
+      setPrompt({ kind: 'single', gameId: entry.gameId, code: entry.code, key: entry.key });
     },
-    [isRedeemed, locale, notify]
+    [clearBatchPromptTimer, isRedeemed, locale, notify]
   );
 
   const handleOpenGuide = useCallback(() => {
@@ -477,11 +628,18 @@ export default function App() {
 
   const handleConfirmPrompt = useCallback(
     (pending: PendingRedeemPrompt) => {
+      clearBatchPromptTimer();
+      if (pending.kind === 'batch') {
+        markManyRedeemed(pending.items);
+        setPrompt(null);
+        notify('success', t(locale, 'toastBatchRedeemed', { count: pending.items.length }));
+        return;
+      }
       markRedeemed(pending.gameId, pending.code);
       setPrompt(null);
       notify('success', t(locale, 'toastRedeemed', { code: pending.code }));
     },
-    [locale, markRedeemed, notify]
+    [clearBatchPromptTimer, locale, markManyRedeemed, markRedeemed, notify]
   );
 
   const handleCopyAllUnclaimed = useCallback(async () => {
@@ -489,32 +647,47 @@ export default function App() {
       notify('info', t(locale, 'nothingToCopy'));
       return;
     }
+    const items = unclaimedVisibleCodes.map((c) => ({ gameId: c.gameId, code: c.code }));
     const text = unclaimedVisibleCodes.map((c) => c.code).join('\n');
     try {
       await navigator.clipboard.writeText(text);
       setCopiedAll(true);
+      clearBatchPromptTimer();
+      setPrompt({ kind: 'batch', items, key: `batch-${Date.now()}` });
+      batchPromptTimerRef.current = window.setTimeout(() => {
+        setPrompt((prev) => (prev?.kind === 'batch' ? null : prev));
+        batchPromptTimerRef.current = null;
+      }, 5000);
       notify('success', t(locale, 'copyAllDone', { count: unclaimedVisibleCodes.length }));
       window.setTimeout(() => setCopiedAll(false), 1800);
     } catch {
       notify('warning', t(locale, 'toastCopyFailed'));
     }
-  }, [locale, notify, unclaimedVisibleCodes]);
+  }, [clearBatchPromptTimer, locale, notify, unclaimedVisibleCodes]);
 
   const handleResetFilters = () => {
     setSearchQuery('');
     setHideRedeemed(false);
     setPremiumOnly(false);
+    setDatedOnly(false);
+    setSortMode('expiry-soon');
+    setServerFilter('all');
     setMobileSearchOpen(false);
   };
 
   const guideInitialGame: GameId =
     guideGameOverride ?? (selectedGame === 'all' ? GAME_ORDER[0] : selectedGame);
-  const hasActiveFilters = Boolean(searchQuery || hideRedeemed || premiumOnly);
+  const hasSecondaryFilters = datedOnly || sortMode !== 'expiry-soon' || serverFilter !== 'all';
+  const hasActiveFilters = Boolean(
+    searchQuery || hideRedeemed || premiumOnly || hasSecondaryFilters
+  );
   const allClaimedInView =
     statusTab === 'active' &&
     scopedActiveCount > 0 &&
     !searchQuery.trim() &&
     !premiumOnly &&
+    !datedOnly &&
+    serverFilter === 'all' &&
     hideRedeemed &&
     visibleCodes.length === 0;
 
@@ -537,10 +710,13 @@ export default function App() {
             theme={theme}
             updatedAt={dataset?.updatedAt ?? null}
             activeQuestsCount={activeQuestsCount}
+            activeCollabsCount={activeCollabsCount}
             mobileSearchActive={
               page === 'quests'
                 ? questMobileSearchOpen
-                : mobileSearchOpen || searchQuery.length > 0
+                : page === 'collabs'
+                  ? collabMobileSearchOpen
+                  : mobileSearchOpen || searchQuery.length > 0
             }
             onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage(next))}
             onSelectLocale={handleSelectLocale}
@@ -562,30 +738,36 @@ export default function App() {
                 transition={{ duration: 0.24, ease: EASE_APPLE }}
                 className="page-view page-view--home"
               >
-                <HomePage
-                  locale={locale}
-                  dataset={dataset}
-                  questsDataset={questsDataset}
-                  allCodes={allCodes}
-                  redeemed={redeemed}
-                  activeQuests={activeQuests}
-                  completedQuests={completedQuests}
-                  activeQuestsCount={activeQuestsCount}
-                  expiredQuestsCount={expiredQuestsCount}
-                  activeTotals={activeTotals}
-                  unclaimedCounts={unclaimedCounts}
-                  expiredTotals={expiredTotals}
-                  pendingSectionId={pendingSectionId}
-                  onClearPendingSection={handleClearPendingSection}
-                  onActiveSlideChange={setActiveSlide}
-                  onScrollerReady={handleScrollerReady}
-                  onSelectGameCodes={handleSelectGameCodes}
-                  onOpenQuests={handleOpenQuests}
-                  onCopyCode={handleCopyCode}
-                  onNavigateHome={handleNavigateHome}
-                  onOpenGuide={handleOpenGuide}
-                  onOpenBackup={() => setBackupOpen(true)}
-                />
+                <Suspense fallback={null}>
+                  <HomePage
+                    locale={locale}
+                    dataset={dataset}
+                    questsDataset={questsDataset}
+                    collabsDataset={collabsDataset}
+                    allCodes={allCodes}
+                    redeemed={redeemed}
+                    activeQuests={activeQuests}
+                    completedQuests={completedQuests}
+                    activeQuestsCount={activeQuestsCount}
+                    expiredQuestsCount={expiredQuestsCount}
+                    activeCollabsCount={activeCollabsCount}
+                    collabsUpcomingCount={collabsUpcomingCount}
+                    activeTotals={activeTotals}
+                    unclaimedCounts={unclaimedCounts}
+                    expiredTotals={expiredTotals}
+                    pendingSectionId={pendingSectionId}
+                    onClearPendingSection={handleClearPendingSection}
+                    onActiveSlideChange={setActiveSlide}
+                    onScrollerReady={handleScrollerReady}
+                    onSelectGameCodes={handleSelectGameCodes}
+                    onOpenQuests={handleOpenQuests}
+                    onOpenCollabs={handleOpenCollabs}
+                    onCopyCode={handleCopyCode}
+                    onNavigateHome={handleNavigateHome}
+                    onOpenGuide={handleOpenGuide}
+                    onOpenBackup={() => setBackupOpen(true)}
+                  />
+                </Suspense>
               </motion.div>
             ) : (
               <motion.div
@@ -597,7 +779,7 @@ export default function App() {
                 className="page-view page-view--codes"
               >
                 <main className="main-content container">
-                  {/* Mobile-only 2-segment switcher so layoutId="mobilePagePill" glides smoothly */}
+                  {/* Mobile-only 3-segment switcher so layoutId="mobilePagePill" glides smoothly */}
                   <div className="mobile-page-switch" role="tablist" aria-label="Section switcher">
                     <button
                       id="mobile-switch-codes"
@@ -632,9 +814,32 @@ export default function App() {
                           transition={SPRING_SNAPPY}
                         />
                       )}
-                      <span>{t(locale, 'navQuests')}</span>
+                      <span>{t(locale, 'navQuestsShort')}</span>
                       {activeQuestsCount > 0 && (
                         <span className="mobile-page-switch__badge">{activeQuestsCount}</span>
+                      )}
+                    </button>
+
+                    <button
+                      id="mobile-switch-collabs"
+                      type="button"
+                      role="tab"
+                      aria-selected={page === 'collabs'}
+                      className={`mobile-page-switch__btn ${page === 'collabs' ? 'mobile-page-switch__btn--active' : ''}`}
+                      onClick={() => navigatePage('collabs', selectedGame)}
+                    >
+                      {page === 'collabs' && (
+                        <motion.span
+                          layoutId="mobilePagePill"
+                          className="mobile-page-switch__pill"
+                          transition={SPRING_SNAPPY}
+                        />
+                      )}
+                      <span>{t(locale, 'navCollabs')}</span>
+                      {activeCollabsCount > 0 && (
+                        <span className="mobile-page-switch__badge mobile-page-switch__badge--collabs">
+                          {activeCollabsCount}
+                        </span>
                       )}
                     </button>
                   </div>
@@ -673,6 +878,11 @@ export default function App() {
                           searchQuery={searchQuery}
                           hideRedeemed={hideRedeemed}
                           premiumOnly={premiumOnly}
+                          datedOnly={datedOnly}
+                          datedCount={datedCount}
+                          sortMode={sortMode}
+                          serverFilter={serverFilter}
+                          hasSecondaryFilters={hasSecondaryFilters}
                           unclaimedVisibleCount={unclaimedVisibleCodes.length}
                           copiedAll={copiedAll}
                           mobileSearchOpen={mobileSearchOpen}
@@ -681,6 +891,10 @@ export default function App() {
                           onChangeSearch={setSearchQuery}
                           onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
                           onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
+                          onToggleDatedOnly={() => setDatedOnly((v) => !v)}
+                          onChangeSortMode={setSortMode}
+                          onChangeServerFilter={setServerFilter}
+                          onResetFilters={handleResetFilters}
                           onCopyAllUnclaimed={() => void handleCopyAllUnclaimed()}
                           onOpenMobileFilter={() => setMobileFilterOpen(true)}
                           onCloseMobileSearch={() => setMobileSearchOpen(false)}
@@ -801,7 +1015,7 @@ export default function App() {
                           </AnimatePresence>
                         )}
                       </motion.div>
-                    ) : (
+                    ) : page === 'quests' ? (
                       <motion.div
                         key="subpage-quests"
                         initial={{ opacity: 0, y: 8, filter: 'blur(3px)' }}
@@ -809,20 +1023,48 @@ export default function App() {
                         exit={{ opacity: 0, y: -6, filter: 'blur(3px)' }}
                         transition={{ duration: 0.2, ease: EASE_APPLE }}
                       >
-                        <QuestsPage
-                          locale={locale}
-                          selectedGame={selectedGame}
-                          allQuests={allQuests}
-                          completedQuests={completedQuests}
-                          loading={questsLoading}
-                          error={questsError}
-                          mobileSearchOpen={questMobileSearchOpen}
-                          searchInputRef={questSearchInputRef}
-                          onSelectGame={handleSelectTabInQuests}
-                          onToggleCompleted={handleToggleQuestCompleted}
-                          onReload={() => void reloadQuests()}
-                          onCloseMobileSearch={() => setQuestMobileSearchOpen(false)}
-                        />
+                        <Suspense fallback={null}>
+                          <QuestsPage
+                            locale={locale}
+                            selectedGame={selectedGame}
+                            allQuests={allQuests}
+                            completedQuests={completedQuests}
+                            loading={questsLoading}
+                            error={questsError}
+                            mobileSearchOpen={questMobileSearchOpen}
+                            searchInputRef={questSearchInputRef}
+                            onSelectGame={handleSelectTabInQuests}
+                            onToggleCompleted={handleToggleQuestCompleted}
+                            onReload={() => void reloadQuests()}
+                            onCloseMobileSearch={() => setQuestMobileSearchOpen(false)}
+                          />
+                        </Suspense>
+                      </motion.div>
+                    ) : (
+                      <motion.div
+                        key="subpage-collabs"
+                        initial={{ opacity: 0, y: 8, filter: 'blur(3px)' }}
+                        animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+                        exit={{ opacity: 0, y: -6, filter: 'blur(3px)' }}
+                        transition={{ duration: 0.2, ease: EASE_APPLE }}
+                      >
+                        <Suspense fallback={null}>
+                          <CollabsPage
+                            locale={locale}
+                            selectedGame={selectedGame}
+                            allCollabs={allCollabs}
+                            nowMs={collabsNowMs}
+                            savedCollabs={savedCollabs}
+                            loading={collabsLoading}
+                            error={collabsError}
+                            mobileSearchOpen={collabMobileSearchOpen}
+                            searchInputRef={collabSearchInputRef}
+                            onSelectGame={handleSelectTabInCollabs}
+                            onToggleSaved={handleToggleCollabSaved}
+                            onReload={() => void reloadCollabs()}
+                            onCloseMobileSearch={() => setCollabMobileSearchOpen(false)}
+                          />
+                        </Suspense>
                       </motion.div>
                     )}
                   </AnimatePresence>
@@ -834,6 +1076,7 @@ export default function App() {
                   onNavigateHome={handleNavigateHome}
                   onSelectGameCodes={handleSelectGameCodes}
                   onOpenQuests={() => handleOpenQuests('all')}
+                  onOpenCollabs={() => handleOpenCollabs('all')}
                   onOpenGuide={handleOpenGuide}
                   onOpenBackup={() => setBackupOpen(true)}
                 />
@@ -858,7 +1101,10 @@ export default function App() {
           toast={toast}
           prompt={prompt}
           onConfirmPrompt={handleConfirmPrompt}
-          onDismissPrompt={() => setPrompt(null)}
+          onDismissPrompt={() => {
+            clearBatchPromptTimer();
+            setPrompt(null);
+          }}
         />
 
         <MobileMenuSheet
@@ -870,6 +1116,7 @@ export default function App() {
           theme={theme}
           dataset={dataset}
           activeQuestsCount={activeQuestsCount}
+          activeCollabsCount={activeCollabsCount}
           onClose={() => setMobileMenuOpen(false)}
           onToggleTheme={toggleTheme}
           onSelectLocale={handleSelectLocale}
@@ -886,32 +1133,44 @@ export default function App() {
           statusTab={statusTab}
           hideRedeemed={hideRedeemed}
           premiumOnly={premiumOnly}
+          datedOnly={datedOnly}
+          datedCount={datedCount}
+          sortMode={sortMode}
+          serverFilter={serverFilter}
           hasActiveFilters={hasActiveFilters}
           onClose={() => setMobileFilterOpen(false)}
           onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
           onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
+          onToggleDatedOnly={() => setDatedOnly((v) => !v)}
+          onChangeSortMode={setSortMode}
+          onChangeServerFilter={setServerFilter}
           onResetFilters={handleResetFilters}
         />
 
-        <BackupModal
-          open={backupOpen}
-          locale={locale}
-          redeemed={redeemed}
-          completedQuestsCount={completedQuestsCount}
-          onClose={() => setBackupOpen(false)}
-          onCreatePayload={handleCreateBackupPayload}
-          onImport={handleImportBackup}
-          onClearGame={clearGame}
-          onClearAll={clearAll}
-          onNotify={notify}
-        />
+        <Suspense fallback={null}>
+          <BackupModal
+            open={backupOpen}
+            locale={locale}
+            redeemed={redeemed}
+            completedQuestsCount={completedQuestsCount}
+            savedCollabsCount={savedCollabsCount}
+            onClose={() => setBackupOpen(false)}
+            onCreatePayload={handleCreateBackupPayload}
+            onImport={handleImportBackup}
+            onClearGame={clearGame}
+            onClearAll={clearAll}
+            onNotify={notify}
+          />
+        </Suspense>
 
-        <GuideModal
-          open={guideOpen}
-          locale={locale}
-          initialGame={guideInitialGame}
-          onClose={() => setGuideOpen(false)}
-        />
+        <Suspense fallback={null}>
+          <GuideModal
+            open={guideOpen}
+            locale={locale}
+            initialGame={guideInitialGame}
+            onClose={() => setGuideOpen(false)}
+          />
+        </Suspense>
       </LayoutGroup>
     </MotionConfig>
   );

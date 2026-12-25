@@ -240,10 +240,18 @@ async function main() {
     let unknownCount = 0;
     let activeCount = 0;
     let expiredCount = 0;
+    let serversCount = 0;
+    let regionalCount = 0;
 
     for (const c of merged) {
       if (c.expiresAt !== null || c.permanent === true) {
         enrichedCount += 1;
+      }
+      if (Array.isArray(c.servers) && c.servers.length > 0) {
+        serversCount += 1;
+      }
+      if (c.regional) {
+        regionalCount += 1;
       }
       if (c.status === 'active') {
         activeCount += 1;
@@ -260,7 +268,7 @@ async function main() {
       : 'skip';
 
     console.log(
-      `[${gameId}] active=${activeCount} (dated=${datedCount} perm=${permCount} unknown=${unknownCount}) expired=${expiredCount} ` +
+      `[${gameId}] active=${activeCount} (dated=${datedCount} perm=${permCount} unknown=${unknownCount}) expired=${expiredCount} servers=${serversCount} regional=${regionalCount} ` +
         `(hoyo-codes=${hoyoResult ? `ok ${hoyoResult.latencyMs}ms` : 'skip'}, ` +
         `hoyoverse-api=${hoyoverseResult ? `ok ${hoyoverseResult.latencyMs}ms` : 'skip'}, ` +
         `wiki-expiry=${wikiLabel})`

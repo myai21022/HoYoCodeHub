@@ -15,9 +15,11 @@ import {
   Server,
   ShieldCheck,
   SlidersHorizontal,
+  Sparkles,
   Ticket,
 } from 'lucide-react';
 import { GAME_ORDER, GAMES } from '../config/games';
+import { HOME_SLIDE_IDS } from '../config/home';
 import { EASE_APPLE, SPRING_FLUID, SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
 import { formatDateShort } from '../utils/date';
@@ -29,6 +31,7 @@ import { HeroAmbientIcons, HeroIconMarquee } from './HeroIconShowcase';
 import { getOverallApiStatus, getQuestsApiStatus } from '../utils/apiStatus';
 import type {
   CodesDataset,
+  CollabsDataset,
   CompletedQuestsMap,
   DiscordQuestEntry,
   FlattenedCodeEntry,
@@ -43,12 +46,15 @@ interface HomePageProps {
   locale: Locale;
   dataset: CodesDataset | null;
   questsDataset: QuestsDataset | null;
+  collabsDataset: CollabsDataset | null;
   allCodes: FlattenedCodeEntry[];
   redeemed: RedeemedMap;
   activeQuests: DiscordQuestEntry[];
   completedQuests: CompletedQuestsMap;
   activeQuestsCount: number;
   expiredQuestsCount: number;
+  activeCollabsCount: number;
+  collabsUpcomingCount: number;
   activeTotals: Record<GameFilter, number>;
   unclaimedCounts: Record<GameFilter, number>;
   expiredTotals: Record<GameId, number>;
@@ -58,24 +64,26 @@ interface HomePageProps {
   onScrollerReady: (el: HTMLDivElement | null) => void;
   onSelectGameCodes: (game: GameFilter) => void;
   onOpenQuests: (game?: GameFilter) => void;
+  onOpenCollabs: (game?: GameFilter) => void;
   onCopyCode: (entry: FlattenedCodeEntry) => Promise<boolean>;
   onNavigateHome: (sectionId?: string) => void;
   onOpenGuide: () => void;
   onOpenBackup: () => void;
 }
 
-const SLIDE_IDS = ['home-hero', 'home-about', 'home-api', 'home-disclaimer'] as const;
-
 export function HomePage({
   locale,
   dataset,
   questsDataset,
+  collabsDataset,
   allCodes,
   redeemed,
   activeQuests,
   completedQuests,
   activeQuestsCount,
   expiredQuestsCount,
+  activeCollabsCount,
+  collabsUpcomingCount,
   activeTotals,
   unclaimedCounts,
   expiredTotals,
@@ -85,6 +93,7 @@ export function HomePage({
   onScrollerReady,
   onSelectGameCodes,
   onOpenQuests,
+  onOpenCollabs,
   onCopyCode,
   onNavigateHome,
   onOpenGuide,
@@ -104,7 +113,7 @@ export function HomePage({
     const rootEl = scrollerRef.current;
     if (!rootEl) return;
 
-    const sections = SLIDE_IDS.map((id) => rootEl.querySelector<HTMLElement>(`#${id}`)).filter(
+    const sections = HOME_SLIDE_IDS.map((id) => rootEl.querySelector<HTMLElement>(`#${id}`)).filter(
       (el): el is HTMLElement => Boolean(el)
     );
     if (sections.length === 0) return;
@@ -116,7 +125,7 @@ export function HomePage({
         for (const entry of entries) {
           if (entry.isIntersecting && entry.intersectionRatio > bestRatio) {
             bestRatio = entry.intersectionRatio;
-            bestIdx = SLIDE_IDS.indexOf(entry.target.id as (typeof SLIDE_IDS)[number]);
+            bestIdx = HOME_SLIDE_IDS.indexOf(entry.target.id as (typeof HOME_SLIDE_IDS)[number]);
           }
         }
         if (bestIdx >= 0) {
@@ -166,6 +175,8 @@ export function HomePage({
   const questsApiStatus = getQuestsApiStatus(questsDataset);
   const questDetail = questsDataset?.sourceDetails?.discordquest;
   const questManualDetail = questsDataset?.sourceDetails?.manual;
+  const collabsManualDetail = collabsDataset?.sourceDetails?.manual;
+  const collabsLiveCount = Math.max(0, activeCollabsCount - collabsUpcomingCount);
 
   const overallLabel =
     overallStatus === 'ok'
@@ -269,6 +280,19 @@ export function HomePage({
                     <AnimatedNumber value={activeQuestsCount} />
                   </span>
                   <span className="home-stat-pill__label">{t(locale, 'homeStatQuests')}</span>
+                </button>
+                <span className="home-stat-divider" aria-hidden="true" />
+                <button
+                  id="home-stat-collabs"
+                  type="button"
+                  className="home-stat-pill home-stat-pill--link home-stat-pill--collabs"
+                  onClick={() => onOpenCollabs('all')}
+                >
+                  <Sparkles size={13} strokeWidth={2.3} className="home-stat-pill__collabs-icon" />
+                  <span className="home-stat-pill__val">
+                    <AnimatedNumber value={activeCollabsCount} />
+                  </span>
+                  <span className="home-stat-pill__label">{t(locale, 'homeStatCollabs')}</span>
                 </button>
               </div>
             </motion.div>
@@ -522,6 +546,17 @@ export function HomePage({
                       : t(locale, 'apiLatencyUnknown')}
                   </span>
                 </div>
+                <div>
+                  <span className="home-api-metrics__label">
+                    {t(locale, 'apiSourceCollabsTitle')}
+                  </span>
+                  <span className="home-api-metrics__val">
+                    {t(locale, 'apiCollabsSummary', {
+                      active: collabsLiveCount,
+                      upcoming: collabsUpcomingCount,
+                    })}
+                  </span>
+                </div>
                 {hoyoverseDetail?.fallbackUsed && (
                   <span className="meta-badge meta-badge--regional">
                     {t(locale, 'apiFallbackBadge')}
@@ -586,8 +621,8 @@ export function HomePage({
                     <h3 className="home-api-card__title">{t(locale, 'apiSourceManualTitle')}</h3>
                     <span className="home-api-card__host">
                       {wikiDetail
-                        ? 'data/manual-codes.json · fandom.com'
-                        : 'data/manual-codes.json · data/manual-quests.json'}
+                        ? 'data/manual-*.json · fandom.com'
+                        : 'data/manual-codes.json · quests · collabs'}
                     </span>
                   </div>
                 </div>
@@ -602,7 +637,10 @@ export function HomePage({
                   <span className="home-api-metrics__label">{t(locale, 'apiActiveNode')}</span>
                   <span className="home-api-metrics__val">
                     {t(locale, 'apiManualOverridesCount', {
-                      count: (manualDetail?.overrideCount ?? 0) + (questManualDetail?.overrideCount ?? 0),
+                      count:
+                        (manualDetail?.overrideCount ?? 0) +
+                        (questManualDetail?.overrideCount ?? 0) +
+                        (collabsManualDetail?.overrideCount ?? 0),
                     })}
                   </span>
                 </div>
@@ -612,7 +650,8 @@ export function HomePage({
                     {t(locale, 'apiManualExpireCount', {
                       count:
                         (manualDetail?.forceExpireCount ?? 0) +
-                        (questManualDetail?.forceExpireCount ?? 0),
+                        (questManualDetail?.forceExpireCount ?? 0) +
+                        (collabsManualDetail?.forceExpireCount ?? 0),
                     })}
                   </span>
                 </div>
@@ -765,56 +804,11 @@ export function HomePage({
           onNavigateHome={onNavigateHome}
           onSelectGameCodes={onSelectGameCodes}
           onOpenQuests={() => onOpenQuests('all')}
+          onOpenCollabs={() => onOpenCollabs('all')}
           onOpenGuide={onOpenGuide}
           onOpenBackup={onOpenBackup}
         />
       </div>
     </div>
-  );
-}
-
-interface HomeSnapNavProps {
-  locale: Locale;
-  activeSlide: number;
-  onJumpToSlide: (slideIndex: number) => void;
-}
-
-export function HomeSnapNav({ locale, activeSlide, onJumpToSlide }: HomeSnapNavProps) {
-  const labels = [
-    t(locale, 'homeSlideNavHero'),
-    t(locale, 'homeSlideNavAbout'),
-    t(locale, 'homeSlideNavApi'),
-    t(locale, 'homeSlideNavDisclaimer'),
-  ];
-
-  return (
-    <nav className="home-snap-nav" aria-label="Home sections">
-      {SLIDE_IDS.map((id, idx) => {
-        const isActive = activeSlide === idx;
-        return (
-          <button
-            key={id}
-            id={`snap-dot-${idx}`}
-            type="button"
-            className={`home-snap-nav__item ${isActive ? 'home-snap-nav__item--active' : ''}`}
-            onClick={() => onJumpToSlide(idx)}
-            aria-label={labels[idx]}
-            aria-current={isActive ? 'location' : undefined}
-          >
-            <span className="home-snap-nav__tooltip">{labels[idx]}</span>
-            <span className="home-snap-nav__dot-track">
-              {isActive && (
-                <motion.span
-                  layoutId="activeSnapDot"
-                  className="home-snap-nav__dot-active"
-                  transition={SPRING_SNAPPY}
-                />
-              )}
-              {!isActive && <span className="home-snap-nav__dot" />}
-            </span>
-          </button>
-        );
-      })}
-    </nav>
   );
 }

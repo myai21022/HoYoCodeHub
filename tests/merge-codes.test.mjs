@@ -9,9 +9,11 @@ import {
   parseRewardString,
 } from '../scripts/lib/merge-codes.mjs';
 import {
+  isRestrictedServerList,
   mergeWikiExpiryMaps,
   parseFandomCodeWikitext,
   parseWikiExpiryDate,
+  parseWikiServerCell,
 } from '../scripts/lib/parse-wiki-expiry.mjs';
 
 describe('merge-codes helpers', () => {
@@ -606,5 +608,171 @@ describe('mergeGameCodes wiki expiry integration', () => {
     expect(merged.map((c) => c.code)).toEqual(['DATED_NEWER', 'DATED_OLDER']);
     expect(merged[0].expiredAt).toBe('2026-12-07T23:59:59.000Z');
     expect(merged[1].expiredAt).toBe('2026-11-23T23:59:59.000Z');
+  });
+});
+
+describe('parseWikiServerCell & isRestrictedServerList', () => {
+  it('parses canonical single and multi-server wiki tokens in SERVER_ORDER', () => {
+    expect(parseWikiServerCell('A')).toEqual(['ALL']);
+    expect(parseWikiServerCell('G')).toEqual(['GLOBAL']);
+    expect(parseWikiServerCell('AE')).toEqual(['NA', 'EU']);
+    expect(parseWikiServerCell('NA, EU')).toEqual(['NA', 'EU']);
+    expect(parseWikiServerCell('EU / NA')).toEqual(['NA', 'EU']);
+    expect(parseWikiServerCell('SEA')).toEqual(['SEA']);
+    expect(parseWikiServerCell('SAR')).toEqual(['SAR']);
+    expect(parseWikiServerCell('TW/HK/Macao')).toEqual(['SAR']);
+    expect(parseWikiServerCell('tw/hk/mo')).toEqual(['SAR']);
+    expect(parseWikiServerCell('CN')).toEqual(['CN']);
+    expect(parseWikiServerCell('A, SEA')).toEqual(['ALL']);
+    expect(parseWikiServerCell('<b>CN</b><!-- note --><ref>src</ref>')).toEqual(['CN']);
+    expect(parseWikiServerCell('NA, EU (beta)')).toEqual(['NA', 'EU']);
+  });
+
+  it('returns empty array for empty, unknown, CJK, exception, or prose strings', () => {
+    for (const raw of [
+      '',
+      '   ',
+      null,
+      undefined,
+      'unknown',
+      '国服专用',
+      'CN（仅限国服）',
+      'This code is a reward from a web event',
+      'All except CN',
+      'A'.repeat(45),
+    ]) {
+      expect(parseWikiServerCell(raw)).toEqual([]);
+    }
+  });
+
+  it('flags restricted server lists while keeping ALL, GLOBAL, and empty non-regional', () => {
+    expect(isRestrictedServerList(['CN'])).toBe(true);
+    expect(isRestrictedServerList(['NA', 'EU'])).toBe(true);
+    expect(isRestrictedServerList(['SEA'])).toBe(true);
+    expect(isRestrictedServerList(['SAR'])).toBe(true);
+    expect(isRestrictedServerList(['ALL'])).toBe(false);
+    expect(isRestrictedServerList(['GLOBAL'])).toBe(false);
+    expect(isRestrictedServerList([])).toBe(false);
+    expect(isRestrictedServerList(undefined)).toBe(false);
+  });
+
+  it('extracts servers in parseFandomCodeWikitext and preserves non-empty servers in mergeWikiExpiryMaps', () => {
+    const overview = parseFandomCodeWikitext(
+      `
+      {{Code Row|REGONLY|CN|Primogem*50|2026-12-01|unknown}}
+      {{Code Row|ALLCODE|G|Primogem*60||indef}}
+      {{Code Row|EMPTYSRV||Primogem*40|2026-12-02|2026-12-30}}
+    `,
+      'genshin'
+    );
+    const history = parseFandomCodeWikitext(
+      `
+      {{Code Row|REGONLY||Primogem*50||2026-12-20}}
+      {{Code Row|ALLCODE|SEA|Primogem*60|2024-01-01|2025-01-01}}
+      {{Code Row|EMPTYSRV|TW/HK/Macao|Primogem*40||unknown}}
+    `,
+      'genshin'
+    );
+    const zzz = parseFandomCodeWikitext(
+      `{{Redemption Code Row|ZZZAE|ref=|AE|Polychrome*60|2026-12-01|2026-12-31}}`,
+      'zzz'
+    );
+
+    expect(overview.get('REGONLY')?.servers).toEqual(['CN']);
+    expect(overview.get('ALLCODE')?.servers).toEqual(['GLOBAL']);
+    expect(overview.get('EMPTYSRV')?.servers).toEqual([]);
+    expect(zzz.get('ZZZAE')?.servers).toEqual(['NA', 'EU']);
+
+    const merged = mergeWikiExpiryMaps(overview, history);
+    // Higher expiry rank (history exact) had empty servers -> carries over overview's ['CN']
+    expect(merged.get('REGONLY')).toMatchObject({
+      expiresAt: '2026-12-20T23:59:59.000Z',
+      servers: ['CN'],
+    });
+    // Higher expiry rank (overview permanent) already has ['GLOBAL'] -> keeps it
+    expect(merged.get('ALLCODE')).toMatchObject({
+      permanent: true,
+      servers: ['GLOBAL'],
+    });
+    // Higher expiry rank (overview exact) had empty servers -> carries over history's ['SAR']
+    expect(merged.get('EMPTYSRV')).toMatchObject({
+      expiresAt: '2026-12-30T23:59:59.000Z',
+      servers: ['SAR'],
+    });
+  });
+
+  it('applies wiki servers, auto-sets regional for restricted lists, and honors manual server overrides', () => {
+    const nowIso = '2026-12-25T10:00:00.000Z';
+    const merged = mergeGameCodes({
+      existing: [
+        { code: 'CNCODE', status: 'active', rewards: ['Primogem ×50'], sources: ['hoyoverse-api'] },
+        { code: 'NAEU', status: 'active', rewards: ['Polychrome ×60'], sources: ['hoyo-codes'] },
+        { code: 'ALLSRV', status: 'active', rewards: ['Stellar Jade ×60'], sources: ['hoyo-codes'] },
+        { code: 'GLOBSRV', status: 'active', rewards: ['Primogem ×60'], sources: ['hoyo-codes'] },
+        { code: 'KEEPREG', status: 'active', rewards: ['Primogem ×60'], sources: ['hoyo-codes'], servers: ['SEA'], regional: true },
+        { code: 'UNSET', status: 'active', rewards: ['Primogem ×60'], sources: ['hoyoverse-api'] },
+      ],
+      wikiExpiry: new Map([
+        ['CNCODE', { expiresAt: null, permanent: false, kind: 'unknown', servers: ['CN'] }],
+        ['NAEU', { expiresAt: '2027-01-01T00:00:00.000Z', permanent: false, kind: 'exact', servers: ['NA', 'EU'] }],
+        ['ALLSRV', { expiresAt: null, permanent: true, kind: 'permanent', servers: ['ALL'] }],
+        ['GLOBSRV', { expiresAt: null, permanent: true, kind: 'permanent', servers: ['GLOBAL'] }],
+      ]),
+      manualAddOrOverride: [
+        { code: 'MANSTR', status: 'active', rewards: ['Primogem ×60'], servers: 'TW/HK/Macao' },
+        { code: 'MANARR', status: 'active', rewards: ['Primogem ×60'], servers: ['CN'] },
+        { code: 'MANNO', status: 'active', rewards: ['Primogem ×60'], servers: ['CN'], regional: false },
+        { code: 'KEEPREG', status: 'active', note: { en: 'Kept' } },
+      ],
+      nowIso,
+    });
+
+    const byCode = Object.fromEntries(merged.map((c) => [c.code, c]));
+    expect(byCode.CNCODE.servers).toEqual(['CN']);
+    expect(byCode.CNCODE.regional).toBe(true);
+    expect(byCode.CNCODE.sources).toEqual(['fandom-wiki', 'hoyoverse-api']);
+
+    expect(byCode.NAEU.servers).toEqual(['NA', 'EU']);
+    expect(byCode.NAEU.regional).toBe(true);
+    expect(byCode.NAEU.sources).toEqual(['fandom-wiki', 'hoyo-codes']);
+
+    expect(byCode.ALLSRV.servers).toEqual(['ALL']);
+    expect(byCode.ALLSRV.regional).toBe(false);
+
+    expect(byCode.GLOBSRV.servers).toEqual(['GLOBAL']);
+    expect(byCode.GLOBSRV.regional).toBe(false);
+
+    expect(byCode.UNSET.servers).toEqual([]);
+    expect(byCode.UNSET.regional).toBe(false);
+
+    expect(byCode.MANSTR.servers).toEqual(['SAR']);
+    expect(byCode.MANSTR.regional).toBe(true);
+
+    expect(byCode.MANARR.servers).toEqual(['CN']);
+    expect(byCode.MANARR.regional).toBe(true);
+
+    expect(byCode.MANNO.servers).toEqual(['CN']);
+    expect(byCode.MANNO.regional).toBe(false);
+
+    expect(byCode.KEEPREG.servers).toEqual(['SEA']);
+    expect(byCode.KEEPREG.regional).toBe(true);
+  });
+
+  it('detects server array changes in hasSubstantialChanges', () => {
+    const base = {
+      schemaVersion: 1,
+      updatedAt: '2026-12-25T09:00:00.000Z',
+      sourceStatus: {},
+      games: {
+        genshin: [{ code: 'A', status: 'active', rewards: ['Mora ×1'], sources: ['hoyo-codes'], servers: [] }],
+      },
+    };
+    const next = {
+      ...base,
+      games: {
+        genshin: [{ code: 'A', status: 'active', rewards: ['Mora ×1'], sources: ['hoyo-codes'], servers: ['CN'] }],
+      },
+    };
+    expect(hasSubstantialChanges(base, next)).toBe(true);
   });
 });

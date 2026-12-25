@@ -54,6 +54,33 @@ const TEMPLATE_NAMES_BY_GAME = {
   zzz: 'Redemption Code Row',
 };
 
+export const SERVER_ORDER = ['ALL', 'GLOBAL', 'SEA', 'SAR', 'NA', 'EU', 'CN'];
+
+const SERVER_TOKEN_MAP = {
+  a: ['ALL'],
+  all: ['ALL'],
+  g: ['GLOBAL'],
+  global: ['GLOBAL'],
+  ae: ['NA', 'EU'],
+  sea: ['SEA'],
+  asia: ['SEA'],
+  sar: ['SAR'],
+  tw: ['SAR'],
+  hk: ['SAR'],
+  mo: ['SAR'],
+  macao: ['SAR'],
+  macau: ['SAR'],
+  na: ['NA'],
+  america: ['NA'],
+  us: ['NA'],
+  eu: ['EU'],
+  europe: ['EU'],
+  cn: ['CN'],
+  china: ['CN'],
+};
+
+const CJK_RE = /[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff\u3040-\u30ff\uac00-\ud7af]/;
+
 const UNKNOWN_EXPIRY = Object.freeze({
   permanent: false,
   expiresAt: null,
@@ -239,6 +266,68 @@ export function parseWikiExpiryDate(rawExpiry) {
 }
 
 /**
+ * Parse a raw wiki server cell into canonical server tags ordered by SERVER_ORDER.
+ * Returns [] when empty, unrecognized, or containing malformed prose/CJK text.
+ * @param {string | null | undefined} rawServer
+ * @returns {string[]}
+ */
+export function parseWikiServerCell(rawServer) {
+  if (typeof rawServer !== 'string') return [];
+  const cleaned = cleanWikiText(rawServer);
+  if (!cleaned || cleaned.length > 40 || CJK_RE.test(cleaned)) {
+    return [];
+  }
+  if (/\b(?:except|excluding)\b/i.test(cleaned)) {
+    return [];
+  }
+
+  const normalized = cleaned.replace(/\btw\s*\/\s*hk\s*\/\s*(?:mo|macao|macau)\b/gi, 'SAR');
+  const tokens = normalized
+    .split(/[,;/&+\s]+/)
+    .map((t) => t.trim().toLowerCase())
+    .filter(Boolean);
+  if (tokens.length === 0) return [];
+
+  const found = new Set();
+  let unmatched = 0;
+
+  for (const token of tokens) {
+    const mapped = SERVER_TOKEN_MAP[token];
+    if (mapped) {
+      for (const server of mapped) {
+        found.add(server);
+      }
+    } else {
+      unmatched += 1;
+    }
+  }
+
+  if (found.size === 0 || unmatched > found.size) {
+    return [];
+  }
+
+  if (found.has('ALL')) {
+    return ['ALL'];
+  }
+
+  return SERVER_ORDER.filter((server) => found.has(server));
+}
+
+/**
+ * Return true iff the server list restricts a code to specific regional servers.
+ * @param {string[] | null | undefined} servers
+ * @returns {boolean}
+ */
+export function isRestrictedServerList(servers) {
+  return (
+    Array.isArray(servers) &&
+    servers.length > 0 &&
+    !servers.includes('ALL') &&
+    !servers.includes('GLOBAL')
+  );
+}
+
+/**
  * Split a template body on top-level "|" delimiters while respecting nested {{...}} and [[...]].
  * @param {string} inner
  * @returns {string[]}
@@ -308,18 +397,20 @@ function preferWikiEntry(prev, next) {
     return {
       ...next,
       discoveredAt: next.discoveredAt || prev.discoveredAt || null,
+      servers: next.servers?.length ? next.servers : prev.servers?.length ? prev.servers : [],
     };
   }
   return {
     ...prev,
     discoveredAt: prev.discoveredAt || next.discoveredAt || null,
+    servers: prev.servers?.length ? prev.servers : next.servers?.length ? next.servers : [],
   };
 }
 
 /**
  * Merge multiple wiki expiry Maps into a single Map with precedence rules.
  * @param {...(Map<string, any> | null | undefined)} maps
- * @returns {Map<string, { code: string, expiresAt: string | null, permanent: boolean, discoveredAt: string | null, kind: 'permanent' | 'exact' | 'unknown' }>}
+ * @returns {Map<string, { code: string, expiresAt: string | null, permanent: boolean, discoveredAt: string | null, kind: 'permanent' | 'exact' | 'unknown', servers: string[] }>}
  */
 export function mergeWikiExpiryMaps(...maps) {
   const merged = new Map();
@@ -431,6 +522,7 @@ export function parseFandomCodeWikitext(wikitext, gameId) {
     }
 
     const codeCell = positional[0] || '';
+    const servers = parseWikiServerCell(positional[1] || '');
     const discoveredAt = cleanDiscoveredAt(positional[3] || '');
     const parsedExpiry = parseWikiExpiryDate(positional[4] || '');
 
@@ -444,6 +536,7 @@ export function parseFandomCodeWikitext(wikitext, gameId) {
         permanent: parsedExpiry.permanent,
         discoveredAt,
         kind: parsedExpiry.kind,
+        servers,
       };
       result.set(key, preferWikiEntry(result.get(key), entry));
     }

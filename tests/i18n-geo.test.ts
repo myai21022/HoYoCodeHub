@@ -82,10 +82,65 @@ describe('locale dictionaries', () => {
     'expiresShort',
     'expiredShort',
     'apiWikiExpirySummary',
+    'datedOnly',
+    'sortLabel',
+    'sortExpirySoon',
+    'sortNewest',
+    'serverLabel',
+    'serverFilterAll',
+    'serverOptionSEA',
+    'serverOptionSAR',
+    'serverOptionNA',
+    'serverOptionEU',
+    'serverOptionCN',
+    'serverBadgeGlobal',
+    'serverBadgeCN',
+    'serverBadgeSEA',
+    'serverBadgeSAR',
+    'serverBadgeNA',
+    'serverBadgeEU',
+    'promptBatchCopied',
+    'promptBatchMarkBtn',
+    'toastBatchRedeemed',
+    'navQuestsShort',
+    'navCollabs',
+    'goCollabsLabel',
+    'footerCollabsLink',
+    'homeStatCollabs',
+    'apiSourceCollabsTitle',
+    'apiCollabsSummary',
+    'collabsTitle',
+    'collabsTabActive',
+    'collabsTabEnded',
+    'collabsSearchPlaceholder',
+    'collabsSavedOnly',
+    'collabsFormatOnline',
+    'collabsFormatOffline',
+    'collabsCatCrossover',
+    'collabsCatOfflineEvent',
+    'collabsCatPlatformReward',
+    'collabsRegionGLOBAL',
+    'collabsRegionHKTWMO',
+    'collabsRegionCN',
+    'collabStatusActive',
+    'collabStatusUpcoming',
+    'collabStatusEnded',
+    'collabPeriodOngoing',
+    'collabPeriodStartsOn',
+    'collabOpenOfficial',
+    'collabSaveAria',
+    'collabUnsaveAria',
+    'toastCollabSaved',
+    'toastCollabUnsaved',
+    'collabsEmptyTitle',
+    'collabsLoadingText',
+    'collabsErrorTitle',
+    'backupCollabsSummary',
+    'backupCollabsCount',
   ];
 
-  it('keeps identical key sets (284 keys), non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
-    expect(baselineKeys).toHaveLength(284);
+  it('keeps identical key sets (356 keys), non-empty trimmed strings, and matching placeholders across all 7 locales', () => {
+    expect(baselineKeys).toHaveLength(356);
     for (const requiredKey of requiredNewKeys) {
       expect(baselineKeys, `missing key ${requiredKey}`).toContain(requiredKey);
     }
@@ -114,6 +169,16 @@ describe('locale dictionaries', () => {
       expect(extractPlaceholders(dict.expiresShort), `${locale}.expiresShort`).toEqual(['{date}']);
       expect(extractPlaceholders(dict.expiredShort), `${locale}.expiredShort`).toEqual(['{date}']);
       expect(extractPlaceholders(dict.apiWikiExpirySummary), `${locale}.apiWikiExpirySummary`).toEqual(['{count}']);
+      expect(extractPlaceholders(dict.promptBatchCopied), `${locale}.promptBatchCopied`).toEqual(['{count}']);
+      expect(extractPlaceholders(dict.toastBatchRedeemed), `${locale}.toastBatchRedeemed`).toEqual(['{count}']);
+      expect(extractPlaceholders(dict.apiCollabsSummary), `${locale}.apiCollabsSummary`).toEqual(['{active}', '{upcoming}']);
+      expect(extractPlaceholders(dict.collabPeriodOngoing), `${locale}.collabPeriodOngoing`).toEqual(['{start}']);
+      expect(extractPlaceholders(dict.collabPeriodStartsOn), `${locale}.collabPeriodStartsOn`).toEqual(['{start}']);
+      expect(extractPlaceholders(dict.collabSaveAria), `${locale}.collabSaveAria`).toEqual(['{title}']);
+      expect(extractPlaceholders(dict.collabUnsaveAria), `${locale}.collabUnsaveAria`).toEqual(['{title}']);
+      expect(extractPlaceholders(dict.toastCollabSaved), `${locale}.toastCollabSaved`).toEqual(['{title}']);
+      expect(extractPlaceholders(dict.toastCollabUnsaved), `${locale}.toastCollabUnsaved`).toEqual(['{title}']);
+      expect(extractPlaceholders(dict.backupCollabsCount), `${locale}.backupCollabsCount`).toEqual(['{count}']);
 
       for (const key of baselineKeys as Array<keyof TranslationDict>) {
         const value = dict[key];

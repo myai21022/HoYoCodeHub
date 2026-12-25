@@ -1,4 +1,4 @@
-name: Sync HoYoverse Codes & Quests
+name: Sync HoYoverse Codes, Quests & Collabs
 
 on:
   schedule:
@@ -6,13 +6,18 @@ on:
     - cron: '0 */3 * * *'
   workflow_dispatch: {}
   push:
+    branches: [main]
     paths:
       - 'data/manual-codes.json'
       - 'data/manual-quests.json'
+      - 'data/manual-collabs.json'
       - 'scripts/sync-codes.mjs'
       - 'scripts/sync-quests.mjs'
+      - 'scripts/sync-collabs.mjs'
       - 'scripts/lib/merge-codes.mjs'
       - 'scripts/lib/merge-quests.mjs'
+      - 'scripts/lib/merge-collabs.mjs'
+      - 'scripts/lib/parse-wiki-expiry.mjs'
 
 permissions:
   contents: write
@@ -39,14 +44,17 @@ jobs:
       - name: Run Discord Quests sync
         run: node scripts/sync-quests.mjs
 
+      - name: Run Collaborations sync
+        run: node scripts/sync-collabs.mjs
+
       - name: Commit and push updated data
         run: |
-          if git diff --quiet public/data/codes.json public/data/quests.json; then
-            echo "No changes to public/data/codes.json or public/data/quests.json — skipping commit."
+          if git diff --quiet public/data/codes.json public/data/quests.json public/data/collabs.json; then
+            echo "No changes to public/data/codes.json, quests.json, or collabs.json — skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/codes.json public/data/quests.json
-          git commit -m "chore(data): sync HoYoverse codes and Discord Quests"
+          git add public/data/codes.json public/data/quests.json public/data/collabs.json
+          git commit -m "chore(data): sync HoYoverse codes, Discord Quests, and collaborations"
           git push

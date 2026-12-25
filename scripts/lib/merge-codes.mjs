@@ -4,6 +4,8 @@
  * Zero external dependencies so GitHub Actions can run directly on Node 22.
  */
 
+import { isRestrictedServerList, parseWikiServerCell } from './parse-wiki-expiry.mjs';
+
 export const GAME_IDS = ['genshin', 'hsr', 'zzz', 'petit-planet', 'hi3', 'tot', 'hna'];
 
 /**
@@ -205,6 +207,7 @@ export function mergeGameCodes({
       sources: Array.isArray(item.sources) ? [...item.sources] : [],
       permanent: Boolean(item.permanent),
       regional: Boolean(item.regional),
+      servers: Array.isArray(item.servers) ? [...item.servers] : [],
       firstSeenAt: item.firstSeenAt || nowIso,
       expiresAt: item.expiresAt || null,
       expiredAt: item.expiredAt || null,
@@ -236,6 +239,7 @@ export function mergeGameCodes({
           sources: ['hoyo-codes'],
           permanent: false,
           regional: false,
+          servers: [],
           firstSeenAt: nowIso,
           expiresAt: null,
           expiredAt: null,
@@ -264,6 +268,7 @@ export function mergeGameCodes({
           sources: ['hoyoverse-api'],
           permanent: false,
           regional: false,
+          servers: [],
           firstSeenAt: nowIso,
           expiresAt: null,
           expiredAt: null,
@@ -292,6 +297,7 @@ export function mergeGameCodes({
           sources: ['hoyoverse-api'],
           permanent: false,
           regional: false,
+          servers: [],
           firstSeenAt: nowIso,
           expiresAt: null,
           expiredAt: nowIso,
@@ -314,7 +320,7 @@ export function mergeGameCodes({
     }
   }
 
-  // 4.5. Enrich existing codes with Fandom wiki expiry/permanent metadata (never injects or resurrects)
+  // 4.5. Enrich existing codes with Fandom wiki expiry/permanent/server metadata (never injects or resurrects)
   if (wikiExpiry) {
     const getWikiInfo = (key) => {
       if (wikiExpiry instanceof Map) return wikiExpiry.get(key) || null;
@@ -342,6 +348,14 @@ export function mergeGameCodes({
           entry.sources = mergeSources(entry.sources, ['fandom-wiki']);
         }
       }
+
+      if (Array.isArray(wikiInfo.servers) && wikiInfo.servers.length > 0) {
+        entry.servers = [...wikiInfo.servers];
+        entry.sources = mergeSources(entry.sources, ['fandom-wiki']);
+        if (isRestrictedServerList(wikiInfo.servers)) {
+          entry.regional = true;
+        }
+      }
     }
   }
 
@@ -359,6 +373,14 @@ export function mergeGameCodes({
       Array.isArray(rawOverride.rewards) && rawOverride.rewards.length > 0
         ? rawOverride.rewards.map(normalizeRewardItem).filter(Boolean)
         : prev?.rewards || [];
+    const nextServers =
+      rawOverride.servers !== undefined
+        ? Array.isArray(rawOverride.servers)
+          ? [...rawOverride.servers]
+          : parseWikiServerCell(String(rawOverride.servers))
+        : prev?.servers
+          ? [...prev.servers]
+          : [];
 
     const nextEntry = {
       code: rawOverride.code.trim(),
@@ -373,6 +395,7 @@ export function mergeGameCodes({
         rawOverride.regional !== undefined
           ? Boolean(rawOverride.regional)
           : Boolean(prev?.regional),
+      servers: nextServers,
       firstSeenAt: rawOverride.firstSeenAt || prev?.firstSeenAt || nowIso,
       expiresAt:
         rawOverride.expiresAt !== undefined
@@ -384,6 +407,10 @@ export function mergeGameCodes({
           : null,
       note: rawOverride.note !== undefined ? rawOverride.note : prev?.note || null,
     };
+
+    if (rawOverride.regional === undefined && isRestrictedServerList(nextEntry.servers)) {
+      nextEntry.regional = true;
+    }
 
     map.set(key, nextEntry);
   }
@@ -466,6 +493,7 @@ export function hasSubstantialChanges(prevData, nextData) {
         sources: [...(item.sources || [])].sort(),
         permanent: Boolean(item.permanent),
         regional: Boolean(item.regional),
+        servers: item.servers || [],
         firstSeenAt: item.firstSeenAt || null,
         expiresAt: item.expiresAt || null,
         expiredAt: item.expiredAt || null,

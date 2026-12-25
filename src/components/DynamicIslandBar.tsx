@@ -42,7 +42,9 @@ export function DynamicIslandBar({
               <Sparkles size={15} strokeWidth={2.2} />
             </span>
             <span className="dynamic-island__text">
-              {t(locale, 'promptJustOpened', { code: prompt.code })}
+              {prompt.kind === 'batch'
+                ? t(locale, 'promptBatchCopied', { count: prompt.items.length })
+                : t(locale, 'promptJustOpened', { code: prompt.code })}
             </span>
             <motion.button
               type="button"
@@ -51,7 +53,7 @@ export function DynamicIslandBar({
               whileTap={{ scale: 0.94 }}
               transition={SPRING_SNAPPY}
             >
-              {t(locale, 'promptMarkBtn')}
+              {t(locale, prompt.kind === 'batch' ? 'promptBatchMarkBtn' : 'promptMarkBtn')}
             </motion.button>
             <button
               type="button"

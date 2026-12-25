@@ -1,4 +1,4 @@
-import type { CodesDataset, QuestsDataset } from '../types';
+import type { CodesDataset, CollabsDataset, QuestsDataset } from '../types';
 
 export type OverallApiStatus = 'ok' | 'partial' | 'unavailable' | 'seed';
 
@@ -23,5 +23,16 @@ export function getQuestsApiStatus(questsDataset: QuestsDataset | null): Overall
   if (statuses.length === 0 || statuses.every((s) => s === 'seed')) return 'seed';
   if (statuses.every((s) => s === 'ok')) return 'ok';
   if (statuses.some((s) => s === 'ok' || s === 'partial')) return 'partial';
+  return 'unavailable';
+}
+
+export function getCollabsApiStatus(collabsDataset: CollabsDataset | null): OverallApiStatus {
+  if (!collabsDataset) return 'seed';
+  const status =
+    collabsDataset.sourceDetails?.['hoyoverse-news']?.status ??
+    collabsDataset.sourceStatus?.['hoyoverse-news'];
+  if (!status || status === 'seed') return 'seed';
+  if (status === 'ok') return 'ok';
+  if (status === 'partial') return 'partial';
   return 'unavailable';
 }

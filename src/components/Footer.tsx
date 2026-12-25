@@ -13,6 +13,7 @@ interface FooterProps {
   onNavigateHome: (sectionId?: string) => void;
   onSelectGameCodes: (game: GameFilter) => void;
   onOpenQuests: () => void;
+  onOpenCollabs: () => void;
   onOpenGuide: () => void;
   onOpenBackup: () => void;
 }
@@ -23,6 +24,7 @@ export function Footer({
   onNavigateHome,
   onSelectGameCodes,
   onOpenQuests,
+  onOpenCollabs,
   onOpenGuide,
   onOpenBackup,
 }: FooterProps) {
@@ -140,6 +142,11 @@ export function Footer({
               <li>
                 <button type="button" className="footer-link" onClick={onOpenQuests}>
                   {t(locale, 'footerQuestsLink')}
+                </button>
+              </li>
+              <li>
+                <button type="button" className="footer-link" onClick={onOpenCollabs}>
+                  {t(locale, 'footerCollabsLink')}
                 </button>
               </li>
               <li>

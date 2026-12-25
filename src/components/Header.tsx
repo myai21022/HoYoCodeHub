@@ -22,6 +22,7 @@ interface HeaderProps {
   theme: Theme;
   updatedAt: string | null;
   activeQuestsCount: number;
+  activeCollabsCount: number;
   mobileSearchActive: boolean;
   onNavigatePage: (page: AppPage) => void;
   onSelectLocale: (next: Locale) => void;
@@ -41,6 +42,7 @@ export function Header({
   theme,
   updatedAt,
   activeQuestsCount,
+  activeCollabsCount,
   mobileSearchActive,
   onNavigatePage,
   onSelectLocale,
@@ -130,9 +132,31 @@ export function Header({
                 transition={SPRING_SNAPPY}
               />
             )}
-            <span>{t(locale, 'navQuests')}</span>
+            <span>{t(locale, 'navQuestsShort')}</span>
             {activeQuestsCount > 0 && (
               <span className="header-nav__badge">{activeQuestsCount}</span>
+            )}
+          </button>
+
+          <button
+            id="nav-collabs"
+            type="button"
+            className={`header-nav__btn ${page === 'collabs' ? 'header-nav__btn--active' : ''}`}
+            aria-current={page === 'collabs' ? 'page' : undefined}
+            onClick={() => onNavigatePage('collabs')}
+          >
+            {page === 'collabs' && (
+              <motion.span
+                layoutId="navRoutePill"
+                className="header-nav__pill"
+                transition={SPRING_SNAPPY}
+              />
+            )}
+            <span>{t(locale, 'navCollabs')}</span>
+            {activeCollabsCount > 0 && (
+              <span className="header-nav__badge header-nav__badge--collabs">
+                {activeCollabsCount}
+              </span>
             )}
           </button>
         </nav>
@@ -142,12 +166,13 @@ export function Header({
           <motion.button
             id="btn-open-guide"
             type="button"
-            className="header-btn"
+            className="header-btn header-btn--icon-desktop"
             onClick={onOpenGuide}
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.95 }}
             transition={SPRING_SNAPPY}
             aria-label={t(locale, 'guideBtn')}
+            title={t(locale, 'guideBtn')}
           >
             <BookOpen size={15} strokeWidth={2.1} />
             <span className="header-btn__label">{t(locale, 'guideBtn')}</span>
@@ -156,12 +181,13 @@ export function Header({
           <motion.button
             id="btn-open-backup"
             type="button"
-            className="header-btn"
+            className="header-btn header-btn--icon-desktop"
             onClick={onOpenBackup}
             whileHover={{ y: -1 }}
             whileTap={{ scale: 0.95 }}
             transition={SPRING_SNAPPY}
             aria-label={t(locale, 'backupBtn')}
+            title={t(locale, 'backupBtn')}
           >
             <DatabaseBackup size={15} strokeWidth={2.1} />
             <span className="header-btn__label">{t(locale, 'backupBtn')}</span>

@@ -13,6 +13,7 @@ import {
 import { resolveLocalizedNote, t } from '../data/i18n';
 import { isPremiumReward, localizeReward } from '../data/rewards';
 import { formatDateOnly, formatDateShort, formatMonthDay, getExpiryInfo, isNewCode } from '../utils/date';
+import { getRestrictedServerBadgeLabel } from '../utils/server';
 import type { FlattenedCodeEntry, GameId, Locale } from '../types';
 
 interface CodeCardProps {
@@ -56,6 +57,7 @@ export function CodeCard({
       : { isSoon: false, hoursLeft: null, daysLeft: null };
   const redeemUrl = buildRedeemUrl(entry.gameId, entry.code, locale);
   const noteText = resolveLocalizedNote(entry.note, locale);
+  const regionalBadgeLabel = getRestrictedServerBadgeLabel(entry, locale);
 
   const handleCheckClick = () => {
     const willBeChecked = !redeemed;
@@ -120,10 +122,10 @@ export function CodeCard({
             </span>
           )}
 
-          {entry.regional && (
+          {regionalBadgeLabel && (
             <span className="meta-badge meta-badge--regional">
               <Globe size={11} strokeWidth={2.3} />
-              {t(locale, 'badgeRegional')}
+              {regionalBadgeLabel}
             </span>
           )}
 

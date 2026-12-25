@@ -1,0 +1,1676 @@
+/* ==========================================================================
+   HoYoCodeHub — Ultra-Clear Liquid Glass v2 (Apple iOS 26 / macOS Tahoe)
+   Strictly scoped under html[data-liquid-glass='on'] so non-Apple devices
+   render the standard tokens/global stylesheet completely untouched.
+   Native backdrop-filter + -webkit-backdrop-filter only (zero SVG hacks).
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Theme-Scoped Optical Glass Tokens
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'][data-theme='light'] {
+  --lg-tier1-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.56) 0%,
+    rgba(255, 255, 255, 0.30) 52%,
+    rgba(255, 255, 255, 0.22) 100%
+  );
+  --lg-tier2-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.60) 0%,
+    rgba(255, 255, 255, 0.40) 55%,
+    rgba(255, 255, 255, 0.32) 100%
+  );
+  --lg-thumb-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.86) 0%,
+    rgba(255, 255, 255, 0.60) 100%
+  );
+  --lg-popover-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.92) 0%,
+    rgba(252, 251, 248, 0.86) 55%,
+    rgba(246, 245, 240, 0.82) 100%
+  );
+  --lg-inset-bg: rgba(255, 255, 255, 0.36);
+  --lg-receded-bg: linear-gradient(
+    155deg,
+    rgba(246, 245, 240, 0.44) 0%,
+    rgba(236, 234, 227, 0.28) 100%
+  );
+  --lg-expired-bg: linear-gradient(
+    155deg,
+    rgba(242, 240, 234, 0.34) 0%,
+    rgba(234, 232, 225, 0.20) 100%
+  );
+  --lg-chip-bg: rgba(255, 255, 255, 0.44);
+  --lg-hover-fill: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.46) 100%
+  );
+  --lg-border: rgba(255, 255, 255, 0.72);
+  --lg-border-hover: rgba(255, 255, 255, 0.94);
+  --lg-border-subtle: rgba(255, 255, 255, 0.56);
+  --lg-divider: rgba(24, 24, 27, 0.075);
+  --lg-rim-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.50);
+  --lg-shadow-tier1:
+    var(--lg-rim-shadow),
+    0 10px 32px -12px rgba(20, 24, 34, 0.14),
+    0 2px 6px rgba(20, 24, 34, 0.05);
+  --lg-shadow-tier2:
+    var(--lg-rim-shadow),
+    0 8px 28px -14px rgba(20, 24, 34, 0.11),
+    0 1px 3px rgba(20, 24, 34, 0.04);
+  --lg-shadow-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.98),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.52),
+    0 16px 40px -14px rgba(20, 24, 34, 0.18),
+    0 2px 8px rgba(20, 24, 34, 0.06);
+  --lg-shadow-thumb:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.48),
+    0 3px 10px -4px rgba(20, 24, 34, 0.14),
+    0 1px 2px rgba(20, 24, 34, 0.05);
+  --lg-shadow-inset:
+    inset 0 1px 2px rgba(20, 24, 34, 0.04),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.60);
+  --lg-shadow-popover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.46),
+    0 26px 64px -16px rgba(15, 18, 24, 0.24),
+    0 4px 14px rgba(15, 18, 24, 0.08);
+  --lg-rim-accent:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.08);
+  --lg-pointer-glow: rgba(255, 255, 255, 0.52);
+  --lg-tint-sheen: rgba(255, 255, 255, 0.28);
+  --lg-blur-tier1: blur(22px) saturate(195%) brightness(1.04);
+  --lg-blur-tier2: blur(18px) saturate(185%) brightness(1.03);
+  --lg-blur-popover: blur(28px) saturate(205%) brightness(1.04);
+  --lg-blur-card-mobile: blur(14px) saturate(180%) brightness(1.02);
+  --lg-blur-float-mobile: blur(20px) saturate(190%) brightness(1.03);
+  --lg-section-alt-bg: rgba(239, 237, 230, 0.28);
+  --lg-island-bg: linear-gradient(
+    155deg,
+    rgba(30, 34, 44, 0.74) 0%,
+    rgba(18, 21, 28, 0.66) 100%
+  );
+  --lg-island-border: rgba(255, 255, 255, 0.20);
+  --lg-island-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 18px 44px -10px rgba(10, 12, 16, 0.36),
+    0 2px 10px rgba(10, 12, 16, 0.16);
+  --lg-badge-overlay-bg: rgba(255, 255, 255, 0.72);
+  --lg-badge-stamp-bg: rgba(255, 244, 244, 0.76);
+  --header-fade-top: rgba(246, 245, 240, 0.90);
+  --header-fade-mid: rgba(246, 245, 240, 0.62);
+  --footer-grad-mid: rgba(235, 232, 223, 0.34);
+  --footer-grad-end: rgba(233, 230, 220, 0.78);
+  --backdrop-sheet: rgba(18, 21, 26, 0.34);
+}
+
+html[data-liquid-glass='on'][data-theme='dark'] {
+  --lg-tier1-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.11) 0%,
+    rgba(24, 30, 40, 0.28) 48%,
+    rgba(20, 25, 34, 0.22) 100%
+  );
+  --lg-tier2-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(24, 29, 38, 0.34) 50%,
+    rgba(20, 24, 32, 0.28) 100%
+  );
+  --lg-thumb-bg: linear-gradient(
+    160deg,
+    rgba(255, 255, 255, 0.22) 0%,
+    rgba(255, 255, 255, 0.10) 100%
+  );
+  --lg-popover-bg: linear-gradient(
+    155deg,
+    rgba(32, 38, 48, 0.92) 0%,
+    rgba(20, 25, 34, 0.88) 48%,
+    rgba(15, 19, 27, 0.86) 100%
+  );
+  --lg-inset-bg: rgba(14, 18, 25, 0.30);
+  --lg-receded-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.04) 0%,
+    rgba(16, 20, 27, 0.28) 100%
+  );
+  --lg-expired-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.025) 0%,
+    rgba(14, 17, 23, 0.22) 100%
+  );
+  --lg-chip-bg: rgba(255, 255, 255, 0.075);
+  --lg-hover-fill: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.15) 0%,
+    rgba(32, 39, 52, 0.38) 100%
+  );
+  --lg-border: rgba(255, 255, 255, 0.16);
+  --lg-border-hover: rgba(255, 255, 255, 0.28);
+  --lg-border-subtle: rgba(255, 255, 255, 0.10);
+  --lg-divider: rgba(255, 255, 255, 0.085);
+  --lg-rim-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.07),
+    inset 1px 0 0 0 rgba(255, 255, 255, 0.12);
+  --lg-shadow-tier1:
+    var(--lg-rim-shadow),
+    0 14px 38px -14px rgba(0, 0, 0, 0.58),
+    0 2px 6px rgba(0, 0, 0, 0.34);
+  --lg-shadow-tier2:
+    var(--lg-rim-shadow),
+    0 10px 30px -14px rgba(0, 0, 0, 0.48),
+    0 1px 4px rgba(0, 0, 0, 0.28);
+  --lg-shadow-hover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.38),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.11),
+    0 20px 46px -16px rgba(0, 0, 0, 0.68),
+    0 3px 10px rgba(0, 0, 0, 0.36);
+  --lg-shadow-thumb:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 4px 14px -4px rgba(0, 0, 0, 0.48);
+  --lg-shadow-inset:
+    inset 0 1px 2px rgba(0, 0, 0, 0.26),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06);
+  --lg-shadow-popover:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.30),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 30px 76px -16px rgba(0, 0, 0, 0.72),
+    0 4px 18px rgba(0, 0, 0, 0.40);
+  --lg-rim-accent:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.36),
+    inset 0 -1px 0 0 rgba(0, 0, 0, 0.14);
+  --lg-pointer-glow: rgba(255, 255, 255, 0.13);
+  --lg-tint-sheen: rgba(255, 255, 255, 0.10);
+  --lg-blur-tier1: blur(22px) saturate(195%) brightness(1.06);
+  --lg-blur-tier2: blur(18px) saturate(185%) brightness(1.04);
+  --lg-blur-popover: blur(28px) saturate(205%) brightness(1.05);
+  --lg-blur-card-mobile: blur(14px) saturate(180%) brightness(1.04);
+  --lg-blur-float-mobile: blur(20px) saturate(190%) brightness(1.05);
+  --lg-section-alt-bg: rgba(16, 20, 26, 0.28);
+  --lg-island-bg: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(24, 30, 40, 0.66) 50%,
+    rgba(16, 20, 28, 0.60) 100%
+  );
+  --lg-island-border: rgba(255, 255, 255, 0.20);
+  --lg-island-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.32),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.08),
+    0 20px 48px -12px rgba(0, 0, 0, 0.68),
+    0 3px 10px rgba(0, 0, 0, 0.36);
+  --lg-badge-overlay-bg: rgba(16, 20, 28, 0.62);
+  --lg-badge-stamp-bg: rgba(34, 20, 22, 0.68);
+  --header-fade-top: rgba(18, 21, 26, 0.90);
+  --header-fade-mid: rgba(18, 21, 26, 0.62);
+  --footer-grad-mid: rgba(11, 13, 17, 0.42);
+  --footer-grad-end: rgba(8, 10, 13, 0.88);
+  --backdrop-sheet: rgba(6, 8, 12, 0.58);
+}
+
+/* --------------------------------------------------------------------------
+   2. Canvas Depth & Living Refractive Ambient Light Orbs
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'][data-theme='dark'] body {
+  background-color: #0e1116;
+  background-image: linear-gradient(180deg, #12151a 0%, #0d1015 58%, #080a0d 100%);
+}
+
+html[data-liquid-glass='on'] body::before {
+  inset: -8%;
+  transform-origin: center center;
+  will-change: transform, opacity;
+  animation: lg-orb-breathe 22s ease-in-out infinite alternate;
+  transition: background-image var(--transition-theme);
+}
+
+html[data-liquid-glass='on'][data-theme='light'] body::before {
+  background-image:
+    radial-gradient(56vw 48vh at 14% 16%, rgba(226, 186, 108, 0.25) 0%, transparent 66%),
+    radial-gradient(52vw 46vh at 86% 36%, rgba(235, 174, 134, 0.22) 0%, transparent 64%),
+    radial-gradient(56vw 46vh at 22% 84%, rgba(140, 168, 206, 0.20) 0%, transparent 68%),
+    radial-gradient(46vw 40vh at 74% 12%, var(--accent-soft) 0%, transparent 66%),
+    radial-gradient(50vw 42vh at 78% 82%, var(--accent-wash) 0%, transparent 70%);
+}
+
+html[data-liquid-glass='on'][data-theme='dark'] body::before {
+  background-image:
+    radial-gradient(56vw 48vh at 14% 16%, rgba(214, 164, 82, 0.16) 0%, transparent 66%),
+    radial-gradient(54vw 46vh at 86% 36%, rgba(72, 168, 172, 0.16) 0%, transparent 65%),
+    radial-gradient(56vw 46vh at 22% 84%, rgba(92, 130, 186, 0.15) 0%, transparent 68%),
+    radial-gradient(46vw 40vh at 74% 12%, var(--accent-soft) 0%, transparent 66%),
+    radial-gradient(50vw 42vh at 78% 82%, var(--accent-wash) 0%, transparent 70%);
+}
+
+@keyframes lg-orb-breathe {
+  0% {
+    opacity: 0.88;
+    transform: translate3d(0%, 0%, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(1.6%, -1.2%, 0) scale(1.04);
+  }
+  100% {
+    opacity: 0.90;
+    transform: translate3d(-1.4%, 1.4%, 0) scale(1.02);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Borderless Header & Floating Navigation Chrome
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .site-header {
+  background: transparent;
+  border-bottom: none;
+}
+
+html[data-liquid-glass='on'] .site-header::before {
+  backdrop-filter: blur(20px) saturate(185%);
+  -webkit-backdrop-filter: blur(20px) saturate(185%);
+}
+
+html[data-liquid-glass='on'] .header-nav {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+html[data-liquid-glass='on'] .header-nav__pill {
+  background-color: transparent;
+  background-image: var(--lg-thumb-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-thumb);
+}
+
+html[data-liquid-glass='on'] .header-btn {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+  transition:
+    color var(--transition-fast),
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    background-image var(--transition-fast);
+}
+
+html[data-liquid-glass='on'] .header-btn:hover {
+  background-color: transparent;
+  background-image: var(--lg-hover-fill);
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-tier1);
+}
+
+html[data-liquid-glass='on'] .header-btn--active {
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: var(--lg-border-subtle);
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .lang-popover {
+  background-color: transparent;
+  background-image: var(--lg-popover-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-popover);
+  backdrop-filter: var(--lg-blur-popover);
+  -webkit-backdrop-filter: var(--lg-blur-popover);
+}
+
+html[data-liquid-glass='on'] .lang-popover__item:hover,
+html[data-liquid-glass='on'] .lang-popover__item:focus-visible {
+  background-color: var(--lg-inset-bg);
+}
+
+html[data-liquid-glass='on'] .lang-popover__item--active,
+html[data-liquid-glass='on'] .lang-popover__item--active:hover,
+html[data-liquid-glass='on'] .lang-popover__item--active:focus-visible {
+  background-color: var(--accent-soft);
+}
+
+html[data-liquid-glass='on'] .lang-popover__auto-icon {
+  background-color: var(--lg-chip-bg);
+  border-color: var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .lang-popover__divider {
+  background-color: var(--lg-divider);
+}
+
+/* --------------------------------------------------------------------------
+   4. Game Tabs, Context Strip & Filter Toolbar
+   -------------------------------------------------------------------------- */
+
+@media (min-width: 641px) {
+  html[data-liquid-glass='on'] .game-tabs {
+    background-color: transparent;
+    background-image: var(--lg-tier1-bg);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-tier1);
+    backdrop-filter: var(--lg-blur-tier1);
+    -webkit-backdrop-filter: var(--lg-blur-tier1);
+  }
+
+  html[data-liquid-glass='on'] .game-tab__pill {
+    background-color: transparent;
+    background-image: var(--lg-thumb-bg);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-thumb);
+  }
+
+  html[data-liquid-glass='on'] .code-display {
+    background-color: var(--lg-inset-bg);
+    border-color: var(--lg-border-subtle);
+    box-shadow: var(--lg-shadow-inset);
+  }
+}
+
+html[data-liquid-glass='on'] .context-strip {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+html[data-liquid-glass='on'] .portal-link-btn {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .portal-link-btn:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .segmented-control {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+html[data-liquid-glass='on'] .segment-btn__thumb {
+  background-color: transparent;
+  background-image: var(--lg-thumb-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-thumb);
+}
+
+html[data-liquid-glass='on'] .search-box__input {
+  background-color: var(--lg-inset-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-inset);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .search-box__input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), var(--lg-shadow-inset);
+}
+
+html[data-liquid-glass='on'] .search-box__clear {
+  background-color: var(--lg-chip-bg);
+  border: 1px solid var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .pill-toggle,
+html[data-liquid-glass='on'] .quest-filter-pill {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .pill-toggle:hover,
+html[data-liquid-glass='on'] .quest-filter-pill:hover {
+  background-color: transparent;
+  background-image: var(--lg-hover-fill);
+  border-color: var(--lg-border-hover);
+}
+
+html[data-liquid-glass='on'] .pill-toggle--on {
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: var(--lg-border-subtle);
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .pill-toggle--discord,
+html[data-liquid-glass='on'] .quest-filter-pill--active {
+  background-color: var(--discord-accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: var(--discord-border);
+  color: var(--discord-accent-strong);
+}
+
+html[data-liquid-glass='on'] .copy-all-btn,
+html[data-liquid-glass='on'] .btn-redeem,
+html[data-liquid-glass='on'] .home-cta--primary,
+html[data-liquid-glass='on'] .quest-btn--discord {
+  box-shadow: var(--lg-rim-accent), 0 8px 20px -8px var(--accent);
+}
+
+html[data-liquid-glass='on'] .quest-btn--discord {
+  box-shadow: var(--lg-rim-accent), 0 8px 20px -8px rgba(88, 101, 242, 0.55);
+}
+
+/* --------------------------------------------------------------------------
+   5. Code Cards, Action Pills & State Cards (Shimmers Preserved)
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .code-card {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .code-card--active:hover {
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+html[data-liquid-glass='on'] .code-card--redeemed {
+  background-color: transparent;
+  background-image: var(--lg-receded-bg);
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  opacity: 0.78;
+}
+
+html[data-liquid-glass='on'] .code-card--expired {
+  background-color: transparent;
+  background-image: var(--lg-expired-bg);
+  border-color: var(--lg-divider);
+  box-shadow: none;
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  opacity: 0.84;
+}
+
+html[data-liquid-glass='on'] .code-card--expired:hover {
+  opacity: 1;
+  border-color: var(--lg-border);
+}
+
+html[data-liquid-glass='on'] .reward-chip {
+  background-color: var(--lg-chip-bg);
+  border: 1px solid var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .reward-chip--premium {
+  background-color: var(--accent-soft);
+  border-color: transparent;
+}
+
+html[data-liquid-glass='on'] .code-card--expired .reward-chip {
+  background-color: transparent;
+  border-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .code-card__footer {
+  border-top-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .btn-copy {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-rim-shadow);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+
+html[data-liquid-glass='on'] .btn-copy:hover {
+  background-color: transparent;
+  background-image: var(--lg-hover-fill);
+  border-color: var(--lg-border-hover);
+}
+
+html[data-liquid-glass='on'] .btn-copy--done {
+  background-color: var(--status-success-soft);
+  background-image: none;
+  border-color: transparent;
+  color: var(--status-success);
+  box-shadow: none;
+}
+
+html[data-liquid-glass='on'] .btn-redeem--guide {
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: var(--accent);
+  box-shadow: none;
+}
+
+html[data-liquid-glass='on'] .code-card--redeemed .btn-redeem {
+  background-color: var(--lg-chip-bg);
+  background-image: none;
+  border-color: var(--lg-border-subtle);
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+html[data-liquid-glass='on'] .state-card {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .state-card--coming-soon {
+  border-style: dashed;
+  border-color: var(--lg-border-hover);
+  background-color: transparent;
+  background-image:
+    radial-gradient(520px 240px at 50% 0%, var(--accent-wash), transparent 70%),
+    var(--lg-tier2-bg);
+}
+
+html[data-liquid-glass='on'] .skeleton-card,
+html[data-liquid-glass='on'] .quests-skeleton-card {
+  border-color: var(--lg-border-subtle);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  opacity: 0.72;
+}
+
+/* --------------------------------------------------------------------------
+   6. Home Page Slides, Seamless Borderless Footer & Floating Rail
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .home-slide {
+  border-bottom-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .home-slide--hero {
+  background-color: transparent;
+  background-image:
+    radial-gradient(960px 540px at 14% 20%, var(--accent-soft), transparent 65%),
+    radial-gradient(760px 440px at 88% 82%, var(--accent-wash), transparent 65%);
+}
+
+html[data-liquid-glass='on'] .home-slide--alt,
+html[data-liquid-glass='on'] #home-about,
+html[data-liquid-glass='on'] #home-disclaimer,
+html[data-liquid-glass='on'] .home-footer-snap {
+  background-color: var(--lg-section-alt-bg);
+}
+
+html[data-liquid-glass='on'] #home-api {
+  background-color: transparent;
+}
+
+html[data-liquid-glass='on'] #home-disclaimer {
+  border-bottom: none;
+}
+
+html[data-liquid-glass='on'] .site-footer {
+  border-top: none;
+  background-color: transparent;
+  background-image:
+    radial-gradient(ellipse 68% 92% at 50% 100%, var(--accent-wash), transparent 72%),
+    linear-gradient(
+      to bottom,
+      transparent 0%,
+      var(--footer-grad-mid) 36%,
+      var(--footer-grad-end) 100%
+    );
+}
+
+html[data-liquid-glass='on'] .footer-grid {
+  border-bottom: none;
+}
+
+html[data-liquid-glass='on'] .home-cta--secondary,
+html[data-liquid-glass='on'] .home-scroll-hint {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+html[data-liquid-glass='on'] .home-cta--secondary:hover,
+html[data-liquid-glass='on'] .home-scroll-hint:hover {
+  background-color: transparent;
+  background-image: var(--lg-hover-fill);
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+html[data-liquid-glass='on'] .home-stat-pill--link {
+  background-color: var(--discord-accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: var(--discord-border);
+  box-shadow: var(--lg-rim-shadow);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .home-snap-nav {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+html[data-liquid-glass='on'] .home-snap-nav__tooltip {
+  background-color: transparent;
+  background-image: var(--lg-island-bg);
+  border: 1px solid var(--lg-island-border);
+  box-shadow: var(--lg-island-shadow);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+html[data-liquid-glass='on'] .home-game-card,
+html[data-liquid-glass='on'] .home-feature-card,
+html[data-liquid-glass='on'] .home-flow-strip,
+html[data-liquid-glass='on'] .home-api-card,
+html[data-liquid-glass='on'] .home-coverage-item,
+html[data-liquid-glass='on'] .home-disclaimer-card {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .home-game-card--coming-soon {
+  border-style: dashed;
+  border-color: var(--lg-border-hover);
+  background-color: transparent;
+  background-image:
+    radial-gradient(420px 140px at 0% 50%, var(--accent-wash), transparent 72%),
+    var(--lg-tier2-bg);
+}
+
+html[data-liquid-glass='on'] .home-coverage-item--coming-soon {
+  border-style: dashed;
+  border-color: var(--lg-border-hover);
+}
+
+html[data-liquid-glass='on'] .home-api-card--discord {
+  border-color: var(--discord-border);
+}
+
+html[data-liquid-glass='on'] .home-api-metrics {
+  border-top-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .home-game-card:hover,
+html[data-liquid-glass='on'] .home-feature-card:hover,
+html[data-liquid-glass='on'] .home-api-card:hover,
+html[data-liquid-glass='on'] .home-disclaimer-card:hover {
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+html[data-liquid-glass='on'] .home-api-card--discord:hover {
+  border-color: var(--discord-accent);
+}
+
+html[data-liquid-glass='on'] .home-coverage-item:hover {
+  border-color: var(--accent);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+/* --------------------------------------------------------------------------
+   7. Hero Bento Dashboard & Icon Marquee
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .bento-card {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+html[data-liquid-glass='on'] .bento-card:hover {
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+html[data-liquid-glass='on'] .bento-currency-chip {
+  background-color: var(--chip-accent-soft, var(--accent-soft));
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 62%
+  );
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--lg-rim-shadow);
+}
+
+html[data-liquid-glass='on'] .bento-currency-chip:hover {
+  border-color: var(--chip-accent, var(--accent));
+}
+
+html[data-liquid-glass='on'] .bento-urgent-row {
+  background-color: var(--lg-inset-bg);
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--lg-shadow-inset);
+}
+
+html[data-liquid-glass='on'] .bento-urgent-row:hover {
+  background-color: var(--lg-chip-bg);
+  border-color: var(--lg-border);
+}
+
+html[data-liquid-glass='on'] .bento-urgent-row__exp-tag--dated {
+  background-color: var(--lg-chip-bg);
+  border: 1px solid var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .bento-urgent-row__copy {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-rim-shadow);
+}
+
+html[data-liquid-glass='on'] .bento-urgent-row__copy:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  background-image: none;
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .bento-urgent-row__copy--copied {
+  background-color: var(--status-success-soft);
+  background-image: none;
+  border-color: transparent;
+  color: var(--status-success);
+  box-shadow: none;
+}
+
+html[data-liquid-glass='on'] .bento-quest-thumb {
+  border-color: var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .bento-quest-cta {
+  background-color: var(--discord-accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: var(--discord-border);
+  box-shadow: var(--lg-rim-shadow);
+}
+
+html[data-liquid-glass='on'] .bento-quest-cta:hover {
+  background-color: var(--discord-accent);
+  background-image: none;
+  border-color: var(--discord-accent);
+  color: #ffffff;
+}
+
+html[data-liquid-glass='on'] .hero-marquee__btn {
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-rim-shadow), 0 8px 20px -10px rgba(0, 0, 0, 0.25);
+}
+
+html[data-liquid-glass='on'] .hero-marquee__tooltip {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+/* --------------------------------------------------------------------------
+   8. Quests Banner & Quest Cards
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .quest-banner {
+  background-color: var(--discord-accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 60%
+  );
+  border-color: var(--discord-border);
+  box-shadow: var(--lg-rim-shadow), 0 8px 24px -14px rgba(88, 101, 242, 0.30);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .quest-card {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .quest-card--active:hover {
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+html[data-liquid-glass='on'] .quest-card--completed {
+  background-color: transparent;
+  background-image: var(--lg-receded-bg);
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--shadow-xs);
+  backdrop-filter: blur(12px) saturate(145%);
+  -webkit-backdrop-filter: blur(12px) saturate(145%);
+  opacity: 0.80;
+}
+
+html[data-liquid-glass='on'] .quest-card--expired {
+  background-color: transparent;
+  background-image: var(--lg-expired-bg);
+  border-color: var(--lg-divider);
+  box-shadow: none;
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  opacity: 0.86;
+}
+
+html[data-liquid-glass='on'] .quest-card--expired:hover {
+  opacity: 1;
+  border-color: var(--lg-border);
+}
+
+html[data-liquid-glass='on'] .quest-card__game-chip {
+  background-color: var(--lg-badge-overlay-bg);
+  border: 1px solid var(--lg-border-subtle);
+  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+}
+
+html[data-liquid-glass='on'] .quest-card__overlay-badge {
+  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+}
+
+html[data-liquid-glass='on'] .quest-card__stamp {
+  background-color: var(--lg-badge-stamp-bg);
+  backdrop-filter: blur(12px) saturate(175%);
+  -webkit-backdrop-filter: blur(12px) saturate(175%);
+}
+
+html[data-liquid-glass='on'] .quest-task-chip {
+  background-color: var(--lg-chip-bg);
+  border-color: var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .quest-reward-block,
+html[data-liquid-glass='on'] .quest-details__text {
+  background-color: var(--lg-inset-bg);
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--lg-shadow-inset);
+}
+
+html[data-liquid-glass='on'] .quest-card__footer {
+  border-top-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .quest-btn--secondary {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-rim-shadow);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+
+html[data-liquid-glass='on'] .quest-btn--secondary:hover {
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+  background-image: none;
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .quest-card--completed .quest-btn--discord {
+  background-color: var(--lg-chip-bg);
+  background-image: none;
+  border-color: var(--lg-border-subtle);
+  color: var(--text-secondary);
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   9. Dynamic Island & iOS Sheet Dialogs
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .dynamic-island {
+  background-color: transparent;
+  background-image: var(--lg-island-bg);
+  border: 1px solid var(--lg-island-border);
+  box-shadow: var(--lg-island-shadow);
+  backdrop-filter: blur(26px) saturate(210%);
+  -webkit-backdrop-filter: blur(26px) saturate(210%);
+}
+
+html[data-liquid-glass='on'] .sheet-overlay {
+  backdrop-filter: blur(10px) saturate(135%);
+  -webkit-backdrop-filter: blur(10px) saturate(135%);
+}
+
+html[data-liquid-glass='on'] .sheet-dialog {
+  background-color: transparent;
+  background-image: var(--lg-popover-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-popover);
+  backdrop-filter: var(--lg-blur-popover);
+  -webkit-backdrop-filter: var(--lg-blur-popover);
+}
+
+html[data-liquid-glass='on'] .sheet-header {
+  border-bottom-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .sheet-close-btn,
+html[data-liquid-glass='on'] .mobile-sheet__back {
+  background-color: var(--lg-chip-bg);
+  border: 1px solid var(--lg-border-subtle);
+  box-shadow: var(--lg-rim-shadow);
+}
+
+html[data-liquid-glass='on'] .ios-list-group {
+  background-color: var(--lg-inset-bg);
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--lg-shadow-inset);
+}
+
+html[data-liquid-glass='on'][data-theme='light'] .sheet-dialog .ios-list-group {
+  background-color: rgba(255, 255, 255, 0.62);
+}
+
+html[data-liquid-glass='on'][data-theme='dark'] .sheet-dialog .ios-list-group {
+  background-color: rgba(255, 255, 255, 0.055);
+}
+
+html[data-liquid-glass='on'] .ios-list-row + .ios-list-row {
+  border-top-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .ios-list-row__icon {
+  background-color: var(--lg-chip-bg);
+  border-color: var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .ios-switch {
+  background-color: var(--lg-chip-bg);
+  border-color: var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .ios-switch--on {
+  background-color: var(--accent);
+  border-color: transparent;
+}
+
+html[data-liquid-glass='on'] .backup-game-row,
+html[data-liquid-glass='on'] .guide-card {
+  background-color: var(--lg-inset-bg);
+  border: 1px solid var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .backup-quests-row {
+  background-color: var(--discord-accent-soft);
+  border-color: var(--discord-border);
+}
+
+html[data-liquid-glass='on'] .guide-tab {
+  background-color: var(--lg-chip-bg);
+  border-color: var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .guide-tab--active {
+  background-color: var(--accent-soft);
+  border-color: transparent;
+}
+
+html[data-liquid-glass='on'] .sheet-btn {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-rim-shadow);
+}
+
+html[data-liquid-glass='on'] .sheet-btn--primary {
+  background-color: var(--accent);
+  background-image: none;
+  border-color: transparent;
+  box-shadow: var(--lg-rim-accent), 0 6px 16px -6px var(--accent);
+}
+
+html[data-liquid-glass='on'] .sheet-btn--danger {
+  background-color: var(--status-expired-soft);
+  background-image: none;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+html[data-liquid-glass='on'] .sheet-textarea {
+  background-color: var(--lg-inset-bg);
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--lg-shadow-inset);
+}
+
+/* --------------------------------------------------------------------------
+   10. Generic Glass Surface Hook ([data-lg-surface])
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] [data-lg-surface] {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border: 1px solid var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+/* --------------------------------------------------------------------------
+   11. Mobile ProMotion GPU Tuning (<= 640px)
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 640px) {
+  html[data-liquid-glass='on'] .game-tabs {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  html[data-liquid-glass='on'] .game-tab__pill {
+    background-color: var(--accent-soft);
+    background-image: linear-gradient(
+      155deg,
+      var(--lg-tint-sheen) 0%,
+      transparent 70%
+    );
+    border-color: var(--lg-border-subtle);
+    box-shadow: none;
+  }
+
+  html[data-liquid-glass='on'] .mobile-page-switch {
+    background-color: transparent;
+    background-image: var(--lg-tier1-bg);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-tier1);
+    backdrop-filter: var(--lg-blur-float-mobile);
+    -webkit-backdrop-filter: var(--lg-blur-float-mobile);
+  }
+
+  html[data-liquid-glass='on'] .mobile-page-switch__pill {
+    background-color: transparent;
+    background-image: var(--lg-thumb-bg);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-thumb);
+  }
+
+  html[data-liquid-glass='on'] .mobile-filter-btn {
+    background-color: transparent;
+    background-image: var(--lg-tier1-bg);
+    border-color: var(--lg-border);
+    box-shadow: var(--lg-shadow-tier2);
+    backdrop-filter: var(--lg-blur-float-mobile);
+    -webkit-backdrop-filter: var(--lg-blur-float-mobile);
+  }
+
+  html[data-liquid-glass='on'] .mobile-filter-btn--active {
+    background-color: var(--accent-soft);
+    background-image: linear-gradient(
+      155deg,
+      var(--lg-tint-sheen) 0%,
+      transparent 65%
+    );
+    border-color: var(--lg-border-subtle);
+  }
+
+  html[data-liquid-glass='on'] .mobile-copy-all-btn {
+    background-color: var(--accent-soft);
+    box-shadow: var(--lg-rim-shadow);
+    backdrop-filter: var(--lg-blur-float-mobile);
+    -webkit-backdrop-filter: var(--lg-blur-float-mobile);
+  }
+
+  html[data-liquid-glass='on'] .header-nav,
+  html[data-liquid-glass='on'] .header-btn,
+  html[data-liquid-glass='on'] .segmented-control,
+  html[data-liquid-glass='on'] .mobile-sheet {
+    backdrop-filter: var(--lg-blur-float-mobile);
+    -webkit-backdrop-filter: var(--lg-blur-float-mobile);
+  }
+
+  html[data-liquid-glass='on'] .code-card--active,
+  html[data-liquid-glass='on'] .quest-card--active {
+    backdrop-filter: var(--lg-blur-card-mobile);
+    -webkit-backdrop-filter: var(--lg-blur-card-mobile);
+  }
+
+  html[data-liquid-glass='on'] .code-display {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    box-shadow: none;
+  }
+
+  html[data-liquid-glass='on'] .rewards-list {
+    border-top-color: var(--lg-divider);
+  }
+
+  html[data-liquid-glass='on'] .mobile-expiry-pill--dated,
+  html[data-liquid-glass='on'] .mobile-expiry-pill--expired {
+    background-color: var(--lg-chip-bg);
+    border: 1px solid var(--lg-border-subtle);
+  }
+
+  html[data-liquid-glass='on'] .sheet-dialog,
+  html[data-liquid-glass='on'] .mobile-sheet {
+    border-bottom: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. Interactive Specular Pointer Glint (Fine Pointer + Hover + Motion OK)
+   -------------------------------------------------------------------------- */
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-liquid-glass='on'] .header-nav:hover,
+  html[data-liquid-glass='on'] .bento-card:hover,
+  html[data-liquid-glass='on'] [data-lg-surface]:hover {
+    background-color: transparent;
+    background-image:
+      radial-gradient(
+        280px circle at var(--lg-x, 50%) var(--lg-y, -30%),
+        var(--lg-pointer-glow),
+        transparent 65%
+      ),
+      var(--lg-tier1-bg);
+  }
+
+  html[data-liquid-glass='on'] .code-card--active:hover,
+  html[data-liquid-glass='on'] .quest-card--active:hover,
+  html[data-liquid-glass='on'] .home-api-card:hover,
+  html[data-liquid-glass='on'] .home-feature-card:hover,
+  html[data-liquid-glass='on'] .home-game-card:hover,
+  html[data-liquid-glass='on'] .home-coverage-item:hover,
+  html[data-liquid-glass='on'] .home-disclaimer-card:hover {
+    background-color: transparent;
+    background-image:
+      radial-gradient(
+        280px circle at var(--lg-x, 50%) var(--lg-y, -30%),
+        var(--lg-pointer-glow),
+        transparent 65%
+      ),
+      var(--lg-tier2-bg);
+  }
+
+  html[data-liquid-glass='on'] .home-game-card--coming-soon:hover {
+    background-color: transparent;
+    background-image:
+      radial-gradient(
+        280px circle at var(--lg-x, 50%) var(--lg-y, -30%),
+        var(--lg-pointer-glow),
+        transparent 65%
+      ),
+      radial-gradient(420px 140px at 0% 50%, var(--accent-wash), transparent 72%),
+      var(--lg-tier2-bg);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   13. Accessibility: Reduced Motion & Reduced Transparency Fallbacks
+   -------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-liquid-glass='on'] body::before {
+    animation: none;
+    transform: none;
+    opacity: 0.92;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-liquid-glass='on'][data-theme='light'] {
+    --lg-tier1-bg: linear-gradient(180deg, #ffffff 0%, #faf9f5 100%);
+    --lg-tier2-bg: linear-gradient(180deg, #ffffff 0%, #f8f7f2 100%);
+    --lg-thumb-bg: linear-gradient(180deg, #ffffff 0%, #f4f3ee 100%);
+    --lg-popover-bg: linear-gradient(180deg, #ffffff 0%, #f8f7f3 100%);
+    --lg-inset-bg: #f1efe8;
+    --lg-receded-bg: linear-gradient(180deg, #f2f0e9 0%, #eceae2 100%);
+    --lg-expired-bg: linear-gradient(180deg, #efede6 0%, #e9e7df 100%);
+    --lg-chip-bg: #eeece5;
+    --lg-hover-fill: linear-gradient(180deg, #ffffff 0%, #f2f1eb 100%);
+    --lg-section-alt-bg: #efede6;
+    --lg-island-bg: linear-gradient(180deg, #1b1e25 0%, #15181e 100%);
+    --lg-badge-overlay-bg: rgba(255, 255, 255, 0.96);
+    --lg-badge-stamp-bg: rgba(255, 245, 245, 0.96);
+    --header-fade-top: rgba(246, 245, 240, 0.98);
+    --header-fade-mid: rgba(246, 245, 240, 0.92);
+    --footer-grad-mid: rgba(235, 232, 223, 0.85);
+    --footer-grad-end: #e9e6dc;
+    --lg-pointer-glow: transparent;
+    --lg-tint-sheen: transparent;
+  }
+
+  html[data-liquid-glass='on'][data-theme='dark'] {
+    --lg-tier1-bg: linear-gradient(180deg, #1f252e 0%, #1a1f27 100%);
+    --lg-tier2-bg: linear-gradient(180deg, #1c212a 0%, #171c24 100%);
+    --lg-thumb-bg: linear-gradient(180deg, #2e3644 0%, #272e3a 100%);
+    --lg-popover-bg: linear-gradient(180deg, #1e242e 0%, #181d25 100%);
+    --lg-inset-bg: #14181f;
+    --lg-receded-bg: linear-gradient(180deg, #181c24 0%, #151920 100%);
+    --lg-expired-bg: linear-gradient(180deg, #161a21 0%, #13171d 100%);
+    --lg-chip-bg: #222832;
+    --lg-hover-fill: linear-gradient(180deg, #252c38 0%, #1e242e 100%);
+    --lg-section-alt-bg: #161b22;
+    --lg-island-bg: linear-gradient(180deg, #252b36 0%, #1d222b 100%);
+    --lg-badge-overlay-bg: rgba(20, 24, 31, 0.94);
+    --lg-badge-stamp-bg: rgba(28, 20, 22, 0.94);
+    --header-fade-top: rgba(18, 21, 26, 0.98);
+    --header-fade-mid: rgba(18, 21, 26, 0.92);
+    --footer-grad-mid: rgba(11, 13, 17, 0.88);
+    --footer-grad-end: #080a0d;
+    --lg-pointer-glow: transparent;
+    --lg-tint-sheen: transparent;
+  }
+
+  html[data-liquid-glass='on'] body::before {
+    opacity: 0.32;
+    animation: none;
+  }
+
+  html[data-liquid-glass='on'] .site-header::before,
+  html[data-liquid-glass='on'] .header-nav,
+  html[data-liquid-glass='on'] .header-btn,
+  html[data-liquid-glass='on'] .lang-popover,
+  html[data-liquid-glass='on'] .game-tabs,
+  html[data-liquid-glass='on'] .context-strip,
+  html[data-liquid-glass='on'] .portal-link-btn,
+  html[data-liquid-glass='on'] .segmented-control,
+  html[data-liquid-glass='on'] .search-box__input,
+  html[data-liquid-glass='on'] .pill-toggle,
+  html[data-liquid-glass='on'] .quest-filter-pill,
+  html[data-liquid-glass='on'] .code-card,
+  html[data-liquid-glass='on'] .code-card--active,
+  html[data-liquid-glass='on'] .code-card--redeemed,
+  html[data-liquid-glass='on'] .code-card--expired,
+  html[data-liquid-glass='on'] .btn-copy,
+  html[data-liquid-glass='on'] .state-card,
+  html[data-liquid-glass='on'] .skeleton-card,
+  html[data-liquid-glass='on'] .quests-skeleton-card,
+  html[data-liquid-glass='on'] .home-cta--secondary,
+  html[data-liquid-glass='on'] .home-scroll-hint,
+  html[data-liquid-glass='on'] .home-stat-pill--link,
+  html[data-liquid-glass='on'] .home-snap-nav,
+  html[data-liquid-glass='on'] .home-snap-nav__tooltip,
+  html[data-liquid-glass='on'] .home-game-card,
+  html[data-liquid-glass='on'] .home-feature-card,
+  html[data-liquid-glass='on'] .home-flow-strip,
+  html[data-liquid-glass='on'] .home-api-card,
+  html[data-liquid-glass='on'] .home-coverage-item,
+  html[data-liquid-glass='on'] .home-disclaimer-card,
+  html[data-liquid-glass='on'] .bento-card,
+  html[data-liquid-glass='on'] .hero-marquee__tooltip,
+  html[data-liquid-glass='on'] .quest-banner,
+  html[data-liquid-glass='on'] .quest-card,
+  html[data-liquid-glass='on'] .quest-card--active,
+  html[data-liquid-glass='on'] .quest-card--completed,
+  html[data-liquid-glass='on'] .quest-card--expired,
+  html[data-liquid-glass='on'] .quest-card__game-chip,
+  html[data-liquid-glass='on'] .quest-card__overlay-badge,
+  html[data-liquid-glass='on'] .quest-card__stamp,
+  html[data-liquid-glass='on'] .quest-btn--secondary,
+  html[data-liquid-glass='on'] .dynamic-island,
+  html[data-liquid-glass='on'] .sheet-overlay,
+  html[data-liquid-glass='on'] .sheet-dialog,
+  html[data-liquid-glass='on'] .mobile-page-switch,
+  html[data-liquid-glass='on'] .mobile-filter-btn,
+  html[data-liquid-glass='on'] .mobile-copy-all-btn,
+  html[data-liquid-glass='on'] .mobile-sheet,
+  html[data-liquid-glass='on'] [data-lg-surface] {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Filter Subbar Controls (Scoped Appended Rules)
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .filter-select-wrap {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .filter-select-wrap:hover {
+  background-color: transparent;
+  background-image: var(--lg-hover-fill);
+  border-color: var(--lg-border-hover);
+}
+
+html[data-liquid-glass='on'] .filter-select-wrap--active {
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: var(--lg-border-subtle);
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .filter-reset-btn {
+  background-color: transparent;
+  background-image: var(--lg-chip-bg);
+  border-color: var(--lg-border-subtle);
+  backdrop-filter: blur(12px) saturate(160%);
+  -webkit-backdrop-filter: blur(12px) saturate(160%);
+}
+
+html[data-liquid-glass='on'] .filter-reset-btn:hover {
+  background-color: transparent;
+  background-image: var(--lg-hover-fill);
+  border-color: var(--lg-border-hover);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-liquid-glass='on'] .filter-select-wrap,
+  html[data-liquid-glass='on'] .filter-reset-btn {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Events & Collabs (Scoped Appended Liquid Glass Rules)
+   -------------------------------------------------------------------------- */
+
+html[data-liquid-glass='on'] .home-stat-pill--collabs {
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: color-mix(in srgb, var(--accent) 32%, transparent);
+  box-shadow: var(--lg-rim-shadow);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .collabs-toolbar,
+html[data-liquid-glass='on'] .collabs-mobile-stat {
+  background-color: transparent;
+  background-image: var(--lg-tier1-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier1);
+  backdrop-filter: var(--lg-blur-tier1);
+  -webkit-backdrop-filter: var(--lg-blur-tier1);
+}
+
+html[data-liquid-glass='on'] .collabs-toolbar .search-box__input {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-liquid-glass='on'][data-theme='light'] .collabs-toolbar .search-box__input {
+  background-color: rgba(255, 255, 255, 0.62);
+}
+
+html[data-liquid-glass='on'][data-theme='dark'] .collabs-toolbar .search-box__input {
+  background-color: rgba(255, 255, 255, 0.06);
+}
+
+html[data-liquid-glass='on'] .collabs-filter-pill,
+html[data-liquid-glass='on'] .collabs-mobile-filter-btn {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .collabs-filter-pill:hover,
+html[data-liquid-glass='on'] .collabs-mobile-filter-btn:hover {
+  background-color: transparent;
+  background-image: var(--lg-hover-fill);
+  border-color: var(--lg-border-hover);
+}
+
+html[data-liquid-glass='on'] .collabs-filter-pill--active,
+html[data-liquid-glass='on'] .collabs-mobile-filter-btn--active {
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .collab-region-select {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .collab-region-select.filter-select-wrap--active {
+  background-color: var(--accent-soft);
+  background-image: linear-gradient(
+    155deg,
+    var(--lg-tint-sheen) 0%,
+    transparent 65%
+  );
+  border-color: color-mix(in srgb, var(--accent) 34%, transparent);
+  color: var(--accent-strong);
+}
+
+html[data-liquid-glass='on'] .collab-card {
+  background-color: transparent;
+  background-image: var(--lg-tier2-bg);
+  border-color: var(--lg-border);
+  box-shadow: var(--lg-shadow-tier2);
+  backdrop-filter: var(--lg-blur-tier2);
+  -webkit-backdrop-filter: var(--lg-blur-tier2);
+}
+
+html[data-liquid-glass='on'] .collab-card--active:hover,
+html[data-liquid-glass='on'] .collab-card--upcoming:hover {
+  border-color: var(--lg-border-hover);
+  box-shadow: var(--lg-shadow-hover);
+}
+
+html[data-liquid-glass='on'] .collab-card--saved {
+  border-color: color-mix(in srgb, var(--accent) 38%, var(--lg-border));
+}
+
+html[data-liquid-glass='on'] .collab-card--ended {
+  background-color: transparent;
+  background-image: var(--lg-expired-bg);
+  border-color: var(--lg-divider);
+  box-shadow: none;
+  backdrop-filter: blur(10px) saturate(120%);
+  -webkit-backdrop-filter: blur(10px) saturate(120%);
+  opacity: 0.85;
+}
+
+html[data-liquid-glass='on'] .collab-card--ended:hover {
+  opacity: 1;
+  border-color: var(--lg-border);
+}
+
+html[data-liquid-glass='on'] .collab-banner-pill {
+  background-color: var(--lg-badge-overlay-bg);
+  border-color: var(--lg-border-subtle);
+  backdrop-filter: blur(14px) saturate(190%);
+  -webkit-backdrop-filter: blur(14px) saturate(190%);
+}
+
+html[data-liquid-glass='on'] .collab-card__stamp {
+  background-color: var(--lg-badge-stamp-bg);
+  backdrop-filter: blur(12px) saturate(175%);
+  -webkit-backdrop-filter: blur(12px) saturate(175%);
+}
+
+html[data-liquid-glass='on'] .collab-highlight-chip,
+html[data-liquid-glass='on'] .collab-card__details-text {
+  background-color: var(--lg-inset-bg);
+  border-color: var(--lg-border-subtle);
+  box-shadow: var(--lg-shadow-inset);
+}
+
+html[data-liquid-glass='on'] .collab-card__footer {
+  border-top-color: var(--lg-divider);
+}
+
+html[data-liquid-glass='on'] .collab-save-btn {
+  background-color: var(--lg-chip-bg);
+  border-color: var(--lg-border-subtle);
+}
+
+html[data-liquid-glass='on'] .collab-save-btn--saved {
+  background-color: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 36%, transparent);
+}
+
+html[data-liquid-glass='on'] .collab-btn--official {
+  box-shadow: var(--lg-rim-accent), 0 8px 20px -8px var(--accent);
+}
+
+html[data-liquid-glass='on'] .collabs-skeleton-card {
+  border-color: var(--lg-border-subtle);
+  backdrop-filter: blur(14px) saturate(160%);
+  -webkit-backdrop-filter: blur(14px) saturate(160%);
+  opacity: 0.72;
+}
+
+html[data-liquid-glass='on'] .backup-collabs-row {
+  background-color: var(--accent-soft);
+  border-color: color-mix(in srgb, var(--accent) 28%, transparent);
+}
+
+@media (max-width: 640px) {
+  html[data-liquid-glass='on'] .collab-card--active,
+  html[data-liquid-glass='on'] .collab-card--upcoming {
+    backdrop-filter: var(--lg-blur-card-mobile);
+    -webkit-backdrop-filter: var(--lg-blur-card-mobile);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html[data-liquid-glass='on'] .collab-card--active:hover,
+  html[data-liquid-glass='on'] .collab-card--upcoming:hover {
+    background-color: transparent;
+    background-image:
+      radial-gradient(
+        280px circle at var(--lg-x, 50%) var(--lg-y, -30%),
+        var(--lg-pointer-glow),
+        transparent 65%
+      ),
+      var(--lg-tier2-bg);
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  html[data-liquid-glass='on'] .home-stat-pill--collabs,
+  html[data-liquid-glass='on'] .collabs-toolbar,
+  html[data-liquid-glass='on'] .collabs-mobile-stat,
+  html[data-liquid-glass='on'] .collabs-filter-pill,
+  html[data-liquid-glass='on'] .collabs-mobile-filter-btn,
+  html[data-liquid-glass='on'] .collab-region-select,
+  html[data-liquid-glass='on'] .collab-card,
+  html[data-liquid-glass='on'] .collab-card--active,
+  html[data-liquid-glass='on'] .collab-card--upcoming,
+  html[data-liquid-glass='on'] .collab-card--ended,
+  html[data-liquid-glass='on'] .collab-banner-pill,
+  html[data-liquid-glass='on'] .collab-card__stamp,
+  html[data-liquid-glass='on'] .collabs-skeleton-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+

@@ -48,6 +48,18 @@ export function parseRouteHash(hash: string, isDesktop: boolean): ParsedRoute {
     return { page: 'quests', game: 'all' };
   }
 
+  if (cleaned === 'collabs') {
+    return { page: 'collabs', game: 'all' };
+  }
+
+  if (cleaned.startsWith('collabs/')) {
+    const slug = cleaned.slice('collabs/'.length);
+    if ((GAME_ORDER as string[]).includes(slug)) {
+      return { page: 'collabs', game: slug as GameId };
+    }
+    return { page: 'collabs', game: 'all' };
+  }
+
   return {
     page: isDesktop ? 'home' : 'codes',
     game: 'all',
@@ -58,7 +70,8 @@ export function buildRouteHash(page: AppPage, game: GameFilter = 'all'): string 
   if (page === 'home') {
     return '#/home';
   }
-  const prefix = page === 'quests' ? '#/quests' : '#/codes';
+  const prefix =
+    page === 'quests' ? '#/quests' : page === 'collabs' ? '#/collabs' : '#/codes';
   if (game === 'all') {
     return prefix;
   }

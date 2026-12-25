@@ -10,6 +10,7 @@ import {
   Home,
   LocateFixed,
   Moon,
+  Sparkles,
   Sun,
   Ticket,
   X,
@@ -31,6 +32,7 @@ interface MobileMenuSheetProps {
   theme: Theme;
   dataset: CodesDataset | null;
   activeQuestsCount: number;
+  activeCollabsCount: number;
   onClose: () => void;
   onToggleTheme: () => void;
   onSelectLocale: (next: Locale) => void;
@@ -49,6 +51,7 @@ export function MobileMenuSheet({
   theme,
   dataset,
   activeQuestsCount,
+  activeCollabsCount,
   onClose,
   onToggleTheme,
   onSelectLocale,
@@ -291,6 +294,34 @@ export function MobileMenuSheet({
                             <span className="ios-badge-discord">{activeQuestsCount}</span>
                           )}
                           {page === 'quests' ? (
+                            <Check size={16} strokeWidth={2.5} className="ios-list-row__check" />
+                          ) : (
+                            <ChevronRight size={16} className="ios-list-row__chevron" />
+                          )}
+                        </span>
+                      </button>
+
+                      <button
+                        id="mobile-menu-page-collabs"
+                        type="button"
+                        aria-current={page === 'collabs' ? 'page' : undefined}
+                        className={`ios-list-row ${page === 'collabs' ? 'ios-list-row--selected' : ''}`}
+                        onClick={() => {
+                          onClose();
+                          onNavigatePage('collabs');
+                        }}
+                      >
+                        <span className="ios-list-row__left">
+                          <span className="ios-list-row__icon ios-list-row__icon--collabs" aria-hidden="true">
+                            <Sparkles size={16} />
+                          </span>
+                          <span className="ios-list-row__label">{t(locale, 'goCollabsLabel')}</span>
+                        </span>
+                        <span className="ios-list-row__right">
+                          {activeCollabsCount > 0 && (
+                            <span className="ios-badge-collabs">{activeCollabsCount}</span>
+                          )}
+                          {page === 'collabs' ? (
                             <Check size={16} strokeWidth={2.5} className="ios-list-row__check" />
                           ) : (
                             <ChevronRight size={16} className="ios-list-row__chevron" />
