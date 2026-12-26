@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-25T13:28:44.059Z",
+  "updatedAt": "2026-12-26T09:33:12.610Z",
   "sourceStatus": {
     "hoyoverse-news": "ok"
   },
@@ -11,9 +11,9 @@
       "fallbackUsed": false,
       "okGames": 6,
       "totalGames": 6,
-      "scannedPosts": 179,
-      "matchedCollabs": 21,
-      "avgLatencyMs": 276
+      "scannedPosts": 178,
+      "matchedCollabs": 20,
+      "avgLatencyMs": 885
     },
     "manual": {
       "overrideCount": 10,
@@ -195,6 +195,34 @@
         "manual"
       ],
       "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "news-zenless-47950054",
+      "gameId": "zzz",
+      "title": {
+        "zh": "《麗都導覽·Vlog版》",
+        "en": "The Ridu Tour: Vlog Edition"
+      },
+      "description": {
+        "zh": "「歡迎麗都新星——卡芙卡女士與知更鳥小姐，為我們帶來精彩的城市漫步短片！」 「她們的旅行還在繼續！若有意合作，請聯絡……」 「——奇怪了，那兩位……沒有留下過任何聯絡方式嗎？」 ▼YouTube",
+        "en": "\"Give it up for Ridu's rising stars — Madam Kafka and Miss Robin! They're here to bring us a short video of them taking a stroll through the city!\" \"Their journey's still ongoing! For collab inquiries, please contact...\" \"—Huh, that's weird. Those two... never left their contact info?\" ▼YouTube"
+      },
+      "partner": null,
+      "format": "online",
+      "category": "crossover",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-26T04:00:05.000Z",
+      "endsAt": null,
+      "bannerUrl": null,
+      "officialUrl": "https://www.hoyolab.com/article/47950054",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-26T04:00:05.000Z"
     },
     {
       "id": "hsr-48-zzz-34-crossover",
