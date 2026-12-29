@@ -6,6 +6,7 @@ import {
   prefersReducedTransparency,
   resolveAutoLiquidGlass,
 } from '../utils/device';
+import { ensureLiquidGlassStyles } from '../utils/liquidGlassStyles';
 
 const GLINT_SELECTOR =
   '[data-lg-surface], .bento-card, .code-card--active, .quest-card--active, .home-api-card, .home-feature-card, .header-nav';
@@ -51,6 +52,9 @@ export function useAppleLiquidGlass(): AppleLiquidGlassState {
     root.dataset.appleDevice = device.isApple ? 'true' : 'false';
     root.dataset.applePlatform = device.platform;
     root.dataset.liquidGlass = active ? 'on' : 'off';
+    if (active) {
+      void ensureLiquidGlassStyles().catch(() => undefined);
+    }
   }, [active, device.isApple, device.platform]);
 
   useEffect(() => {

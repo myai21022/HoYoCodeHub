@@ -1,9 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import { buildRedeemUrl, makeCodeKey } from '../src/config/games';
+import { GAME_GUIDE_STEPS } from '../src/config/gameGuides';
+import { buildRedeemUrl, GAME_ORDER, makeCodeKey } from '../src/config/games';
+import { ensureLocaleLoaded } from '../src/data/i18n';
 import { extractPremiumAmount, isPremiumReward, localizeReward } from '../src/data/rewards';
 import { validateBackupJson } from '../src/hooks/useRedeemed';
 import type { CollabsDataset, FlattenedCodeEntry, Locale, QuestsDataset } from '../src/types';
 import { getCollabsApiStatus, getQuestsApiStatus } from '../src/utils/apiStatus';
+import {
+  hydrateCodesDataset,
+  hydrateCollabsDataset,
+  hydrateQuestsDataset,
+} from '../src/utils/compactData';
 import { formatMonthDay, getExpiryInfo, isCodeExpiredByClock } from '../src/utils/date';
 import { buildRouteHash, parseRouteHash } from '../src/utils/routing';
 import {
@@ -602,7 +609,8 @@ describe('frontend utility helpers', () => {
     expect(isCodeCompatibleWithServer({ servers: ['CN'] }, 'all')).toBe(true);
   });
 
-  it('formats restricted server badge labels and suppresses ALL/GLOBAL badges', () => {
+  it('formats restricted server badge labels and suppresses ALL/GLOBAL badges', async () => {
+    await Promise.all([ensureLocaleLoaded('zh-HK'), ensureLocaleLoaded('en')]);
     expect(getRestrictedServerBadgeLabel({ servers: ['ALL'], regional: true }, 'en')).toBeNull();
     expect(getRestrictedServerBadgeLabel({ servers: ['GLOBAL'], regional: true }, 'zh-HK')).toBeNull();
     expect(getRestrictedServerBadgeLabel({ servers: ['CN'], regional: true }, 'zh-HK')).toBe('國服限定');
@@ -695,5 +703,303 @@ describe('frontend utility helpers', () => {
 
     // Original input must remain unmutated
     expect(input.map((c) => c.code)).toEqual(snapshot);
+  });
+
+  it('provides clean GAME_GUIDE_STEPS coverage for all 7 games across all 7 locales', () => {
+    expect(GAME_ORDER).toHaveLength(7);
+    expect(Object.keys(GAME_GUIDE_STEPS).sort()).toEqual([...GAME_ORDER].sort());
+
+    for (const gameId of GAME_ORDER) {
+      const byLocale = GAME_GUIDE_STEPS[gameId];
+      expect(Object.keys(byLocale).sort()).toEqual([...ALL_LOCALES].sort());
+
+      for (const locale of ALL_LOCALES) {
+        const steps = byLocale[locale];
+        expect(Array.isArray(steps.web)).toBe(true);
+        expect(Array.isArray(steps.inGame)).toBe(true);
+        expect(steps.web.length + steps.inGame.length).toBeGreaterThan(0);
+
+        for (const step of [...steps.web, ...steps.inGame]) {
+          expect(typeof step).toBe('string');
+          expect(step.trim().length).toBeGreaterThan(0);
+        }
+
+        if (gameId === 'hi3') {
+          expect(steps.web).toEqual([]);
+          expect(steps.inGame.length).toBeGreaterThan(0);
+        } else if (gameId === 'tot' || gameId === 'hna') {
+          expect(steps.web.length).toBeGreaterThan(0);
+          expect(steps.inGame).toEqual([]);
+        } else {
+          expect(steps.web.length).toBeGreaterThan(0);
+          expect(steps.inGame.length).toBeGreaterThan(0);
+        }
+      }
+    }
+  });
+
+  it('hydrates compact codes, quests, and collabs datasets while preserving explicit values', () => {
+    const hydratedCodes = hydrateCodesDataset({
+      schemaVersion: 1,
+      updatedAt: '2026-12-29T00:00:00.000Z',
+      sourceStatus: { 'hoyoverse-api': 'ok' },
+      games: {
+        genshin: [
+          {
+            code: 'COMPACT1',
+            status: 'expired',
+            firstSeenAt: '1970-01-01T00:00:00.000Z',
+          },
+          {
+            code: 'EXPLICIT1',
+            status: 'active',
+            rewards: ['Primogem ×60'],
+            sources: ['manual', 'hoyo-codes'],
+            permanent: true,
+            regional: true,
+            servers: ['CN'],
+            firstSeenAt: '2026-12-20T00:00:00.000Z',
+            expiresAt: '2027-01-01T00:00:00.000Z',
+            expiredAt: null,
+            note: { en: 'CN livestream bonus' },
+          },
+        ],
+      },
+    });
+
+    expect(hydratedCodes.games.genshin).toEqual([
+      {
+        code: 'COMPACT1',
+        status: 'expired',
+        rewards: [],
+        sources: [],
+        permanent: false,
+        regional: false,
+        servers: [],
+        firstSeenAt: '1970-01-01T00:00:00.000Z',
+        expiresAt: null,
+        expiredAt: null,
+        note: null,
+      },
+      {
+        code: 'EXPLICIT1',
+        status: 'active',
+        rewards: ['Primogem ×60'],
+        sources: ['manual', 'hoyo-codes'],
+        permanent: true,
+        regional: true,
+        servers: ['CN'],
+        firstSeenAt: '2026-12-20T00:00:00.000Z',
+        expiresAt: '2027-01-01T00:00:00.000Z',
+        expiredAt: null,
+        note: { en: 'CN livestream bonus' },
+      },
+    ]);
+    for (const gameId of GAME_ORDER.filter((id) => id !== 'genshin')) {
+      expect(hydratedCodes.games[gameId]).toEqual([]);
+    }
+
+    const hydratedQuests = hydrateQuestsDataset({
+      schemaVersion: 1,
+      updatedAt: '2026-12-29T00:00:00.000Z',
+      sourceStatus: { discordquest: 'ok' },
+      quests: [
+        {
+          id: 'quest-compact',
+          gameId: 'hsr',
+          title: 'Compact Quest',
+          gameTitle: 'Honkai: Star Rail',
+          publisher: 'HoYoverse',
+          status: 'active',
+          startsAt: '2026-12-20T00:00:00.000Z',
+          expiresAt: '2027-01-05T00:00:00.000Z',
+          discordUrl: 'https://discord.com/quests/quest-compact',
+          firstSeenAt: '2026-12-20T01:00:00.000Z',
+          rewards: [
+            { kind: 'orbs', name: 'Discord Orbs' },
+            {
+              kind: 'in-game-code',
+              name: 'Bundle',
+              orbQuantity: 700,
+              premiumOrbQuantity: 100,
+              assetUrl: 'https://example.invalid/reward.mp4',
+              isVideoAsset: true,
+              redemptionLink: 'https://example.invalid/redeem',
+              redemptionInstructions: 'Paste in-game',
+              expiresAt: '2027-02-01T00:00:00.000Z',
+              inGameItems: ['Stellar Jade ×30'],
+            },
+          ],
+        },
+        {
+          id: 'quest-minimal',
+          gameId: 'zzz',
+          title: 'Minimal Quest',
+          gameTitle: 'Zenless Zone Zero',
+          publisher: 'HoYoverse',
+          status: 'expired',
+          startsAt: '2026-11-01T00:00:00.000Z',
+          expiresAt: '2026-11-15T00:00:00.000Z',
+          rewardsExpireAt: '2026-12-01T00:00:00.000Z',
+          discordUrl: 'https://discord.com/quests/quest-minimal',
+          ctaUrl: 'https://example.invalid/cta',
+          heroImageUrl: 'https://example.invalid/hero.jpg',
+          tasks: [{ type: 'PLAY_ON_DESKTOP', targetSeconds: 900 }],
+          sources: ['discordquest'],
+          firstSeenAt: '2026-11-01T01:00:00.000Z',
+          note: { en: 'Archived quest' },
+        },
+      ],
+    });
+
+    expect(hydratedQuests.quests[0]).toEqual({
+      id: 'quest-compact',
+      gameId: 'hsr',
+      title: 'Compact Quest',
+      gameTitle: 'Honkai: Star Rail',
+      publisher: 'HoYoverse',
+      status: 'active',
+      startsAt: '2026-12-20T00:00:00.000Z',
+      expiresAt: '2027-01-05T00:00:00.000Z',
+      rewardsExpireAt: null,
+      discordUrl: 'https://discord.com/quests/quest-compact',
+      ctaUrl: null,
+      heroImageUrl: null,
+      tasks: [],
+      rewards: [
+        {
+          kind: 'orbs',
+          name: 'Discord Orbs',
+          orbQuantity: null,
+          premiumOrbQuantity: null,
+          assetUrl: null,
+          isVideoAsset: false,
+          redemptionLink: null,
+          redemptionInstructions: null,
+          expiresAt: null,
+          inGameItems: [],
+        },
+        {
+          kind: 'in-game-code',
+          name: 'Bundle',
+          orbQuantity: 700,
+          premiumOrbQuantity: 100,
+          assetUrl: 'https://example.invalid/reward.mp4',
+          isVideoAsset: true,
+          redemptionLink: 'https://example.invalid/redeem',
+          redemptionInstructions: 'Paste in-game',
+          expiresAt: '2027-02-01T00:00:00.000Z',
+          inGameItems: ['Stellar Jade ×30'],
+        },
+      ],
+      sources: [],
+      firstSeenAt: '2026-12-20T01:00:00.000Z',
+      note: null,
+    });
+    expect(hydratedQuests.quests[1]).toMatchObject({
+      rewardsExpireAt: '2026-12-01T00:00:00.000Z',
+      ctaUrl: 'https://example.invalid/cta',
+      heroImageUrl: 'https://example.invalid/hero.jpg',
+      tasks: [{ type: 'PLAY_ON_DESKTOP', targetSeconds: 900 }],
+      rewards: [],
+      sources: ['discordquest'],
+      note: { en: 'Archived quest' },
+    });
+
+    const hydratedCollabs = hydrateCollabsDataset({
+      schemaVersion: 1,
+      updatedAt: '2026-12-29T00:00:00.000Z',
+      sourceStatus: { 'hoyoverse-news': 'ok' },
+      collabs: [
+        {
+          id: 'collab-compact',
+          gameId: 'genshin',
+          title: { en: 'Compact Collab' },
+          format: 'online',
+          category: 'crossover',
+          region: 'GLOBAL',
+          status: 'active',
+          officialUrl: 'https://example.invalid/collab-compact',
+          firstSeenAt: '2026-12-20T00:00:00.000Z',
+        },
+        {
+          id: 'collab-empty-secondary',
+          gameId: 'hsr',
+          secondaryGameIds: [],
+          title: { en: 'Empty Secondary' },
+          format: 'offline',
+          category: 'offline-event',
+          region: 'JP',
+          status: 'upcoming',
+          officialUrl: 'https://example.invalid/collab-empty',
+          firstSeenAt: '2026-12-21T00:00:00.000Z',
+        },
+        {
+          id: 'collab-full',
+          gameId: 'zzz',
+          secondaryGameIds: ['genshin', 'hsr'],
+          title: { en: 'Full Collab' },
+          description: { en: 'Full description' },
+          partner: 'Partner Brand',
+          format: 'offline',
+          category: 'offline-event',
+          region: 'HK-TW-MO',
+          status: 'active',
+          venue: { en: 'Hong Kong' },
+          startsAt: '2026-12-10T00:00:00.000Z',
+          endsAt: '2027-01-10T00:00:00.000Z',
+          bannerUrl: 'https://example.invalid/banner.jpg',
+          officialUrl: 'https://example.invalid/collab-full',
+          highlights: ['Limited merch'],
+          howToJoin: { en: 'Visit the booth' },
+          sources: ['manual'],
+          firstSeenAt: '2026-12-10T00:00:00.000Z',
+        },
+      ],
+    });
+
+    expect(hydratedCollabs.collabs[0]).toEqual({
+      id: 'collab-compact',
+      gameId: 'genshin',
+      title: { en: 'Compact Collab' },
+      description: null,
+      partner: null,
+      format: 'online',
+      category: 'crossover',
+      region: 'GLOBAL',
+      status: 'active',
+      venue: null,
+      startsAt: null,
+      endsAt: null,
+      bannerUrl: null,
+      officialUrl: 'https://example.invalid/collab-compact',
+      highlights: [],
+      howToJoin: null,
+      sources: [],
+      firstSeenAt: '2026-12-20T00:00:00.000Z',
+    });
+    expect('secondaryGameIds' in hydratedCollabs.collabs[0]).toBe(false);
+    expect('secondaryGameIds' in hydratedCollabs.collabs[1]).toBe(false);
+    expect(hydratedCollabs.collabs[2]).toEqual({
+      id: 'collab-full',
+      gameId: 'zzz',
+      secondaryGameIds: ['genshin', 'hsr'],
+      title: { en: 'Full Collab' },
+      description: { en: 'Full description' },
+      partner: 'Partner Brand',
+      format: 'offline',
+      category: 'offline-event',
+      region: 'HK-TW-MO',
+      status: 'active',
+      venue: { en: 'Hong Kong' },
+      startsAt: '2026-12-10T00:00:00.000Z',
+      endsAt: '2027-01-10T00:00:00.000Z',
+      bannerUrl: 'https://example.invalid/banner.jpg',
+      officialUrl: 'https://example.invalid/collab-full',
+      highlights: ['Limited merch'],
+      howToJoin: { en: 'Visit the booth' },
+      sources: ['manual'],
+      firstSeenAt: '2026-12-10T00:00:00.000Z',
+    });
   });
 });

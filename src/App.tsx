@@ -1,12 +1,10 @@
 import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, LayoutGroup, MotionConfig, motion } from 'motion/react';
-import { ArrowUpRight, Inbox, RotateCcw, WifiOff } from 'lucide-react';
 import { GAME_ORDER, GAMES } from './config/games';
 import { HOME_SLIDE_IDS } from './config/home';
 import { LOCALE_META } from './config/locales';
-import { EASE_APPLE, SPRING_GENTLE, SPRING_SNAPPY, STATUS_PANEL_VARIANTS } from './config/motion';
+import { EASE_APPLE, SPRING_GENTLE, SPRING_SNAPPY } from './config/motion';
 import { resolveLocalizedNote, t } from './data/i18n';
-import { isPremiumReward, localizeReward } from './data/rewards';
 import { useAppleLiquidGlass } from './hooks/useAppleLiquidGlass';
 import { useCodes } from './hooks/useCodes';
 import { useCollabs } from './hooks/useCollabs';
@@ -16,21 +14,13 @@ import { useQuests } from './hooks/useQuests';
 import { useRedeemed } from './hooks/useRedeemed';
 import { useSavedCollabs } from './hooks/useSavedCollabs';
 import { buildRouteHash, parseRouteHash } from './utils/routing';
-import { isCodeCompatibleWithServer, sortVisibleCodes } from './utils/server';
-import { ActiveQuestBanner } from './components/ActiveQuestBanner';
-import { CodeCard } from './components/CodeCard';
 import { DynamicIslandBar } from './components/DynamicIslandBar';
-import { FilterBar } from './components/FilterBar';
 import { Footer } from './components/Footer';
-import { GameTabs } from './components/GameTabs';
 import { Header } from './components/Header';
 import { HomeSnapNav } from './components/HomeSnapNav';
-import { MobileFilterSheet } from './components/MobileFilterSheet';
 import { MobileMenuSheet } from './components/MobileMenuSheet';
 import type {
   AppPage,
-  CodeSortMode,
-  CodeStatus,
   CollabEntry,
   DiscordQuestEntry,
   DynamicIslandToast,
@@ -43,6 +33,9 @@ import type {
 
 const HomePage = lazy(() =>
   import('./components/HomePage').then((mod) => ({ default: mod.HomePage }))
+);
+const CodesPage = lazy(() =>
+  import('./components/CodesPage').then((mod) => ({ default: mod.CodesPage }))
 );
 const QuestsPage = lazy(() =>
   import('./components/QuestsPage').then((mod) => ({ default: mod.QuestsPage }))
@@ -68,6 +61,11 @@ function getInitialRoute() {
 
 export default function App() {
   const initialRoute = useMemo(() => getInitialRoute(), []);
+  const [page, setPage] = useState<AppPage>(initialRoute.page);
+  const [selectedGame, setSelectedGame] = useState<GameFilter>(initialRoute.game);
+  const [codesResetActiveSignal, setCodesResetActiveSignal] = useState(0);
+  const [codesSearchActive, setCodesSearchActive] = useState(false);
+
   const {
     locale,
     localeMode,
@@ -87,7 +85,7 @@ export default function App() {
     loading: questsLoading,
     error: questsError,
     reload: reloadQuests,
-  } = useQuests();
+  } = useQuests({ deferIdle: page === 'collabs' });
   const {
     dataset: collabsDataset,
     allCollabs,
@@ -95,7 +93,7 @@ export default function App() {
     loading: collabsLoading,
     error: collabsError,
     reload: reloadCollabs,
-  } = useCollabs();
+  } = useCollabs({ deferIdle: page === 'codes' || page === 'quests' });
   const {
     redeemed,
     isRedeemed,
@@ -117,18 +115,6 @@ export default function App() {
     toggleCollabSaved,
     importSavedCollabs,
   } = useSavedCollabs();
-
-  const [page, setPage] = useState<AppPage>(initialRoute.page);
-  const [selectedGame, setSelectedGame] = useState<GameFilter>(initialRoute.game);
-  const [statusTab, setStatusTab] = useState<CodeStatus>('active');
-  const [statusDirection, setStatusDirection] = useState<number>(1);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [hideRedeemed, setHideRedeemed] = useState(false);
-  const [premiumOnly, setPremiumOnly] = useState(false);
-  const [datedOnly, setDatedOnly] = useState(false);
-  const [sortMode, setSortMode] = useState<CodeSortMode>('expiry-soon');
-  const [copiedAll, setCopiedAll] = useState(false);
-  const [bannerDismissed, setBannerDismissed] = useState(false);
 
   const [activeSlide, setActiveSlide] = useState(0);
   const [pendingSectionId, setPendingSectionId] = useState<string | null>(null);
@@ -249,7 +235,7 @@ export default function App() {
 
   const handleSelectGameCodes = useCallback((game: GameFilter) => {
     setSelectedGame(game);
-    setStatusTab('active');
+    setCodesResetActiveSignal((prev) => prev + 1);
     setPage('codes');
     const nextHash = buildRouteHash('codes', game);
     if (window.location.hash !== nextHash) {
@@ -352,9 +338,9 @@ export default function App() {
   }, []);
 
   const handleSelectLocale = useCallback(
-    (next: Locale) => {
-      setLocale(next);
-      notify('info', t(next, 'toastLocaleChanged', { lang: LOCALE_META[next].nativeName }));
+    async (next: Locale) => {
+      const resolved = await setLocale(next);
+      notify('info', t(resolved, 'toastLocaleChanged', { lang: LOCALE_META[resolved].nativeName }));
     },
     [notify, setLocale]
   );
@@ -364,11 +350,24 @@ export default function App() {
     notify('info', t(resolved, 'toastLocaleAuto', { lang: LOCALE_META[resolved].nativeName }));
   }, [notify, setAutoLocale]);
 
-  const handleChangeStatusTab = (next: CodeStatus) => {
-    if (next === statusTab) return;
-    setStatusDirection(next === 'expired' ? 1 : -1);
-    setStatusTab(next);
-  };
+  const handleOpenMobileFilter = useCallback(() => setMobileFilterOpen(true), []);
+  const handleCloseMobileFilter = useCallback(() => setMobileFilterOpen(false), []);
+  const handleCloseMobileSearch = useCallback(() => setMobileSearchOpen(false), []);
+  const handleCodesSearchActiveChange = useCallback((active: boolean) => {
+    setCodesSearchActive(active);
+  }, []);
+
+  const handleBatchCopied = useCallback(
+    (items: Array<{ gameId: GameId; code: string }>) => {
+      clearBatchPromptTimer();
+      setPrompt({ kind: 'batch', items, key: `batch-${Date.now()}` });
+      batchPromptTimerRef.current = window.setTimeout(() => {
+        setPrompt((prev) => (prev?.kind === 'batch' ? null : prev));
+        batchPromptTimerRef.current = null;
+      }, 5000);
+    },
+    [clearBatchPromptTimer]
+  );
 
   // Counts per game for tabs, Home hero cards, API coverage, & context banner
   const { activeTotals, unclaimedCounts, expiredTotals } = useMemo(() => {
@@ -486,87 +485,6 @@ export default function App() {
     [importBackup, importCompletedQuests, importSavedCollabs]
   );
 
-  // Game-scoped lists before search/toggle filters
-  const scopedByGame = useMemo(() => {
-    return selectedGame === 'all'
-      ? allCodes
-      : allCodes.filter((c) => c.gameId === selectedGame);
-  }, [allCodes, selectedGame]);
-
-  const scopedActiveCount = useMemo(
-    () => scopedByGame.filter((c) => c.status === 'active').length,
-    [scopedByGame]
-  );
-  const scopedExpiredCount = useMemo(
-    () => scopedByGame.filter((c) => c.status === 'expired').length,
-    [scopedByGame]
-  );
-
-  const datedCount = useMemo(
-    () =>
-      scopedByGame.filter(
-        (entry) =>
-          entry.status === 'active' &&
-          isCodeCompatibleWithServer(entry, serverFilter) &&
-          Boolean(entry.expiresAt) &&
-          !entry.permanent
-      ).length,
-    [scopedByGame, serverFilter]
-  );
-
-  // Final filtered list for rendering
-  const visibleCodes = useMemo(() => {
-    const q = searchQuery.trim().toLowerCase();
-    const filtered = scopedByGame.filter((entry) => {
-      if (entry.status !== statusTab) return false;
-      if (!isCodeCompatibleWithServer(entry, serverFilter)) return false;
-      if (statusTab === 'active' && hideRedeemed && redeemed[entry.key]) return false;
-      if (statusTab === 'active' && datedOnly && (!entry.expiresAt || entry.permanent)) return false;
-      if (premiumOnly && !entry.rewards.some((r) => isPremiumReward(r))) return false;
-      if (q) {
-        const gameMeta = GAMES[entry.gameId];
-        const haystacks = [
-          entry.code.toLowerCase(),
-          gameMeta.name[locale].toLowerCase(),
-          gameMeta.shortName[locale].toLowerCase(),
-          gameMeta.name['yue-HK'].toLowerCase(),
-          gameMeta.shortName['yue-HK'].toLowerCase(),
-          (entry.servers || []).join(' ').toLowerCase(),
-          entry.note?.zh?.toLowerCase() ?? '',
-          entry.note?.en?.toLowerCase() ?? '',
-          entry.note?.yueHK?.toLowerCase() ?? '',
-          entry.note?.zhHK?.toLowerCase() ?? '',
-          entry.note?.zhTW?.toLowerCase() ?? '',
-          entry.note?.zhCN?.toLowerCase() ?? '',
-          entry.note?.ja?.toLowerCase() ?? '',
-          entry.note?.ko?.toLowerCase() ?? '',
-          ...entry.rewards.map((r) => r.toLowerCase()),
-          ...entry.rewards.map((r) => localizeReward(r, locale).toLowerCase()),
-          ...entry.rewards.map((r) => localizeReward(r, 'yue-HK').toLowerCase()),
-        ];
-        if (!haystacks.some((h) => h.includes(q))) return false;
-      }
-      return true;
-    });
-    return statusTab === 'active' ? sortVisibleCodes(filtered, sortMode) : filtered;
-  }, [
-    scopedByGame,
-    statusTab,
-    serverFilter,
-    hideRedeemed,
-    datedOnly,
-    premiumOnly,
-    searchQuery,
-    redeemed,
-    locale,
-    sortMode,
-  ]);
-
-  const unclaimedVisibleCodes = useMemo(
-    () => visibleCodes.filter((c) => c.status === 'active' && !redeemed[c.key]),
-    [visibleCodes, redeemed]
-  );
-
   const handleToggleRedeemed = useCallback(
     (entry: FlattenedCodeEntry) => {
       const checked = toggleRedeemed(entry.gameId, entry.code);
@@ -642,54 +560,8 @@ export default function App() {
     [clearBatchPromptTimer, locale, markManyRedeemed, markRedeemed, notify]
   );
 
-  const handleCopyAllUnclaimed = useCallback(async () => {
-    if (unclaimedVisibleCodes.length === 0) {
-      notify('info', t(locale, 'nothingToCopy'));
-      return;
-    }
-    const items = unclaimedVisibleCodes.map((c) => ({ gameId: c.gameId, code: c.code }));
-    const text = unclaimedVisibleCodes.map((c) => c.code).join('\n');
-    try {
-      await navigator.clipboard.writeText(text);
-      setCopiedAll(true);
-      clearBatchPromptTimer();
-      setPrompt({ kind: 'batch', items, key: `batch-${Date.now()}` });
-      batchPromptTimerRef.current = window.setTimeout(() => {
-        setPrompt((prev) => (prev?.kind === 'batch' ? null : prev));
-        batchPromptTimerRef.current = null;
-      }, 5000);
-      notify('success', t(locale, 'copyAllDone', { count: unclaimedVisibleCodes.length }));
-      window.setTimeout(() => setCopiedAll(false), 1800);
-    } catch {
-      notify('warning', t(locale, 'toastCopyFailed'));
-    }
-  }, [clearBatchPromptTimer, locale, notify, unclaimedVisibleCodes]);
-
-  const handleResetFilters = () => {
-    setSearchQuery('');
-    setHideRedeemed(false);
-    setPremiumOnly(false);
-    setDatedOnly(false);
-    setSortMode('expiry-soon');
-    setServerFilter('all');
-    setMobileSearchOpen(false);
-  };
-
   const guideInitialGame: GameId =
     guideGameOverride ?? (selectedGame === 'all' ? GAME_ORDER[0] : selectedGame);
-  const hasSecondaryFilters = datedOnly || sortMode !== 'expiry-soon' || serverFilter !== 'all';
-  const hasActiveFilters = Boolean(
-    searchQuery || hideRedeemed || premiumOnly || hasSecondaryFilters
-  );
-  const allClaimedInView =
-    statusTab === 'active' &&
-    scopedActiveCount > 0 &&
-    !searchQuery.trim() &&
-    !premiumOnly &&
-    !datedOnly &&
-    serverFilter === 'all' &&
-    hideRedeemed &&
-    visibleCodes.length === 0;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -716,10 +588,10 @@ export default function App() {
                 ? questMobileSearchOpen
                 : page === 'collabs'
                   ? collabMobileSearchOpen
-                  : mobileSearchOpen || searchQuery.length > 0
+                  : mobileSearchOpen || codesSearchActive
             }
             onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage(next))}
-            onSelectLocale={handleSelectLocale}
+            onSelectLocale={(next) => void handleSelectLocale(next)}
             onSelectAutoLocale={() => void handleSelectAutoLocale()}
             onToggleTheme={toggleTheme}
             onOpenGuide={handleOpenGuide}
@@ -853,167 +725,38 @@ export default function App() {
                         exit={{ opacity: 0, y: -6, filter: 'blur(3px)' }}
                         transition={{ duration: 0.2, ease: EASE_APPLE }}
                       >
-                        <GameTabs
-                          selected={selectedGame}
-                          locale={locale}
-                          unclaimedCounts={unclaimedCounts}
-                          activeTotals={activeTotals}
-                          onSelect={handleSelectTabInCodes}
-                        />
-
-                        <ActiveQuestBanner
-                          locale={locale}
-                          selectedGame={selectedGame}
-                          quests={bannerQuests}
-                          dismissed={bannerDismissed}
-                          onOpenQuests={(game) => handleOpenQuests(game)}
-                          onDismiss={() => setBannerDismissed(true)}
-                        />
-
-                        <FilterBar
-                          locale={locale}
-                          statusTab={statusTab}
-                          activeCount={scopedActiveCount}
-                          expiredCount={scopedExpiredCount}
-                          searchQuery={searchQuery}
-                          hideRedeemed={hideRedeemed}
-                          premiumOnly={premiumOnly}
-                          datedOnly={datedOnly}
-                          datedCount={datedCount}
-                          sortMode={sortMode}
-                          serverFilter={serverFilter}
-                          hasSecondaryFilters={hasSecondaryFilters}
-                          unclaimedVisibleCount={unclaimedVisibleCodes.length}
-                          copiedAll={copiedAll}
-                          mobileSearchOpen={mobileSearchOpen}
-                          searchInputRef={searchInputRef}
-                          onChangeStatusTab={handleChangeStatusTab}
-                          onChangeSearch={setSearchQuery}
-                          onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
-                          onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
-                          onToggleDatedOnly={() => setDatedOnly((v) => !v)}
-                          onChangeSortMode={setSortMode}
-                          onChangeServerFilter={setServerFilter}
-                          onResetFilters={handleResetFilters}
-                          onCopyAllUnclaimed={() => void handleCopyAllUnclaimed()}
-                          onOpenMobileFilter={() => setMobileFilterOpen(true)}
-                          onCloseMobileSearch={() => setMobileSearchOpen(false)}
-                        />
-
-                        {loading ? (
-                          <div className="skeleton-grid" aria-label={t(locale, 'loadingText')}>
-                            <div className="skeleton-card" />
-                            <div className="skeleton-card" />
-                            <div className="skeleton-card" />
-                            <div className="skeleton-card" />
-                          </div>
-                        ) : error ? (
-                          <div className="state-card">
-                            <div className="state-card__icon">
-                              <WifiOff size={24} />
-                            </div>
-                            <h3 className="state-card__title">{t(locale, 'errorTitle')}</h3>
-                            <p className="state-card__desc">{t(locale, 'errorDesc')}</p>
-                            <button
-                              type="button"
-                              className="sheet-btn sheet-btn--primary"
-                              onClick={() => void reload()}
-                            >
-                              <RotateCcw size={14} />
-                              <span>{t(locale, 'retryBtn')}</span>
-                            </button>
-                          </div>
-                        ) : (
-                          <AnimatePresence mode="wait" custom={statusDirection} initial={false}>
-                            <motion.div
-                              key={`${selectedGame}-${statusTab}`}
-                              custom={statusDirection}
-                              variants={STATUS_PANEL_VARIANTS}
-                              initial="enter"
-                              animate="center"
-                              exit="exit"
-                            >
-                              {selectedGame !== 'all' &&
-                              GAMES[selectedGame].comingSoon &&
-                              statusTab === 'active' &&
-                              visibleCodes.length === 0 &&
-                              !hasActiveFilters ? (
-                                <div
-                                  className="state-card state-card--coming-soon"
-                                  data-card-game={selectedGame}
-                                >
-                                  <img
-                                    src={GAMES[selectedGame].image}
-                                    alt=""
-                                    className="state-card__emblem"
-                                  />
-                                  <span className="meta-badge meta-badge--soon coming-soon-pill">
-                                    {t(locale, 'comingSoonLaunchTag')}
-                                  </span>
-                                  <h3 className="state-card__title">
-                                    {t(locale, 'comingSoonEmptyTitle', {
-                                      game: GAMES[selectedGame].name[locale],
-                                    })}
-                                  </h3>
-                                  <p className="state-card__desc">{t(locale, 'comingSoonEmptyDesc')}</p>
-                                  <a
-                                    href={GAMES[selectedGame].portalUrl(locale)}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className="sheet-btn sheet-btn--primary"
-                                    style={{ textDecoration: 'none', marginTop: 4 }}
-                                  >
-                                    <span>
-                                      {t(locale, 'comingSoonCta', {
-                                        game: GAMES[selectedGame].shortName[locale],
-                                      })}
-                                    </span>
-                                    <ArrowUpRight size={15} />
-                                  </a>
-                                </div>
-                              ) : visibleCodes.length === 0 ? (
-                                <div className="state-card">
-                                  <div className="state-card__icon">
-                                    <Inbox size={24} />
-                                  </div>
-                                  <h3 className="state-card__title">{t(locale, 'emptyTitle')}</h3>
-                                  <p className="state-card__desc">
-                                    {t(locale, allClaimedInView ? 'emptyDescAllClaimed' : 'emptyDescActive')}
-                                  </p>
-                                  {hasActiveFilters && (
-                                    <button
-                                      type="button"
-                                      className="sheet-btn"
-                                      onClick={handleResetFilters}
-                                    >
-                                      <RotateCcw size={14} />
-                                      <span>{t(locale, 'emptyResetBtn')}</span>
-                                    </button>
-                                  )}
-                                </div>
-                              ) : (
-                                <div className="codes-grid">
-                                  <AnimatePresence initial={false} mode="popLayout">
-                                    {visibleCodes.map((entry, idx) => (
-                                      <CodeCard
-                                        key={entry.key}
-                                        entry={entry}
-                                        index={idx}
-                                        locale={locale}
-                                        showGameChip={selectedGame === 'all'}
-                                        redeemed={Boolean(redeemed[entry.key])}
-                                        onToggleRedeemed={handleToggleRedeemed}
-                                        onCopy={handleCopyCode}
-                                        onOpenRedeem={handleOpenRedeem}
-                                        onOpenGuide={handleOpenGuideForGame}
-                                      />
-                                    ))}
-                                  </AnimatePresence>
-                                </div>
-                              )}
-                            </motion.div>
-                          </AnimatePresence>
-                        )}
+                        <Suspense fallback={null}>
+                          <CodesPage
+                            locale={locale}
+                            selectedGame={selectedGame}
+                            serverFilter={serverFilter}
+                            allCodes={allCodes}
+                            redeemed={redeemed}
+                            activeTotals={activeTotals}
+                            unclaimedCounts={unclaimedCounts}
+                            bannerQuests={bannerQuests}
+                            loading={loading}
+                            error={error}
+                            mobileFilterOpen={mobileFilterOpen}
+                            mobileSearchOpen={mobileSearchOpen}
+                            searchInputRef={searchInputRef}
+                            resetActiveSignal={codesResetActiveSignal}
+                            onSelectGame={handleSelectTabInCodes}
+                            onChangeServerFilter={setServerFilter}
+                            onOpenQuests={handleOpenQuests}
+                            onToggleRedeemed={handleToggleRedeemed}
+                            onCopyCode={handleCopyCode}
+                            onOpenRedeem={handleOpenRedeem}
+                            onOpenGuide={handleOpenGuideForGame}
+                            onReload={() => void reload()}
+                            onOpenMobileFilter={handleOpenMobileFilter}
+                            onCloseMobileFilter={handleCloseMobileFilter}
+                            onCloseMobileSearch={handleCloseMobileSearch}
+                            onSearchActiveChange={handleCodesSearchActiveChange}
+                            onBatchCopied={handleBatchCopied}
+                            onNotify={notify}
+                          />
+                        </Suspense>
                       </motion.div>
                     ) : page === 'quests' ? (
                       <motion.div
@@ -1119,32 +862,11 @@ export default function App() {
           activeCollabsCount={activeCollabsCount}
           onClose={() => setMobileMenuOpen(false)}
           onToggleTheme={toggleTheme}
-          onSelectLocale={handleSelectLocale}
+          onSelectLocale={(next) => void handleSelectLocale(next)}
           onSelectAutoLocale={() => void handleSelectAutoLocale()}
           onNavigatePage={(next) => (next === 'home' ? handleNavigateHome() : navigatePage(next))}
           onOpenGuide={handleOpenGuide}
           onOpenBackup={() => setBackupOpen(true)}
-        />
-
-        <MobileFilterSheet
-          open={mobileFilterOpen}
-          locale={locale}
-          selectedGame={selectedGame}
-          statusTab={statusTab}
-          hideRedeemed={hideRedeemed}
-          premiumOnly={premiumOnly}
-          datedOnly={datedOnly}
-          datedCount={datedCount}
-          sortMode={sortMode}
-          serverFilter={serverFilter}
-          hasActiveFilters={hasActiveFilters}
-          onClose={() => setMobileFilterOpen(false)}
-          onToggleHideRedeemed={() => setHideRedeemed((v) => !v)}
-          onTogglePremiumOnly={() => setPremiumOnly((v) => !v)}
-          onToggleDatedOnly={() => setDatedOnly((v) => !v)}
-          onChangeSortMode={setSortMode}
-          onChangeServerFilter={setServerFilter}
-          onResetFilters={handleResetFilters}
         />
 
         <Suspense fallback={null}>

@@ -5,7 +5,12 @@ import {
   mapCountryToLocale,
   normalizeStoredLocale,
 } from '../src/config/locales';
-import { resolveLocalizedNote } from '../src/data/i18n';
+import {
+  ensureLocaleLoaded,
+  isLocaleLoaded,
+  resolveLocalizedNote,
+  t,
+} from '../src/data/i18n';
 import { EN } from '../src/data/locales/en';
 import { JA } from '../src/data/locales/ja';
 import { KO } from '../src/data/locales/ko';
@@ -224,6 +229,28 @@ describe('locale dictionaries', () => {
     expect(zhCnAll).toContain('隐私');
     expect(zhCnAll).toContain('账号');
     expect(zhCnAll).toContain('视频');
+  });
+});
+
+describe('dynamic per-locale loading', () => {
+  it('loads only yue-HK initially and lazily loads each other locale on demand', async () => {
+    expect(isLocaleLoaded('yue-HK')).toBe(true);
+    expect(t('yue-HK', 'brandSubtitle')).toBe(LOCALE_DICTS['yue-HK'].brandSubtitle);
+
+    const lazyLocales = LOCALE_ORDER.filter((loc): loc is Exclude<Locale, 'yue-HK'> => loc !== 'yue-HK');
+    for (const loc of lazyLocales) {
+      expect(isLocaleLoaded(loc), `${loc} initially unloaded`).toBe(false);
+    }
+
+    for (const loc of lazyLocales) {
+      const [first, second] = await Promise.all([
+        ensureLocaleLoaded(loc),
+        ensureLocaleLoaded(loc),
+      ]);
+      expect(first).toBe(second);
+      expect(isLocaleLoaded(loc), `${loc} loaded after ensureLocaleLoaded`).toBe(true);
+      expect(t(loc, 'brandSubtitle')).toBe(LOCALE_DICTS[loc].brandSubtitle);
+    }
   });
 });
 

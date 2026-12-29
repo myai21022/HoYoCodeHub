@@ -609,6 +609,129 @@ describe('mergeGameCodes wiki expiry integration', () => {
     expect(merged[0].expiredAt).toBe('2026-12-07T23:59:59.000Z');
     expect(merged[1].expiredAt).toBe('2026-11-23T23:59:59.000Z');
   });
+
+  it('stays idempotent across repeated runs with 80 undated hoyoverseApi.inactive codes under maxExpired=60', () => {
+    const inactive = Array.from({ length: 80 }, (_, idx) => ({
+      code: `BULK_${String(idx + 1).padStart(3, '0')}`,
+      rewards: ['Crystals ×10'],
+    }));
+    const t1 = '2026-12-29T12:00:00.000Z';
+    const t2 = '2026-12-29T15:00:00.000Z';
+
+    const run1List = mergeGameCodes({
+      existing: [],
+      hoyoverseApi: { active: [], inactive },
+      nowIso: t1,
+      maxExpired: 60,
+    });
+    const run2List = mergeGameCodes({
+      existing: run1List,
+      hoyoverseApi: { active: [], inactive },
+      nowIso: t2,
+      maxExpired: 60,
+    });
+
+    expect(run1List).toHaveLength(60);
+    expect(run2List).toHaveLength(60);
+    expect(run1List.map((c) => c.code)).toEqual(inactive.slice(0, 60).map((c) => c.code));
+    expect(run1List[0].firstSeenAt).toBe('1970-01-01T00:00:00.000Z');
+    expect(run1List[0].expiredAt).toBeNull();
+
+    const makeDataset = (updatedAt, list) => ({
+      schemaVersion: 1,
+      updatedAt,
+      sourceStatus: { 'hoyoverse-api': 'ok' },
+      sourceDetails: { 'hoyoverse-api': { status: 'ok' } },
+      games: { genshin: [], hsr: [], zzz: [], 'petit-planet': [], hi3: list, tot: [], hna: [] },
+    });
+
+    expect(hasSubstantialChanges(makeDataset(t1, run1List), makeDataset(t2, run2List))).toBe(false);
+  });
+
+  it('normalizes legacy bulk hoyoverse-api expired entries while preserving real dates and active transitions', () => {
+    const t1 = '2026-12-29T12:00:00.000Z';
+    const merged = mergeGameCodes({
+      existing: [
+        {
+          code: 'LEGACY_BULK',
+          status: 'expired',
+          sources: ['hoyoverse-api'],
+          firstSeenAt: '2026-12-25T13:00:00.000Z',
+          expiredAt: '2026-12-25T13:00:00.000Z',
+        },
+        {
+          code: 'REAL_DIFF',
+          status: 'expired',
+          sources: ['hoyoverse-api'],
+          firstSeenAt: '2026-12-20T00:00:00.000Z',
+          expiredAt: '2026-12-25T13:00:00.000Z',
+        },
+        {
+          code: 'FROM_HOYO',
+          status: 'expired',
+          sources: ['hoyo-codes', 'hoyoverse-api'],
+          firstSeenAt: '2026-12-25T13:00:00.000Z',
+          expiredAt: '2026-12-25T13:00:00.000Z',
+        },
+        {
+          code: 'JUST_DIED',
+          status: 'active',
+          sources: ['hoyoverse-api'],
+          firstSeenAt: '2026-12-20T00:00:00.000Z',
+        },
+      ],
+      hoyoverseApi: {
+        active: [],
+        inactive: [
+          { code: 'LEGACY_BULK', rewards: [] },
+          { code: 'JUST_DIED', rewards: [] },
+        ],
+      },
+      nowIso: t1,
+    });
+
+    const byCode = Object.fromEntries(merged.map((c) => [c.code, c]));
+    expect(byCode.LEGACY_BULK.firstSeenAt).toBe('1970-01-01T00:00:00.000Z');
+    expect(byCode.LEGACY_BULK.expiredAt).toBeNull();
+    expect(byCode.REAL_DIFF.expiredAt).toBe('2026-12-25T13:00:00.000Z');
+    expect(byCode.FROM_HOYO.expiredAt).toBe('2026-12-25T13:00:00.000Z');
+    expect(byCode.JUST_DIED.expiredAt).toBe(t1);
+    expect(merged.slice(0, 3).map((c) => c.code)).toContain('JUST_DIED');
+    expect(merged[merged.length - 1].code).toBe('LEGACY_BULK');
+  });
+
+  it('treats compact and hydrated code entries as identical in hasSubstantialChanges', () => {
+    const compact = {
+      schemaVersion: 1,
+      updatedAt: '2026-12-29T12:00:00.000Z',
+      sourceDetails: { 'hoyoverse-api': { status: 'ok' } },
+      games: {
+        genshin: [{ code: 'COMPACT1', status: 'active', firstSeenAt: '2026-12-20T00:00:00.000Z' }],
+      },
+    };
+    const hydrated = {
+      ...compact,
+      updatedAt: '2026-12-29T15:00:00.000Z',
+      games: {
+        genshin: [
+          {
+            code: 'COMPACT1',
+            status: 'active',
+            rewards: [],
+            sources: [],
+            permanent: false,
+            regional: false,
+            servers: [],
+            firstSeenAt: '2026-12-20T00:00:00.000Z',
+            expiresAt: null,
+            expiredAt: null,
+            note: null,
+          },
+        ],
+      },
+    };
+    expect(hasSubstantialChanges(compact, hydrated)).toBe(false);
+  });
 });
 
 describe('parseWikiServerCell & isRestrictedServerList', () => {

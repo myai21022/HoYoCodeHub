@@ -5,6 +5,7 @@
  * dependencies so GitHub Actions runs directly on Node 22.
  */
 
+import { hydrateCollabEntry } from './json-format.mjs';
 import { GAME_IDS } from './merge-codes.mjs';
 
 export const NEWS_API_SLUGS = {
@@ -392,30 +393,32 @@ function isSuppressedByReplacement(entryId, replacedIds) {
  * @returns {any}
  */
 function cloneCollab(entry) {
-  const secondaryGameIds = normalizeSecondaryGameIds(entry.secondaryGameIds, entry.gameId);
+  const hydrated = hydrateCollabEntry(entry);
+  const secondaryGameIds = normalizeSecondaryGameIds(hydrated.secondaryGameIds, hydrated.gameId);
   /** @type {any} */
   const cloned = {
-    id: String(entry.id).trim(),
-    gameId: entry.gameId,
+    id: String(hydrated.id).trim(),
+    gameId: hydrated.gameId,
     ...(secondaryGameIds ? { secondaryGameIds } : {}),
-    title: normalizeLocalizedNote(entry.title) || { en: String(entry.id).trim() },
-    description: normalizeLocalizedNote(entry.description),
-    partner: typeof entry.partner === 'string' && entry.partner.trim() ? entry.partner.trim() : null,
-    format: VALID_FORMATS.has(entry.format) ? entry.format : 'online',
-    category: VALID_CATEGORIES.has(entry.category) ? entry.category : 'crossover',
-    region: VALID_REGIONS.has(entry.region) ? entry.region : 'GLOBAL',
-    status: VALID_STATUSES.has(entry.status) ? entry.status : 'active',
-    venue: normalizeLocalizedNote(entry.venue),
-    startsAt: normalizeIsoTimestamp(entry.startsAt),
-    endsAt: normalizeIsoTimestamp(entry.endsAt),
-    bannerUrl: normalizeHttpsUrl(entry.bannerUrl),
-    officialUrl: normalizeHttpsUrl(entry.officialUrl) || '',
-    highlights: Array.isArray(entry.highlights)
-      ? entry.highlights.map((h) => String(h ?? '').trim()).filter(Boolean)
-      : [],
-    howToJoin: normalizeLocalizedNote(entry.howToJoin),
-    sources: Array.isArray(entry.sources) ? [...entry.sources] : [],
-    firstSeenAt: normalizeIsoTimestamp(entry.firstSeenAt) || new Date().toISOString(),
+    title: normalizeLocalizedNote(hydrated.title) || { en: String(hydrated.id).trim() },
+    description: normalizeLocalizedNote(hydrated.description),
+    partner:
+      typeof hydrated.partner === 'string' && hydrated.partner.trim()
+        ? hydrated.partner.trim()
+        : null,
+    format: VALID_FORMATS.has(hydrated.format) ? hydrated.format : 'online',
+    category: VALID_CATEGORIES.has(hydrated.category) ? hydrated.category : 'crossover',
+    region: VALID_REGIONS.has(hydrated.region) ? hydrated.region : 'GLOBAL',
+    status: VALID_STATUSES.has(hydrated.status) ? hydrated.status : 'active',
+    venue: normalizeLocalizedNote(hydrated.venue),
+    startsAt: normalizeIsoTimestamp(hydrated.startsAt),
+    endsAt: normalizeIsoTimestamp(hydrated.endsAt),
+    bannerUrl: normalizeHttpsUrl(hydrated.bannerUrl),
+    officialUrl: normalizeHttpsUrl(hydrated.officialUrl) || '',
+    highlights: hydrated.highlights.map((h) => String(h ?? '').trim()).filter(Boolean),
+    howToJoin: normalizeLocalizedNote(hydrated.howToJoin),
+    sources: [...hydrated.sources],
+    firstSeenAt: normalizeIsoTimestamp(hydrated.firstSeenAt) || new Date().toISOString(),
   };
   return cloned;
 }
@@ -730,27 +733,30 @@ export function hasSubstantialCollabChanges(prevData, nextData) {
       overrideCount: dataset?.sourceDetails?.manual?.overrideCount ?? 0,
       forceExpireCount: dataset?.sourceDetails?.manual?.forceExpireCount ?? 0,
     };
-    const collabs = (Array.isArray(dataset?.collabs) ? dataset.collabs : []).map((c) => ({
-      id: c.id,
-      gameId: c.gameId,
-      secondaryGameIds: Array.isArray(c.secondaryGameIds) ? [...c.secondaryGameIds] : [],
-      title: normalizeLocalizedNote(c.title),
-      description: normalizeLocalizedNote(c.description),
-      partner: c.partner ?? null,
-      format: c.format,
-      category: c.category,
-      region: c.region,
-      status: c.status,
-      venue: normalizeLocalizedNote(c.venue),
-      startsAt: c.startsAt ?? null,
-      endsAt: c.endsAt ?? null,
-      bannerUrl: c.bannerUrl ?? null,
-      officialUrl: c.officialUrl ?? '',
-      highlights: Array.isArray(c.highlights) ? [...c.highlights] : [],
-      howToJoin: normalizeLocalizedNote(c.howToJoin),
-      sources: [...(c.sources || [])].sort(),
-      firstSeenAt: c.firstSeenAt ?? null,
-    }));
+    const collabs = (Array.isArray(dataset?.collabs) ? dataset.collabs : []).map((raw) => {
+      const c = hydrateCollabEntry(raw);
+      return {
+        id: c.id,
+        gameId: c.gameId,
+        secondaryGameIds: Array.isArray(c.secondaryGameIds) ? [...c.secondaryGameIds] : [],
+        title: normalizeLocalizedNote(c.title),
+        description: normalizeLocalizedNote(c.description),
+        partner: c.partner,
+        format: c.format,
+        category: c.category,
+        region: c.region,
+        status: c.status,
+        venue: normalizeLocalizedNote(c.venue),
+        startsAt: c.startsAt,
+        endsAt: c.endsAt,
+        bannerUrl: c.bannerUrl,
+        officialUrl: c.officialUrl,
+        highlights: [...c.highlights],
+        howToJoin: normalizeLocalizedNote(c.howToJoin),
+        sources: [...c.sources].sort(),
+        firstSeenAt: c.firstSeenAt,
+      };
+    });
     return JSON.stringify({ sourceStatus, manual, collabs });
   };
 

@@ -1,21 +1,57 @@
 import type { Locale, LocalizedNote } from '../types';
 import { YUE_HK, type TranslationDict, type TranslationKey } from './locales/yue-HK';
-import { ZH_HK } from './locales/zh-HK';
-import { ZH_TW } from './locales/zh-TW';
-import { ZH_CN } from './locales/zh-CN';
-import { EN } from './locales/en';
-import { JA } from './locales/ja';
-import { KO } from './locales/ko';
 
-const DICTS: Record<Locale, TranslationDict> = {
+const LOADED_DICTS: Partial<Record<Locale, TranslationDict>> = {
   'yue-HK': YUE_HK,
-  'zh-HK': ZH_HK,
-  'zh-TW': ZH_TW,
-  'zh-CN': ZH_CN,
-  en: EN,
-  ja: JA,
-  ko: KO,
 };
+
+const IN_FLIGHT_LOADS = new Map<Locale, Promise<TranslationDict>>();
+
+function loadLocaleDict(locale: Locale): Promise<TranslationDict> {
+  switch (locale) {
+    case 'yue-HK':
+      return Promise.resolve(YUE_HK);
+    case 'zh-HK':
+      return import('./locales/zh-HK').then((mod) => mod.ZH_HK);
+    case 'zh-TW':
+      return import('./locales/zh-TW').then((mod) => mod.ZH_TW);
+    case 'zh-CN':
+      return import('./locales/zh-CN').then((mod) => mod.ZH_CN);
+    case 'en':
+      return import('./locales/en').then((mod) => mod.EN);
+    case 'ja':
+      return import('./locales/ja').then((mod) => mod.JA);
+    case 'ko':
+      return import('./locales/ko').then((mod) => mod.KO);
+  }
+}
+
+export function isLocaleLoaded(locale: Locale): boolean {
+  return LOADED_DICTS[locale] !== undefined;
+}
+
+export function ensureLocaleLoaded(locale: Locale): Promise<TranslationDict> {
+  const existing = LOADED_DICTS[locale];
+  if (existing) {
+    return Promise.resolve(existing);
+  }
+  const inflight = IN_FLIGHT_LOADS.get(locale);
+  if (inflight) {
+    return inflight;
+  }
+  const promise = loadLocaleDict(locale)
+    .then((dict) => {
+      LOADED_DICTS[locale] = dict;
+      IN_FLIGHT_LOADS.delete(locale);
+      return dict;
+    })
+    .catch((err) => {
+      IN_FLIGHT_LOADS.delete(locale);
+      throw err;
+    });
+  IN_FLIGHT_LOADS.set(locale, promise);
+  return promise;
+}
 
 export type { TranslationKey, TranslationDict };
 
@@ -24,7 +60,7 @@ export function t(
   key: TranslationKey,
   params?: Record<string, string | number>
 ): string {
-  const dict = DICTS[locale] ?? YUE_HK;
+  const dict = LOADED_DICTS[locale] ?? YUE_HK;
   let template: string = dict[key] ?? YUE_HK[key];
   if (params) {
     for (const [k, v] of Object.entries(params)) {

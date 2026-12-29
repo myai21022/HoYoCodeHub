@@ -11,9 +11,12 @@ on:
       - 'data/manual-codes.json'
       - 'data/manual-quests.json'
       - 'data/manual-collabs.json'
+      - 'scripts/sync-all.mjs'
       - 'scripts/sync-codes.mjs'
       - 'scripts/sync-quests.mjs'
       - 'scripts/sync-collabs.mjs'
+      - 'scripts/lib/http-cache.mjs'
+      - 'scripts/lib/json-format.mjs'
       - 'scripts/lib/merge-codes.mjs'
       - 'scripts/lib/merge-quests.mjs'
       - 'scripts/lib/merge-collabs.mjs'
@@ -38,14 +41,16 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Run redemption code sync
-        run: node scripts/sync-codes.mjs
+      - name: Cache HTTP conditional request responses
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: hoyocodehub-http-cache-${{ github.run_id }}
+          restore-keys: |
+            hoyocodehub-http-cache-
 
-      - name: Run Discord Quests sync
-        run: node scripts/sync-quests.mjs
-
-      - name: Run Collaborations sync
-        run: node scripts/sync-collabs.mjs
+      - name: Run unified data sync
+        run: node scripts/sync-all.mjs
 
       - name: Commit and push updated data
         run: |

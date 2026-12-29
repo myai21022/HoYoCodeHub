@@ -5,6 +5,7 @@
  * Node 22.
  */
 
+import { hydrateQuestEntry } from './json-format.mjs';
 import { GAME_IDS, normalizeRewardItem, parseRewardString } from './merge-codes.mjs';
 
 export const HOYO_APP_IDS = {
@@ -553,17 +554,16 @@ function mergeSources(current, extra) {
  * @returns {any}
  */
 function cloneQuest(entry) {
+  const hydrated = hydrateQuestEntry(entry);
   return {
-    ...entry,
-    tasks: Array.isArray(entry.tasks) ? entry.tasks.map((t) => ({ ...t })) : [],
-    rewards: Array.isArray(entry.rewards)
-      ? entry.rewards.map((r) => ({
-          ...r,
-          inGameItems: Array.isArray(r.inGameItems) ? [...r.inGameItems] : [],
-        }))
-      : [],
-    sources: Array.isArray(entry.sources) ? [...entry.sources] : [],
-    note: entry.note && typeof entry.note === 'object' ? { ...entry.note } : null,
+    ...hydrated,
+    tasks: hydrated.tasks.map((t) => ({ ...t })),
+    rewards: hydrated.rewards.map((r) => ({
+      ...r,
+      inGameItems: [...r.inGameItems],
+    })),
+    sources: [...hydrated.sources],
+    note: hydrated.note && typeof hydrated.note === 'object' ? { ...hydrated.note } : null,
   };
 }
 
@@ -584,7 +584,7 @@ export function mergeQuests({
   const map = new Map();
   const seenInPrimary = new Set();
 
-  // 1. Seed with existing archive (preserved indefinitely)
+  // 1. Seed with existing archive (preserved indefinitely; hydrate compact defaults)
   for (const item of existing || []) {
     if (!item || typeof item !== 'object') continue;
     const id = String(item.id ?? '').trim();
@@ -816,40 +816,39 @@ export function hasSubstantialQuestChanges(prevData, nextData) {
       overrideCount: dataset?.sourceDetails?.manual?.overrideCount ?? 0,
       forceExpireCount: dataset?.sourceDetails?.manual?.forceExpireCount ?? 0,
     };
-    const quests = (Array.isArray(dataset?.quests) ? dataset.quests : []).map((q) => ({
-      id: q.id,
-      gameId: q.gameId,
-      title: q.title,
-      gameTitle: q.gameTitle,
-      publisher: q.publisher,
-      status: q.status,
-      startsAt: q.startsAt,
-      expiresAt: q.expiresAt,
-      rewardsExpireAt: q.rewardsExpireAt ?? null,
-      discordUrl: q.discordUrl,
-      ctaUrl: q.ctaUrl ?? null,
-      heroImageUrl: q.heroImageUrl ?? null,
-      tasks: Array.isArray(q.tasks)
-        ? q.tasks.map((t) => ({ type: t.type, targetSeconds: t.targetSeconds }))
-        : [],
-      rewards: Array.isArray(q.rewards)
-        ? q.rewards.map((r) => ({
-            kind: r.kind,
-            name: r.name,
-            orbQuantity: r.orbQuantity ?? null,
-            premiumOrbQuantity: r.premiumOrbQuantity ?? null,
-            assetUrl: r.assetUrl ?? null,
-            isVideoAsset: Boolean(r.isVideoAsset),
-            redemptionLink: r.redemptionLink ?? null,
-            redemptionInstructions: r.redemptionInstructions ?? null,
-            expiresAt: r.expiresAt ?? null,
-            inGameItems: Array.isArray(r.inGameItems) ? [...r.inGameItems] : [],
-          }))
-        : [],
-      sources: [...(q.sources || [])].sort(),
-      firstSeenAt: q.firstSeenAt ?? null,
-      note: q.note ?? null,
-    }));
+    const quests = (Array.isArray(dataset?.quests) ? dataset.quests : []).map((raw) => {
+      const q = hydrateQuestEntry(raw);
+      return {
+        id: q.id,
+        gameId: q.gameId,
+        title: q.title,
+        gameTitle: q.gameTitle,
+        publisher: q.publisher,
+        status: q.status,
+        startsAt: q.startsAt,
+        expiresAt: q.expiresAt,
+        rewardsExpireAt: q.rewardsExpireAt,
+        discordUrl: q.discordUrl,
+        ctaUrl: q.ctaUrl,
+        heroImageUrl: q.heroImageUrl,
+        tasks: q.tasks.map((t) => ({ type: t.type, targetSeconds: t.targetSeconds })),
+        rewards: q.rewards.map((r) => ({
+          kind: r.kind,
+          name: r.name,
+          orbQuantity: r.orbQuantity,
+          premiumOrbQuantity: r.premiumOrbQuantity,
+          assetUrl: r.assetUrl,
+          isVideoAsset: r.isVideoAsset,
+          redemptionLink: r.redemptionLink,
+          redemptionInstructions: r.redemptionInstructions,
+          expiresAt: r.expiresAt,
+          inGameItems: [...r.inGameItems],
+        })),
+        sources: [...q.sources].sort(),
+        firstSeenAt: q.firstSeenAt,
+        note: q.note,
+      };
+    });
     return JSON.stringify({ sourceStatus, manual, quests });
   };
 

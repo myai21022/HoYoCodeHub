@@ -1,5 +1,7 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { CollabEntry, CollabsDataset, CollabStatus } from '../types';
+import { hydrateCollabsDataset, type CompactCollabsDataset } from '../utils/compactData';
+import { useJsonDataset, type DatasetHookOptions } from './useJsonDataset';
 
 const STATUS_RANK: Record<CollabStatus, number> = {
   active: 0,
@@ -12,57 +14,18 @@ function parseTimestamp(iso: string | null | undefined): number {
   return Date.parse(iso);
 }
 
-export function useCollabs() {
-  const [dataset, setDataset] = useState<CollabsDataset | null>(null);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchCollabs = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const url = `${import.meta.env.BASE_URL}data/collabs.json`;
-      const res = await fetch(url, { cache: 'no-cache' });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      const data = (await res.json()) as CollabsDataset;
-      setNowMs(Date.now());
-      setDataset(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load collaborations');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    let ignore = false;
-    const url = `${import.meta.env.BASE_URL}data/collabs.json`;
-    fetch(url, { cache: 'no-cache' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<CollabsDataset>;
-      })
-      .then((data) => {
-        if (!ignore) {
-          setNowMs(Date.now());
-          setDataset(data);
-          setError(null);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        if (!ignore) {
-          setError(err instanceof Error ? err.message : 'Failed to load collaborations');
-          setLoading(false);
-        }
-      });
-    return () => {
-      ignore = true;
-    };
-  }, []);
+export function useCollabs(options?: DatasetHookOptions) {
+  const {
+    data: dataset,
+    nowMs,
+    loading,
+    error,
+    reload,
+  } = useJsonDataset<CompactCollabsDataset, CollabsDataset>(
+    'data/collabs.json',
+    hydrateCollabsDataset,
+    options
+  );
 
   const allCollabs = useMemo<CollabEntry[]>(() => {
     if (!Array.isArray(dataset?.collabs)) return [];
@@ -119,6 +82,6 @@ export function useCollabs() {
     nowMs,
     loading,
     error,
-    reload: fetchCollabs,
+    reload,
   };
 }

@@ -1,57 +1,20 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useMemo } from 'react';
 import type { DiscordQuestEntry, QuestsDataset, QuestStatus } from '../types';
+import { hydrateQuestsDataset, type CompactQuestsDataset } from '../utils/compactData';
+import { useJsonDataset, type DatasetHookOptions } from './useJsonDataset';
 
-export function useQuests() {
-  const [dataset, setDataset] = useState<QuestsDataset | null>(null);
-  const [nowMs, setNowMs] = useState<number>(() => Date.now());
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  const fetchQuests = useCallback(async () => {
-    setLoading(true);
-    setError(null);
-    try {
-      const url = `${import.meta.env.BASE_URL}data/quests.json`;
-      const res = await fetch(url, { cache: 'no-cache' });
-      if (!res.ok) {
-        throw new Error(`HTTP ${res.status}`);
-      }
-      const data = (await res.json()) as QuestsDataset;
-      setNowMs(Date.now());
-      setDataset(data);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : 'Failed to load quests');
-    } finally {
-      setLoading(false);
-    }
-  }, []);
-
-  useEffect(() => {
-    let ignore = false;
-    const url = `${import.meta.env.BASE_URL}data/quests.json`;
-    fetch(url, { cache: 'no-cache' })
-      .then((res) => {
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        return res.json() as Promise<QuestsDataset>;
-      })
-      .then((data) => {
-        if (!ignore) {
-          setNowMs(Date.now());
-          setDataset(data);
-          setError(null);
-          setLoading(false);
-        }
-      })
-      .catch((err) => {
-        if (!ignore) {
-          setError(err instanceof Error ? err.message : 'Failed to load quests');
-          setLoading(false);
-        }
-      });
-    return () => {
-      ignore = true;
-    };
-  }, []);
+export function useQuests(options?: DatasetHookOptions) {
+  const {
+    data: dataset,
+    nowMs,
+    loading,
+    error,
+    reload,
+  } = useJsonDataset<CompactQuestsDataset, QuestsDataset>(
+    'data/quests.json',
+    hydrateQuestsDataset,
+    options
+  );
 
   const allQuests = useMemo<DiscordQuestEntry[]>(() => {
     if (!Array.isArray(dataset?.quests)) return [];
@@ -92,6 +55,6 @@ export function useQuests() {
     allQuests,
     loading,
     error,
-    reload: fetchQuests,
+    reload,
   };
 }

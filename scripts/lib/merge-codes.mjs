@@ -4,9 +4,11 @@
  * Zero external dependencies so GitHub Actions can run directly on Node 22.
  */
 
+import { hydrateCodeEntry } from './json-format.mjs';
 import { isRestrictedServerList, parseWikiServerCell } from './parse-wiki-expiry.mjs';
 
 export const GAME_IDS = ['genshin', 'hsr', 'zzz', 'petit-planet', 'hi3', 'tot', 'hna'];
+const UNKNOWN_EPOCH_ISO = '1970-01-01T00:00:00.000Z';
 
 /**
  * Normalize a reward string so formatting stays consistent across sources.
@@ -195,23 +197,35 @@ export function mergeGameCodes({
   /** @type {Map<string, any>} */
   const map = new Map();
 
-  // 1. Seed with existing entries
+  // 1. Seed with existing entries (hydrating omitted compact defaults)
   for (const item of existing) {
     if (!item || typeof item.code !== 'string') continue;
     const key = canonicalCode(item.code);
     if (!key) continue;
+    const hydrated = hydrateCodeEntry(item);
+    const onlyHoyoverseApi =
+      hydrated.sources.length > 0 && hydrated.sources.every((s) => s === 'hoyoverse-api');
+    const isBulkUndatedExpired =
+      hydrated.status === 'expired' &&
+      !hydrated.expiresAt &&
+      Boolean(
+        hydrated.firstSeenAt &&
+          hydrated.expiredAt &&
+          hydrated.firstSeenAt === hydrated.expiredAt
+      ) &&
+      onlyHoyoverseApi;
     map.set(key, {
       code: item.code.trim(),
-      status: item.status === 'expired' ? 'expired' : 'active',
-      rewards: Array.isArray(item.rewards) ? item.rewards.map(normalizeRewardItem).filter(Boolean) : [],
-      sources: Array.isArray(item.sources) ? [...item.sources] : [],
-      permanent: Boolean(item.permanent),
-      regional: Boolean(item.regional),
-      servers: Array.isArray(item.servers) ? [...item.servers] : [],
-      firstSeenAt: item.firstSeenAt || nowIso,
-      expiresAt: item.expiresAt || null,
-      expiredAt: item.expiredAt || null,
-      note: item.note || null,
+      status: hydrated.status,
+      rewards: hydrated.rewards.map(normalizeRewardItem).filter(Boolean),
+      sources: hydrated.sources,
+      permanent: hydrated.permanent,
+      regional: hydrated.regional,
+      servers: hydrated.servers,
+      firstSeenAt: isBulkUndatedExpired ? UNKNOWN_EPOCH_ISO : hydrated.firstSeenAt || nowIso,
+      expiresAt: hydrated.expiresAt,
+      expiredAt: isBulkUndatedExpired ? null : hydrated.expiredAt,
+      note: hydrated.note,
     });
   }
 
@@ -219,6 +233,8 @@ export function mergeGameCodes({
   const activeFromHoyo = new Set();
   const activeFromHoyoverse = new Set();
   const inactiveFromHoyoverse = new Set();
+  /** @type {Map<string, number>} */
+  const inactiveOrder = new Map();
 
   // 2. Apply hoyo-codes (HoYoLAB-verified active list)
   if (hoyoCodes !== null) {
@@ -277,17 +293,21 @@ export function mergeGameCodes({
       }
     }
 
-    for (const item of hoyoverseApi.inactive) {
+    for (let idx = 0; idx < hoyoverseApi.inactive.length; idx += 1) {
+      const item = hoyoverseApi.inactive[idx];
       const key = canonicalCode(item.code);
       inactiveFromHoyoverse.add(key);
+      if (!inactiveOrder.has(key)) inactiveOrder.set(key, idx);
       const prev = map.get(key);
       if (prev) {
         prev.rewards = pickRicherRewards(prev.rewards, item.rewards);
         prev.sources = mergeSources(prev.sources, ['hoyoverse-api']);
         // Only mark expired if hoyo-codes didn't actively verify it as OK
         if (!activeFromHoyo.has(key) && !prev.permanent) {
+          if (prev.status === 'active') {
+            prev.expiredAt = prev.expiredAt || nowIso;
+          }
           prev.status = 'expired';
-          prev.expiredAt = prev.expiredAt || nowIso;
         }
       } else if (!activeFromHoyo.has(key)) {
         map.set(key, {
@@ -298,9 +318,9 @@ export function mergeGameCodes({
           permanent: false,
           regional: false,
           servers: [],
-          firstSeenAt: nowIso,
+          firstSeenAt: UNKNOWN_EPOCH_ISO,
           expiresAt: null,
-          expiredAt: nowIso,
+          expiredAt: null,
           note: null,
         });
       }
@@ -456,16 +476,42 @@ export function mergeGameCodes({
     return a.code.localeCompare(b.code);
   });
 
+  const parseFiniteMs = (value) => {
+    const ms = value ? Date.parse(value) : Number.NaN;
+    return Number.isFinite(ms) ? ms : Number.NaN;
+  };
+
   expired.sort((a, b) => {
-    const expA = a.expiresAt ? Date.parse(a.expiresAt) : Number.NaN;
-    const expB = b.expiresAt ? Date.parse(b.expiresAt) : Number.NaN;
+    const expA = parseFiniteMs(a.expiresAt);
+    const expB = parseFiniteMs(b.expiresAt);
+    const endA = parseFiniteMs(a.expiredAt);
+    const endB = parseFiniteMs(b.expiredAt);
     const hasExpA = Number.isFinite(expA);
     const hasExpB = Number.isFinite(expB);
-    if (hasExpA !== hasExpB) return hasExpA ? -1 : 1;
-    const tDiff =
-      Date.parse(b.expiredAt || b.firstSeenAt || 0) -
-      Date.parse(a.expiredAt || a.firstSeenAt || 0);
-    if (tDiff !== 0) return tDiff;
+    const hasDateA = hasExpA || Number.isFinite(endA);
+    const hasDateB = hasExpB || Number.isFinite(endB);
+    if (hasDateA !== hasDateB) return hasDateA ? -1 : 1;
+    if (hasDateA && hasDateB) {
+      if (hasExpA !== hasExpB) return hasExpA ? -1 : 1;
+      const tsA = Number.isFinite(endA)
+        ? endA
+        : Number.isFinite(expA)
+          ? expA
+          : parseFiniteMs(a.firstSeenAt) || 0;
+      const tsB = Number.isFinite(endB)
+        ? endB
+        : Number.isFinite(expB)
+          ? expB
+          : parseFiniteMs(b.firstSeenAt) || 0;
+      if (tsB !== tsA) return tsB - tsA;
+      return a.code.localeCompare(b.code);
+    }
+    const orderA = inactiveOrder.get(canonicalCode(a.code));
+    const orderB = inactiveOrder.get(canonicalCode(b.code));
+    const hasOrderA = orderA !== undefined;
+    const hasOrderB = orderB !== undefined;
+    if (hasOrderA && hasOrderB && orderA !== orderB) return orderA - orderB;
+    if (hasOrderA !== hasOrderB) return hasOrderA ? -1 : 1;
     return a.code.localeCompare(b.code);
   });
 
@@ -486,19 +532,22 @@ export function hasSubstantialChanges(prevData, nextData) {
     const obj = {};
     for (const gameId of GAME_IDS) {
       const list = Array.isArray(dataset.games?.[gameId]) ? dataset.games[gameId] : [];
-      obj[gameId] = list.map((item) => ({
-        code: item.code,
-        status: item.status,
-        rewards: item.rewards || [],
-        sources: [...(item.sources || [])].sort(),
-        permanent: Boolean(item.permanent),
-        regional: Boolean(item.regional),
-        servers: item.servers || [],
-        firstSeenAt: item.firstSeenAt || null,
-        expiresAt: item.expiresAt || null,
-        expiredAt: item.expiredAt || null,
-        note: item.note || null,
-      }));
+      obj[gameId] = list.map((item) => {
+        const hydrated = hydrateCodeEntry(item);
+        return {
+          code: hydrated.code,
+          status: hydrated.status,
+          rewards: hydrated.rewards,
+          sources: [...hydrated.sources].sort(),
+          permanent: hydrated.permanent,
+          regional: hydrated.regional,
+          servers: hydrated.servers,
+          firstSeenAt: hydrated.firstSeenAt || null,
+          expiresAt: hydrated.expiresAt || null,
+          expiredAt: hydrated.expiredAt || null,
+          note: hydrated.note || null,
+        };
+      });
     }
     return JSON.stringify(obj);
   };

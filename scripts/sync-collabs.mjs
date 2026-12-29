@@ -1,6 +1,16 @@
-import { access, mkdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  avgLatency,
+  createHttpClient,
+  deriveStatus,
+  readJsonSafe,
+} from './lib/http-cache.mjs';
+import {
+  isDatasetCompactFormatted,
+  serializeCompactDataset,
+} from './lib/json-format.mjs';
 import {
   NEWS_API_SLUGS,
   hasSubstantialCollabChanges,
@@ -12,8 +22,6 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const COLLABS_PATH = path.join(ROOT_DIR, 'public', 'data', 'collabs.json');
 const MANUAL_PATH = path.join(ROOT_DIR, 'data', 'manual-collabs.json');
-const DRY_RUN = process.argv.includes('--dry-run');
-const TIMEOUT_MS = 15_000;
 
 const HOYOVERSE_NEWS_BASES = [
   'https://api.ennead.cc/mihoyo',
@@ -28,23 +36,6 @@ const NEWS_GAMES = Object.entries(NEWS_API_SLUGS).map(([gameId, slug]) => ({
 const NEWS_KINDS = ['events', 'info'];
 const NEWS_LANGS = ['en-us', 'zh-tw'];
 
-async function fetchJson(url) {
-  const start = performance.now();
-  const res = await fetch(url, {
-    headers: {
-      Accept: 'application/json',
-      'User-Agent': 'HoYoCodeHub-Sync/1.0 (+https://github.com/myai21022/HoYoCodeHub)',
-    },
-    signal: AbortSignal.timeout(TIMEOUT_MS),
-  });
-  if (!res.ok) {
-    throw new Error(`HTTP ${res.status} from ${url}`);
-  }
-  const json = await res.json();
-  const latencyMs = Math.max(1, Math.round(performance.now() - start));
-  return { json, latencyMs };
-}
-
 function extractPostList(payload) {
   if (Array.isArray(payload)) return payload;
   if (payload && Array.isArray(payload.list)) return payload.list;
@@ -52,15 +43,15 @@ function extractPostList(payload) {
   return null;
 }
 
-async function fetchNewsFeedWithFallback(slug, kind, lang) {
+async function fetchNewsFeedWithFallback(slug, kind, lang, httpClient) {
   for (let i = 0; i < HOYOVERSE_NEWS_BASES.length; i += 1) {
     const base = HOYOVERSE_NEWS_BASES[i];
     const url = `${base}/${encodeURIComponent(slug)}/news/${kind}?lang=${lang}`;
     try {
-      const { json, latencyMs } = await fetchJson(url);
+      const { json, latencyMs, fromCache } = await httpClient.fetchJson(url);
       const posts = extractPostList(json);
       if (!posts) throw new Error('Unexpected news payload schema');
-      return { posts, latencyMs, endpoint: base, fallbackUsed: i > 0 };
+      return { posts, latencyMs, fromCache, endpoint: base, fallbackUsed: i > 0 };
     } catch (err) {
       console.warn(`[hoyoverse-news] ${slug}/${kind}?lang=${lang} failed on ${base}: ${err.message}`);
     }
@@ -79,12 +70,12 @@ function dedupePostsById(posts) {
   return [...map.values()];
 }
 
-async function fetchGameNewsCollabs(gameId, slug) {
+async function fetchGameNewsCollabs(gameId, slug, httpClient) {
   const requests = [];
   for (const kind of NEWS_KINDS) {
     for (const lang of NEWS_LANGS) {
       requests.push(
-        fetchNewsFeedWithFallback(slug, kind, lang).then((res) => ({ kind, lang, res }))
+        fetchNewsFeedWithFallback(slug, kind, lang, httpClient).then((res) => ({ kind, lang, res }))
       );
     }
   }
@@ -107,6 +98,7 @@ async function fetchGameNewsCollabs(gameId, slug) {
   );
   const collabs = mergeCollabLocalePosts(enPosts, zhTwPosts, gameId);
   const latencies = okResults.map((entry) => entry.res.latencyMs);
+  const cacheHits = okResults.filter((entry) => entry.res.fromCache).length;
   const fallbackUsed = okResults.some((entry) => entry.res.fallbackUsed);
   const fallbackEndpoint = okResults.find((entry) => entry.res.fallbackUsed)?.res.endpoint ?? null;
 
@@ -115,146 +107,170 @@ async function fetchGameNewsCollabs(gameId, slug) {
     collabs,
     scannedPosts: uniqueScannedIds.size,
     latencies,
+    cacheHits,
     fallbackUsed,
     endpoint: fallbackEndpoint || HOYOVERSE_NEWS_BASES[0],
   };
 }
 
-function avgLatency(latencies) {
-  if (!latencies.length) return null;
-  const sum = latencies.reduce((acc, n) => acc + n, 0);
-  return Math.round(sum / latencies.length);
-}
-
-function deriveStatus(okCount, total) {
-  if (okCount === total) return 'ok';
-  if (okCount > 0) return 'partial';
-  return 'unavailable';
-}
-
-async function fileExists(filePath) {
+async function readTextSafe(filePath) {
   try {
-    await access(filePath);
-    return true;
+    return await readFile(filePath, 'utf8');
   } catch {
-    return false;
+    return null;
   }
 }
 
-async function readJsonSafe(filePath, fallback) {
+function parseJsonSafe(rawText, fallback) {
+  if (typeof rawText !== 'string') return fallback;
   try {
-    const content = await readFile(filePath, 'utf8');
-    return JSON.parse(content);
+    return JSON.parse(rawText);
   } catch {
     return fallback;
   }
 }
 
-async function main() {
-  const nowIso = new Date().toISOString();
-  const existsAlready = await fileExists(COLLABS_PATH);
-  const prevDataset = await readJsonSafe(COLLABS_PATH, {
-    schemaVersion: 1,
-    updatedAt: nowIso,
-    sourceStatus: {},
-    collabs: [],
-  });
-  const manual = await readJsonSafe(MANUAL_PATH, {
-    addOrOverride: [],
-    forceExpire: [],
-  });
+export async function runSyncCollabs({
+  dryRun = false,
+  rewriteCompact = false,
+  httpClient = null,
+} = {}) {
+  const ownsClient = httpClient === null;
+  const client = httpClient ?? createHttpClient();
+  if (ownsClient) await client.loadCache();
 
-  const gameResults = await Promise.all(
-    NEWS_GAMES.map(({ gameId, slug }) => fetchGameNewsCollabs(gameId, slug))
-  );
+  try {
+    const nowIso = new Date().toISOString();
+    const fallbackDataset = {
+      schemaVersion: 1,
+      updatedAt: nowIso,
+      sourceStatus: {},
+      collabs: [],
+    };
+    const [prevRawText, manual] = await Promise.all([
+      readTextSafe(COLLABS_PATH),
+      readJsonSafe(MANUAL_PATH, {
+        addOrOverride: [],
+        forceExpire: [],
+      }),
+    ]);
+    const existsAlready = prevRawText !== null;
+    const prevDataset = parseJsonSafe(prevRawText, fallbackDataset);
 
-  let okGames = 0;
-  let scannedPosts = 0;
-  let fallbackUsed = false;
-  let activeEndpoint = HOYOVERSE_NEWS_BASES[0];
-  const allLatencies = [];
-  const scrapedCollabs = [];
+    const gameResults = await Promise.all(
+      NEWS_GAMES.map(({ gameId, slug }) => fetchGameNewsCollabs(gameId, slug, client))
+    );
 
-  for (const res of gameResults) {
-    if (!res) continue;
-    okGames += 1;
-    scannedPosts += res.scannedPosts;
-    allLatencies.push(...res.latencies);
-    scrapedCollabs.push(...res.collabs);
-    if (res.fallbackUsed) {
-      fallbackUsed = true;
-      activeEndpoint = res.endpoint;
+    let okGames = 0;
+    let scannedPosts = 0;
+    let cacheHits = 0;
+    let fallbackUsed = false;
+    let activeEndpoint = HOYOVERSE_NEWS_BASES[0];
+    const allLatencies = [];
+    const scrapedCollabs = [];
+
+    for (const res of gameResults) {
+      if (!res) continue;
+      okGames += 1;
+      scannedPosts += res.scannedPosts;
+      cacheHits += res.cacheHits;
+      allLatencies.push(...res.latencies);
+      scrapedCollabs.push(...res.collabs);
+      if (res.fallbackUsed) {
+        fallbackUsed = true;
+        activeEndpoint = res.endpoint;
+      }
+    }
+
+    const newsStatus = deriveStatus(okGames, NEWS_GAMES.length);
+    const manualAddOrOverride = Array.isArray(manual.addOrOverride) ? manual.addOrOverride : [];
+    const manualForceExpire = Array.isArray(manual.forceExpire) ? manual.forceExpire : [];
+
+    const mergedCollabs = mergeCollabs({
+      existing: Array.isArray(prevDataset.collabs) ? prevDataset.collabs : [],
+      newsItems: okGames > 0 ? scrapedCollabs : null,
+      manualAddOrOverride,
+      manualForceExpire,
+      nowIso,
+    });
+
+    const nextDataset = {
+      schemaVersion: 1,
+      updatedAt: nowIso,
+      sourceStatus: {
+        'hoyoverse-news': newsStatus,
+      },
+      sourceDetails: {
+        'hoyoverse-news': {
+          status: newsStatus,
+          endpoint: activeEndpoint,
+          fallbackUsed,
+          okGames,
+          totalGames: NEWS_GAMES.length,
+          scannedPosts,
+          matchedCollabs: scrapedCollabs.length,
+          avgLatencyMs: avgLatency(allLatencies),
+        },
+        manual: {
+          overrideCount: manualAddOrOverride.length,
+          forceExpireCount: manualForceExpire.length,
+        },
+      },
+      collabs: mergedCollabs,
+    };
+
+    const activeCount = mergedCollabs.filter((c) => c.status === 'active').length;
+    const upcomingCount = mergedCollabs.filter((c) => c.status === 'upcoming').length;
+    const endedCount = mergedCollabs.filter((c) => c.status === 'ended').length;
+    const onlineCount = mergedCollabs.filter((c) => c.format === 'online').length;
+    const offlineCount = mergedCollabs.filter((c) => c.format === 'offline').length;
+    const latencyLabel = avgLatency(allLatencies);
+
+    console.log(
+      `[collabs] active=${activeCount} upcoming=${upcomingCount} ended=${endedCount} ` +
+        `online=${onlineCount} offline=${offlineCount} total=${mergedCollabs.length} ` +
+        `(hoyoverse-news=${newsStatus} ${okGames}/${NEWS_GAMES.length}g scanned=${scannedPosts} matched=${scrapedCollabs.length}` +
+        `${latencyLabel !== null ? ` ${latencyLabel}ms` : ''}${cacheHits > 0 ? ` ${cacheHits}x304` : ''}${fallbackUsed ? ' fallback' : ''})`
+    );
+
+    const changed = !existsAlready || hasSubstantialCollabChanges(prevDataset, nextDataset);
+    const needsCompactRewrite =
+      existsAlready &&
+      rewriteCompact &&
+      !isDatasetCompactFormatted(prevRawText ?? '', nextDataset);
+
+    if (!changed && !needsCompactRewrite) {
+      console.log('No substantial collab changes detected; leaving public/data/collabs.json untouched.');
+      return { changed: false, wrote: false, rewrittenCompact: false };
+    }
+
+    if (dryRun) {
+      const reason = changed ? 'Substantial collab changes' : 'Compact format rewrite';
+      console.log(`[dry-run] ${reason} detected; skipping write to public/data/collabs.json.`);
+      return { changed, wrote: false, rewrittenCompact: false };
+    }
+
+    await mkdir(path.dirname(COLLABS_PATH), { recursive: true });
+    await writeFile(COLLABS_PATH, serializeCompactDataset(nextDataset), 'utf8');
+    if (changed) {
+      console.log(`Updated ${path.relative(ROOT_DIR, COLLABS_PATH)} at ${nowIso}`);
+    } else {
+      console.log(`Rewrote ${path.relative(ROOT_DIR, COLLABS_PATH)} in compact format.`);
+    }
+    return { changed, wrote: true, rewrittenCompact: !changed && needsCompactRewrite };
+  } finally {
+    if (ownsClient && !dryRun) {
+      await client.saveCache();
     }
   }
-
-  const newsStatus = deriveStatus(okGames, NEWS_GAMES.length);
-  const manualAddOrOverride = Array.isArray(manual.addOrOverride) ? manual.addOrOverride : [];
-  const manualForceExpire = Array.isArray(manual.forceExpire) ? manual.forceExpire : [];
-
-  const mergedCollabs = mergeCollabs({
-    existing: Array.isArray(prevDataset.collabs) ? prevDataset.collabs : [],
-    newsItems: okGames > 0 ? scrapedCollabs : null,
-    manualAddOrOverride,
-    manualForceExpire,
-    nowIso,
-  });
-
-  const nextDataset = {
-    schemaVersion: 1,
-    updatedAt: nowIso,
-    sourceStatus: {
-      'hoyoverse-news': newsStatus,
-    },
-    sourceDetails: {
-      'hoyoverse-news': {
-        status: newsStatus,
-        endpoint: activeEndpoint,
-        fallbackUsed,
-        okGames,
-        totalGames: NEWS_GAMES.length,
-        scannedPosts,
-        matchedCollabs: scrapedCollabs.length,
-        avgLatencyMs: avgLatency(allLatencies),
-      },
-      manual: {
-        overrideCount: manualAddOrOverride.length,
-        forceExpireCount: manualForceExpire.length,
-      },
-    },
-    collabs: mergedCollabs,
-  };
-
-  const activeCount = mergedCollabs.filter((c) => c.status === 'active').length;
-  const upcomingCount = mergedCollabs.filter((c) => c.status === 'upcoming').length;
-  const endedCount = mergedCollabs.filter((c) => c.status === 'ended').length;
-  const onlineCount = mergedCollabs.filter((c) => c.format === 'online').length;
-  const offlineCount = mergedCollabs.filter((c) => c.format === 'offline').length;
-  const latencyLabel = avgLatency(allLatencies);
-
-  console.log(
-    `[collabs] active=${activeCount} upcoming=${upcomingCount} ended=${endedCount} ` +
-      `online=${onlineCount} offline=${offlineCount} total=${mergedCollabs.length} ` +
-      `(hoyoverse-news=${newsStatus} ${okGames}/${NEWS_GAMES.length}g scanned=${scannedPosts} matched=${scrapedCollabs.length}` +
-      `${latencyLabel !== null ? ` ${latencyLabel}ms` : ''}${fallbackUsed ? ' fallback' : ''})`
-  );
-
-  const changed = !existsAlready || hasSubstantialCollabChanges(prevDataset, nextDataset);
-  if (!changed) {
-    console.log('No substantial collab changes detected; leaving public/data/collabs.json untouched.');
-    return;
-  }
-
-  if (DRY_RUN) {
-    console.log('[dry-run] Substantial collab changes detected; skipping write to public/data/collabs.json.');
-    return;
-  }
-
-  await mkdir(path.dirname(COLLABS_PATH), { recursive: true });
-  await writeFile(COLLABS_PATH, `${JSON.stringify(nextDataset, null, 2)}\n`, 'utf8');
-  console.log(`Updated ${path.relative(ROOT_DIR, COLLABS_PATH)} at ${nowIso}`);
 }
 
-main().catch((err) => {
-  console.error('Collab sync script encountered an unexpected error:', err);
-  process.exit(1);
-});
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  runSyncCollabs({
+    dryRun: process.argv.includes('--dry-run'),
+    rewriteCompact: process.argv.includes('--rewrite-compact'),
+  }).catch((err) => {
+    console.error('Collab sync script encountered an unexpected error:', err);
+    process.exit(1);
+  });
+}

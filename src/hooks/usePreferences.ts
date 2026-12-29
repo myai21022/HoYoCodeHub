@@ -5,7 +5,7 @@ import {
   mapCountryToLocale,
   normalizeStoredLocale,
 } from '../config/locales';
-import { t } from '../data/i18n';
+import { ensureLocaleLoaded, isLocaleLoaded, t } from '../data/i18n';
 import type { Locale, LocaleMode, ServerFilter, Theme } from '../types';
 import { detectVisitorGeo, getCachedGeoCountry } from '../utils/geo';
 import { normalizeServerFilter } from '../utils/server';
@@ -81,6 +81,10 @@ function getDefaultPreferences(): Preferences {
   return { locale, localeMode, theme, serverFilter };
 }
 
+export function peekInitialLocale(): Locale {
+  return getDefaultPreferences().locale;
+}
+
 export function usePreferences() {
   const [prefs, setPrefs] = useState<Preferences>(getDefaultPreferences);
   const [detectedCountry, setDetectedCountry] = useState<string | null>(() =>
@@ -91,18 +95,34 @@ export function usePreferences() {
   );
 
   const localeModeRef = useRef<LocaleMode>(prefs.localeMode);
+  const localeRef = useRef<Locale>(prefs.locale);
   const geoRequestSeqRef = useRef(0);
   const skipNextAutoDetectRef = useRef(false);
 
   useEffect(() => {
+    localeRef.current = prefs.locale;
     document.documentElement.dataset.theme = prefs.theme;
     document.documentElement.lang = LOCALE_META[prefs.locale].htmlLang;
-    document.title = `${t(prefs.locale, 'brandTitle')} — ${t(prefs.locale, 'brandSubtitle')}`;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(prefs));
     } catch {
       // ignore quota errors
     }
+    if (isLocaleLoaded(prefs.locale)) {
+      document.title = `${t(prefs.locale, 'brandTitle')} — ${t(prefs.locale, 'brandSubtitle')}`;
+      return undefined;
+    }
+    let cancelled = false;
+    void ensureLocaleLoaded(prefs.locale)
+      .catch(() => undefined)
+      .then(() => {
+        if (!cancelled) {
+          document.title = `${t(prefs.locale, 'brandTitle')} — ${t(prefs.locale, 'brandSubtitle')}`;
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
   }, [prefs]);
 
   useEffect(() => {
@@ -116,10 +136,15 @@ export function usePreferences() {
     const reqId = ++geoRequestSeqRef.current;
 
     void detectVisitorGeo()
-      .then((res) => {
+      .then(async (res) => {
         if (cancelled || reqId !== geoRequestSeqRef.current) return;
         setDetectedCountry(res.country);
         const resolvedLocale = mapCountryToLocale(res.country);
+        await ensureLocaleLoaded(resolvedLocale).catch(() => undefined);
+        if (cancelled || reqId !== geoRequestSeqRef.current || !isLocaleLoaded(resolvedLocale)) {
+          return;
+        }
+        localeRef.current = resolvedLocale;
         setPrefs((prev) => {
           if (prev.localeMode !== 'auto') return prev;
           return prev.locale === resolvedLocale
@@ -138,16 +163,26 @@ export function usePreferences() {
     };
   }, [prefs.localeMode]);
 
-  const setLocale = useCallback((next: Locale) => {
-    geoRequestSeqRef.current += 1;
+  const setLocale = useCallback(async (next: Locale): Promise<Locale> => {
+    const reqId = ++geoRequestSeqRef.current;
     skipNextAutoDetectRef.current = false;
     localeModeRef.current = 'manual';
     setDetectingGeo(false);
+    try {
+      await ensureLocaleLoaded(next);
+    } catch {
+      return localeRef.current;
+    }
+    if (reqId !== geoRequestSeqRef.current) {
+      return localeRef.current;
+    }
+    localeRef.current = next;
     setPrefs((prev) =>
       prev.locale === next && prev.localeMode === 'manual'
         ? prev
         : { ...prev, locale: next, localeMode: 'manual' }
     );
+    return next;
   }, []);
 
   const setAutoLocale = useCallback(async (): Promise<Locale> => {
@@ -158,32 +193,59 @@ export function usePreferences() {
     }
     localeModeRef.current = 'auto';
     const cached = getCachedGeoCountry();
+    const cachedLocale = cached ? mapCountryToLocale(cached) : null;
     setDetectingGeo(true);
-    setPrefs((prev) => {
-      if (prev.localeMode === 'auto') return prev;
-      return {
-        ...prev,
-        localeMode: 'auto',
-        locale: cached ? mapCountryToLocale(cached) : prev.locale,
-      };
-    });
+    if (cachedLocale && isLocaleLoaded(cachedLocale)) {
+      setPrefs((prev) => {
+        if (prev.localeMode === 'auto') return prev;
+        return {
+          ...prev,
+          localeMode: 'auto',
+          locale: cachedLocale,
+        };
+      });
+    } else if (cachedLocale) {
+      void ensureLocaleLoaded(cachedLocale)
+        .then(() => {
+          if (reqId === geoRequestSeqRef.current && localeModeRef.current === 'auto') {
+            localeRef.current = cachedLocale;
+            setPrefs((prev) => {
+              if (prev.localeMode === 'auto') return prev;
+              return {
+                ...prev,
+                localeMode: 'auto',
+                locale: cachedLocale,
+              };
+            });
+          }
+        })
+        .catch(() => undefined);
+    } else {
+      setPrefs((prev) =>
+        prev.localeMode === 'auto' ? prev : { ...prev, localeMode: 'auto' }
+      );
+    }
 
     try {
       const res = await detectVisitorGeo({ bypassCache: true });
       const resolvedLocale = mapCountryToLocale(res.country);
+      await ensureLocaleLoaded(resolvedLocale).catch(() => undefined);
       if (
         reqId === geoRequestSeqRef.current &&
         localeModeRef.current === 'auto'
       ) {
         setDetectedCountry(res.country);
-        setPrefs((prev) => {
-          if (prev.localeMode !== 'auto') return prev;
-          return prev.locale === resolvedLocale
+        if (!isLocaleLoaded(resolvedLocale)) {
+          return localeRef.current;
+        }
+        localeRef.current = resolvedLocale;
+        setPrefs((prev) =>
+          prev.localeMode === 'auto' && prev.locale === resolvedLocale
             ? prev
-            : { ...prev, locale: resolvedLocale };
-        });
+            : { ...prev, localeMode: 'auto', locale: resolvedLocale }
+        );
       }
-      return resolvedLocale;
+      return isLocaleLoaded(resolvedLocale) ? resolvedLocale : localeRef.current;
     } finally {
       if (reqId === geoRequestSeqRef.current) {
         setDetectingGeo(false);

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { ArrowUpRight, X } from 'lucide-react';
 import { GAME_ORDER, GAMES } from '../config/games';
+import { GAME_GUIDE_STEPS } from '../config/gameGuides';
 import { EASE_APPLE, SHEET_BACKDROP_VARIANTS, SHEET_SURFACE_VARIANTS, SPRING_SNAPPY } from '../config/motion';
 import { t } from '../data/i18n';
 import type { GameId, Locale } from '../types';
@@ -34,7 +35,7 @@ export function GuideModal({ open, locale, initialGame, onClose }: GuideModalPro
   }, [open, onClose]);
 
   const game = GAMES[activeGame];
-  const steps = game.guideSteps[locale];
+  const steps = GAME_GUIDE_STEPS[activeGame][locale];
 
   return (
     <AnimatePresence>
