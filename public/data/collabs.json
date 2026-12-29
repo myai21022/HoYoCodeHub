@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-26T09:33:12.610Z",
+  "updatedAt": "2026-12-29T06:28:29.061Z",
   "sourceStatus": {
     "hoyoverse-news": "ok"
   },
@@ -11,9 +11,9 @@
       "fallbackUsed": false,
       "okGames": 6,
       "totalGames": 6,
-      "scannedPosts": 178,
-      "matchedCollabs": 20,
-      "avgLatencyMs": 885
+      "scannedPosts": 177,
+      "matchedCollabs": 21,
+      "avgLatencyMs": 784
     },
     "manual": {
       "overrideCount": 10,
@@ -195,6 +195,90 @@
         "manual"
       ],
       "firstSeenAt": "2026-12-25T13:28:44.059Z"
+    },
+    {
+      "id": "news-starrail-47979386",
+      "gameId": "hsr",
+      "title": {
+        "zh": "「帕姆展覽館 | 手機桌布」",
+        "en": "Pom-Pom Gallery: Phone Wallpapers"
+      },
+      "description": {
+        "zh": "經歷過好長的一段冒險後，或許你偶爾也會想停下腳步回看。 在時光的投影中，和他們曾共度怎樣的美好時光……",
+        "en": "After such a long adventure, maybe you've felt the urge to stop and look back. In the projections of time, what wonderful moments did you once share with them..."
+      },
+      "partner": null,
+      "format": "offline",
+      "category": "offline-event",
+      "region": "GLOBAL",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-29T04:00:07.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/community/2026/12/28/eec263684f938e3922b5544f2fca5437_4116608337556180415.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47979386",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-29T04:00:07.000Z"
+    },
+    {
+      "id": "news-genshin-47979384",
+      "gameId": "genshin",
+      "title": {
+        "zh": "安娜絲塔夏動畫MV-「雪落」｜原神",
+        "en": "Anastasya Animated Music Video - \"And the Snow Falls\" | Genshin Impact"
+      },
+      "description": {
+        "zh": "本次特別EP《雪落 And the Snow Falls》，由HOYO-MiX音樂團隊製作，由歌手polnalyubvi演唱。 音樂出品：HOYO-MiX 作曲：李洋（HOYO-MiX） 演唱：polnalyubvi",
+        "en": "This special EP, \"And the Snow Falls,\" was produced by the HOYO-MiX music team and features vocals by polnalyubvi."
+      },
+      "partner": null,
+      "format": "offline",
+      "category": "offline-event",
+      "region": "JP",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-29T04:00:06.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/2026/12/29/7b4ca0ee4e4fb08da2ad88419c1ea559_8604095351000033734.jpg",
+      "officialUrl": "https://www.hoyolab.com/article/47979384",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-29T04:00:06.000Z"
+    },
+    {
+      "id": "news-themis-47979383",
+      "gameId": "tot",
+      "title": {
+        "zh": "Anhui Travel × TearsOfThemis | \"A Day of Carefree Travel\" Collaboration Special Video",
+        "en": "Anhui Travel × TearsOfThemis | \"A Day of Carefree Travel\" Collaboration Special Video"
+      },
+      "description": {
+        "zh": "In a fleeting visit to Anhui, I dreamed of myriad lights, where ancient horse-head walls stood bathed in their glow. As I stepped into Anhui for a lifetime of memories, I discovered sparks of beauty touched by the passage of time. The winds of Anhui carry a timeless charm, where even a single day trip is enough to set my heart free. Discover a thousand years of Anhui's beauty and heritage by his side! ✦ Watch the HD version on YouTube:",
+        "en": "In a fleeting visit to Anhui, I dreamed of myriad lights, where ancient horse-head walls stood bathed in their glow. As I stepped into Anhui for a lifetime of memories, I discovered sparks of beauty touched by the passage of time. The winds of Anhui carry a timeless charm, where even a single day trip is enough to set my heart free. Discover a thousand years of Anhui's beauty and heritage by his side! ✦ Watch the HD version on YouTube:"
+      },
+      "partner": "Anhui Travel",
+      "format": "online",
+      "category": "crossover",
+      "region": "CN",
+      "status": "active",
+      "venue": null,
+      "startsAt": "2026-12-29T04:00:05.000Z",
+      "endsAt": null,
+      "bannerUrl": "https://upload-os-bbs.hoyolab.com/upload/community/2026/12/29/6a26130e1b9e614545ccfb68646fd249_6499966902245372440.png",
+      "officialUrl": "https://www.hoyolab.com/article/47979383",
+      "highlights": [],
+      "howToJoin": null,
+      "sources": [
+        "hoyoverse-news"
+      ],
+      "firstSeenAt": "2026-12-29T04:00:05.000Z"
     },
     {
       "id": "news-zenless-47950054",
