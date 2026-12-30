@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T13:51:47.763Z",
+  "updatedAt": "2026-12-30T21:07:30.930Z",
   "sourceStatus": {
     "hoyo-codes": "ok",
     "hoyoverse-api": "ok",
@@ -12,7 +12,7 @@
       "endpoint": "https://hoyo-codes.seria.moe",
       "okGames": 4,
       "totalGames": 4,
-      "avgLatencyMs": 270
+      "avgLatencyMs": 513
     },
     "hoyoverse-api": {
       "status": "ok",
@@ -20,14 +20,14 @@
       "fallbackUsed": false,
       "okGames": 6,
       "totalGames": 6,
-      "avgLatencyMs": 746
+      "avgLatencyMs": 833
     },
     "wiki-expiry": {
       "status": "ok",
       "endpoint": "https://fandom.com/api.php",
       "okGames": 3,
       "totalGames": 3,
-      "avgLatencyMs": 246,
+      "avgLatencyMs": 212,
       "enrichedCount": 183
     },
     "manual": {
@@ -42,8 +42,6 @@
       {"code":"TSARITSA","status":"active","rewards":["Primogem ×30","Mora ×20000","Hero's Wit ×2"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-29T16:59:52.462Z","expiresAt":"2027-01-30T23:59:59.000Z"},
       {"code":"BDDXLL2RKD9S","status":"active","rewards":["Primogem ×60","Adventurer's Experience ×5"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-05T10:00:00.000Z","expiresAt":"2027-02-12T23:59:59.000Z"},
       {"code":"IVYY41SS212I","status":"active","rewards":["Primogem ×60","Adventurer's Experience ×5"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-24T13:29:43.698Z"},
-      {"code":"GS73XIABBB","status":"active","rewards":["Mora ×30000","Hero's Wit ×3","Mystic Enhancement Ore ×5"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-23T16:37:01.388Z"},
-      {"code":"GS73XOQOTQ","status":"active","rewards":["Mora ×30000","Hero's Wit ×3","Mystic Enhancement Ore ×5"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-23T16:37:01.388Z"},
       {"code":"AmongSnezhnaya","status":"active","rewards":["Mora ×20,000","Hero's Wit ×3","Rimecurrant Ice Cream ×1","Mint Jelly ×1"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-22T08:00:00.000Z"},
       {"code":"ULBBS93Q1I7R","status":"active","rewards":["Mora ×10000","Adventurer's Experience ×10","Fine Enhancement Ore ×5","Jueyun Chili Chicken ×5","Stir-Fried Fish Noodles ×5"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-22T08:00:00.000Z"},
       {"code":"ANASTASYA","status":"active","rewards":["Mora ×20,000","Hero's Wit ×2","Mystic Enhancement Ore ×2"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-05T08:00:00.000Z"},
