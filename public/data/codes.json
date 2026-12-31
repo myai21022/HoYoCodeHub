@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-30T21:07:30.930Z",
+  "updatedAt": "2026-12-31T21:15:19.685Z",
   "sourceStatus": {
     "hoyo-codes": "ok",
     "hoyoverse-api": "ok",
@@ -12,7 +12,7 @@
       "endpoint": "https://hoyo-codes.seria.moe",
       "okGames": 4,
       "totalGames": 4,
-      "avgLatencyMs": 513
+      "avgLatencyMs": 576
     },
     "hoyoverse-api": {
       "status": "ok",
@@ -20,14 +20,14 @@
       "fallbackUsed": false,
       "okGames": 6,
       "totalGames": 6,
-      "avgLatencyMs": 833
+      "avgLatencyMs": 397
     },
     "wiki-expiry": {
       "status": "ok",
       "endpoint": "https://fandom.com/api.php",
       "okGames": 3,
       "totalGames": 3,
-      "avgLatencyMs": 212,
+      "avgLatencyMs": 254,
       "enrichedCount": 183
     },
     "manual": {
@@ -42,10 +42,10 @@
       {"code":"TSARITSA","status":"active","rewards":["Primogem ×30","Mora ×20000","Hero's Wit ×2"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-29T16:59:52.462Z","expiresAt":"2027-01-30T23:59:59.000Z"},
       {"code":"BDDXLL2RKD9S","status":"active","rewards":["Primogem ×60","Adventurer's Experience ×5"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-05T10:00:00.000Z","expiresAt":"2027-02-12T23:59:59.000Z"},
       {"code":"IVYY41SS212I","status":"active","rewards":["Primogem ×60","Adventurer's Experience ×5"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-24T13:29:43.698Z"},
-      {"code":"AmongSnezhnaya","status":"active","rewards":["Mora ×20,000","Hero's Wit ×3","Rimecurrant Ice Cream ×1","Mint Jelly ×1"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-22T08:00:00.000Z"},
       {"code":"ULBBS93Q1I7R","status":"active","rewards":["Mora ×10000","Adventurer's Experience ×10","Fine Enhancement Ore ×5","Jueyun Chili Chicken ×5","Stir-Fried Fish Noodles ×5"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-22T08:00:00.000Z"},
       {"code":"ANASTASYA","status":"active","rewards":["Mora ×20,000","Hero's Wit ×2","Mystic Enhancement Ore ×2"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-05T08:00:00.000Z"},
       {"code":"GENSHINGIFT","status":"active","rewards":["Primogem ×50","Hero's Wit ×3"],"sources":["fandom-wiki","hoyo-codes","hoyoverse-api"],"permanent":true,"servers":["GLOBAL"],"firstSeenAt":"2024-01-01T00:00:00.000Z","note":{"zh":"常駐新手兌換碼（每個帳號限領一次）","en":"Permanent starter code (once per account)"}},
+      {"code":"GENSHIN2026RADIO","status":"expired","rewards":["Primogem ×30","Mora ×20000","Mystic Enhancement Ore ×2"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"1970-01-01T00:00:00.000Z","expiresAt":"2026-12-31T23:59:59.000Z","expiredAt":"2026-12-31T23:59:59.000Z"},
       {"code":"PJ2KEBRAYSRM","status":"expired","rewards":["Primogem ×60","Adventurer's Experience ×5"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"1970-01-01T00:00:00.000Z","expiresAt":"2026-12-29T23:59:59.000Z","expiredAt":"2026-12-29T23:59:59.000Z"},
       {"code":"QYJWFB784MFL","status":"expired","rewards":["Primogem ×60","Adventurer's Experience ×5"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"1970-01-01T00:00:00.000Z","expiresAt":"2026-12-29T23:59:59.000Z","expiredAt":"2026-12-29T23:59:59.000Z"},
       {"code":"CRYOARCHONAFS","status":"expired","rewards":["Primogem ×100","Hero's Wit ×5"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-24T13:58:20.993Z","expiresAt":"2026-12-07T23:59:59.000Z","expiredAt":"2026-12-07T23:59:59.000Z"},
@@ -104,8 +104,7 @@
       {"code":"A0NBWRZZI3XJ","status":"expired","rewards":["Primogem ×20","Geode of Replication ×160"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-24T13:29:43.698Z","expiresAt":"2026-05-19T23:59:59.000Z","expiredAt":"2026-05-19T23:59:59.000Z"},
       {"code":"FEOMBCVX6UO7","status":"expired","rewards":["Mora ×10000","Adventurer's Experience ×10","Fine Enhancement Ore ×5","Jueyun Chili Chicken ×5","Stir-Fried Fish Noodles ×5"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-24T13:58:20.993Z","expiresAt":"2026-05-19T23:59:59.000Z","expiredAt":"2026-05-19T23:59:59.000Z"},
       {"code":"BACKTOSUMERU","status":"expired","rewards":["Primogem ×100","Mystic Enhancement Ore ×10"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-24T13:29:43.698Z","expiresAt":"2026-05-11T23:59:59.000Z","expiredAt":"2026-05-11T23:59:59.000Z"},
-      {"code":"NICOLACOCO","status":"expired","rewards":["Primogem ×100","Hero's Wit ×5"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-24T13:58:20.993Z","expiresAt":"2026-05-11T23:59:59.000Z","expiredAt":"2026-05-11T23:59:59.000Z"},
-      {"code":"WILLTOWIN","status":"expired","rewards":["Primogem ×100","Mora ×50000"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-24T13:58:20.993Z","expiresAt":"2026-05-11T23:59:59.000Z","expiredAt":"2026-05-11T23:59:59.000Z"}
+      {"code":"NICOLACOCO","status":"expired","rewards":["Primogem ×100","Hero's Wit ×5"],"sources":["fandom-wiki","hoyoverse-api"],"servers":["GLOBAL"],"firstSeenAt":"2026-12-24T13:58:20.993Z","expiresAt":"2026-05-11T23:59:59.000Z","expiredAt":"2026-05-11T23:59:59.000Z"}
     ],
     "hsr": [
       {"code":"5A5VAMGNBAV3","status":"active","rewards":["Stellar Jade ×50","Credit ×10000"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-24T13:29:43.698Z"},
@@ -258,9 +257,8 @@
       {"code":"EB6BZW2FK4YV","status":"active","rewards":["Sea Whistle ×1","Lucasprout ×60"],"sources":["hoyo-codes","hoyoverse-api","manual"],"firstSeenAt":"2026-12-23T16:37:01.388Z","expiresAt":"2027-02-24T15:59:00.000Z","note":{"zh":"官方限時兌換碼（2027/02/24 23:59 UTC+8 截止）","en":"Official limited-time code (expires Feb 24, 2027 23:59 UTC+8)"}},
       {"code":"PTPL1204MIRALA","status":"active","rewards":["Dough ×100","Broken Wood ×10"],"sources":["hoyo-codes","hoyoverse-api","manual"],"firstSeenAt":"2026-12-23T16:37:01.388Z","expiresAt":"2027-02-24T15:59:00.000Z","note":{"zh":"官方限時兌換碼（2027/02/24 23:59 UTC+8 截止）","en":"Official limited-time code (expires Feb 24, 2027 23:59 UTC+8)"}},
       {"code":"PTPL1204WINX","status":"active","rewards":["Dough ×100","Raw Timber ×10"],"sources":["hoyo-codes","hoyoverse-api","manual"],"firstSeenAt":"2026-12-23T16:37:01.388Z","expiresAt":"2027-02-24T15:59:00.000Z","note":{"zh":"官方限時兌換碼（2027/02/24 23:59 UTC+8 截止）","en":"Official limited-time code (expires Feb 24, 2027 23:59 UTC+8)"}},
+      {"code":"PTPL2027GIFT","status":"active","rewards":["Lucasprout ×40"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-31T21:15:19.685Z"},
       {"code":"9ANAGW395R5Z","status":"active","rewards":["Lucasprout ×60"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-26T09:33:08.893Z"},
-      {"code":"QB6TGE3Q4R4V","status":"active","rewards":["Lucasprout ×40"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-25T09:59:56.029Z"},
-      {"code":"PEPXMAS1225","status":"active","rewards":["Lucasprout ×20","Green Sparkler ×2"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-24T05:26:35.269Z"},
       {"code":"PTPL1204CHIITAN","status":"active","rewards":["Dough ×100","Quartz ×2"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-23T16:37:01.388Z"},
       {"code":"PTPL1204COZY","status":"active","rewards":["lucasprouts ×60"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-23T16:37:01.388Z"},
       {"code":"PTPL1204LIFESIM","status":"active","rewards":["Dough ×100","Broken Wood ×10","Stone ×8"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-23T16:37:01.388Z"},
@@ -271,10 +269,13 @@
       {"code":"PTPL1204LIFE3","status":"active","rewards":["Quartz ×3"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-04T04:00:00.000Z"},
       {"code":"PTPL1204PLANET","status":"active","rewards":["Dough ×100","Broken Seashell ×10"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-04T04:00:00.000Z"},
       {"code":"PTPLLAUNCHPREVIEW","status":"expired","rewards":["Dough ×60","Sea Whistle ×2"],"sources":["hoyoverse-api"],"firstSeenAt":"2026-11-30T10:00:00.000Z","expiresAt":"2026-12-06T15:59:00.000Z","expiredAt":"2026-12-06T15:59:00.000Z","note":{"zh":"公測前預熱限時兌換碼","en":"Pre-launch warm-up limited-time code"}},
+      {"code":"PEPXMAS1225","status":"expired","rewards":["Lucasprout ×20","Green Sparkler ×2"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-24T05:26:35.269Z","expiredAt":"2026-12-31T21:15:19.685Z"},
+      {"code":"QB6TGE3Q4R4V","status":"expired","rewards":["Lucasprout ×40"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-25T09:59:56.029Z","expiredAt":"2026-12-31T21:15:19.685Z"},
       {"code":"9T7BHKY6WLQD","status":"expired","rewards":["Dough ×50"],"sources":["hoyoverse-api"],"firstSeenAt":"2026-12-23T16:37:01.388Z","expiredAt":"2026-12-24T20:29:58.931Z"},
       {"code":"8BPTGJZNWM8Z","status":"expired","rewards":["Dough ×50"],"sources":["hoyo-codes","hoyoverse-api"],"firstSeenAt":"2026-12-22T08:00:00.000Z","expiredAt":"2026-12-23T16:37:01.388Z"},
       {"code":"PTPL1204SMURF","status":"expired","rewards":["Dough ×100","Flamewood ×10"],"sources":["hoyoverse-api"],"firstSeenAt":"1970-01-01T00:00:00.000Z"},
-      {"code":"PTPLX1204WINX","status":"expired","rewards":["Dough ×100","Raw Timber ×10"],"sources":["hoyoverse-api"],"firstSeenAt":"1970-01-01T00:00:00.000Z"}
+      {"code":"PTPLX1204WINX","status":"expired","rewards":["Dough ×100","Raw Timber ×10"],"sources":["hoyoverse-api"],"firstSeenAt":"1970-01-01T00:00:00.000Z"},
+      {"code":"PTPL20207GIFT","status":"expired","rewards":["Lucasprout ×40"],"sources":["hoyoverse-api"],"firstSeenAt":"1970-01-01T00:00:00.000Z"}
     ],
     "hi3": [
       {"code":"ZYI8UOJY6Z","status":"active","rewards":["Crystals ×100"],"sources":["hoyoverse-api"],"firstSeenAt":"2026-12-28T00:45:46.994Z"},
